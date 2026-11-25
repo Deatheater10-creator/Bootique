@@ -6,7 +6,7 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
 
 ## Tasks
 
-- [ ] 1. Project setup: env file, test wiring, local dev server, setup guide
+- [x] 1. Project setup: env file, test wiring, local dev server, setup guide
   - [x] 1.1 Create `.env.example` and check `.gitignore`
     - List every variable from Requirement 2.1 with empty values, except `MOCK_AI=1`, `TRIPO_MODEL_VERSION=v3.1-20260211`, `GOOGLE_CLOUD_LOCATION=global`
     - Include `LIMIT_IMAGES_PER_DAY`, `LIMIT_IMAGES_PER_MONTH`, `LIMIT_TRIPO_TASKS_PER_DAY` and `LIMIT_UPLOADS_PER_IP` with empty values; their defaults (25 / 120 / 2 / 8) live in code through `parseNonNegativeInt`, like the other limits
@@ -22,7 +22,7 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - Import both helpers at the top of each AI-pipeline test file
     - _Requirements: 9.1, 9.2, 9.13_
 
-  - [ ] 1.3 Add the local dev script and `docs/pipeline-setup.md`
+  - [x] 1.3 Add the local dev script and `docs/pipeline-setup.md`
     - Add `"dev:api": "vercel dev"` to `package.json` scripts (no new dependency; the Vercel CLI is installed globally by the owner)
     - Write `docs/pipeline-setup.md` with the owner steps in order: install the Vercel CLI (exact command), link or skip the project, copy `.env.example` to `.env.local`, set `MOCK_AI=1`, run the dev server; include the `node --test` fallback if the CLI is missing
     - Add a short section on adding Upstash through the Vercel Marketplace and which variable pairs are read
