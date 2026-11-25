@@ -12,6 +12,18 @@
         "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
         "timestamp": 1795621841350
       }
+    ],
+    "1.2 Make sure `tests/ai-pipeline/` is picked up by `npm test`": [
+      {
+        "executionId": "d8e61e2a-3843-46e4-8a08-851bd6abbba3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795622509039
+      },
+      {
+        "executionId": "d8e61e2a-3843-46e4-8a08-851bd6abbba3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795623191363
+      }
     ]
   }
 }

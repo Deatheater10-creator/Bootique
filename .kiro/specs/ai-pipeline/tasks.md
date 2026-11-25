@@ -14,7 +14,7 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - Create `DEVLOG.md` if it does not exist and add the first entry
     - _Requirements: 2.1, 2.2, 9.12_
 
-  - [ ] 1.2 Make sure `tests/ai-pipeline/` is picked up by `npm test`
+  - [x] 1.2 Make sure `tests/ai-pipeline/` is picked up by `npm test`
     - Add a trivial passing test `tests/ai-pipeline/smoke.test.js` and run `npm test` to confirm the existing glob `tests/**/*.test.js` runs it
     - Only if it is not picked up, adjust the `test` script in `package.json` to include it, without dropping existing tests
     - Add `tests/helpers/ai-env.mjs`: forces `MOCK_AI=1`, `MOCK_DELAY_*=0`, `TOKEN_SECRET` empty (dev secret), and no Upstash variables
