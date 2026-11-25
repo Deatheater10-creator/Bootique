@@ -17,12 +17,13 @@ inclusion: always
 |---|---|---|---|
 | Understand the wish, write concept and prompts | Gemini Flash (text) | Google AI Studio API key | Free tier |
 | Paint the 4 views and alterations | Nano Banana (Gemini Flash Image) | Vertex AI, Google Cloud project with the owner's monthly Google AI Pro credits | Paid from credits |
-| Forge in 3D | Tripo API (`https://api.tripo3d.ai/v2/openapi`) | Tripo API key | Free monthly credits, very limited |
+| Forge in 3D | Tripo API (`https://openapi.tripo3d.ai/v3`) | Tripo API key | Free monthly credits, very limited |
 
 - Use the **@google/genai** SDK for both Gemini backends (AI Studio key for text; `vertexai: true`
   with project, location and service-account credentials for images).
 - **Model IDs come from environment variables**, never hard-coded in logic.
-- For Tripo, read the official docs at docs.tripo3d.ai before writing code. Do not guess
+- For Tripo, the API version is v3. Read the current official docs at developers.tripo3d.ai
+  (docs.tripo3d.ai is the older docs) before writing code. Do not guess
   endpoint paths, task types or field names; if something is unclear, ask the owner.
 
 ## Secrets — strict
@@ -33,7 +34,7 @@ inclusion: always
   `GEMINI_API_KEY`, `TEXT_MODEL`,
   `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` (default `global`),
   `GOOGLE_SERVICE_ACCOUNT_JSON`, `IMAGE_MODEL`,
-  `TRIPO_API_KEY`,
+  `TRIPO_API_KEY`, `TRIPO_MODEL_VERSION`,
   `MOCK_AI` (`1` = mock mode), plus the limit values below.
 
 ## Mock mode (`MOCK_AI=1`)
