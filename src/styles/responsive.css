@@ -1,0 +1,136 @@
+/* ============================================================
+   KIROWEEN — RESPONSIVE STYLES (mobile-first)
+   xs: <480  sm: ≥480  md: ≥768  lg: ≥1024  xl: ≥1280
+   ============================================================ */
+
+/* ── Type scale — compress on small screens ── */
+@media (max-width: 479px) {
+  :root {
+    --text-5xl: 2.75rem;
+    --text-4xl: 2rem;
+    --text-3xl: 1.75rem;
+    --text-2xl: 1.5rem;
+  }
+  .container { padding-inline: var(--space-5); }
+  .section   { padding-block:  var(--space-16); }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  :root { --text-5xl: 3.25rem; --text-4xl: 2.4rem; }
+}
+
+/* ── Hero — stack on tablet/mobile ── */
+@media (max-width: 1023px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+    padding-block:         var(--space-16);
+    text-align:            center;
+  }
+  .hero-left  { padding-right: 0; align-items: center; }
+  .hero-right { min-height: 360px; }
+  .hero-silhouette { height: 360px; }
+  .hero-stats { justify-content: center; }
+}
+
+@media (max-width: 767px) {
+  .hero-right    { display: none; } /* Silhouette hidden on small mobile */
+  .hero-stats    { gap: var(--space-6); }
+  .hero-actions  { flex-direction: column; width: 100%; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+}
+
+/* ── Costume showcase — stack on tablet ── */
+@media (max-width: 1023px) {
+  .costume-feature {
+    grid-template-columns: 1fr;
+    gap:                   var(--space-8);
+  }
+  .costume-feature.feature-right { direction: ltr; }
+  .costume-feature-body { padding-inline: 0; }
+}
+
+/* ── Process timeline — 2-col on tablet, 1-col on mobile ── */
+@media (max-width: 1023px) {
+  .process-timeline { grid-template-columns: repeat(2, 1fr); gap: var(--space-8); }
+  .process-timeline::before { display: none; }
+}
+@media (max-width: 599px) {
+  .process-timeline { grid-template-columns: 1fr; }
+}
+
+/* ── About split ── */
+@media (max-width: 1023px) {
+  .about-split { grid-template-columns: 1fr; }
+  .about-visual { aspect-ratio: 16/9; max-height: 380px; }
+}
+
+/* ── Grids ── */
+@media (max-width: 767px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 479px) {
+  .grid-4 { grid-template-columns: 1fr; }
+}
+@media (min-width: 480px) and (max-width: 1023px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Footer ── */
+@media (max-width: 767px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap:                   var(--space-8);
+    text-align:            center;
+  }
+  .footer-nav ul { align-items: center; }
+}
+
+/* ── Navigation ── */
+.nav-desktop  { display: flex; }
+.nav-mobile   { display: none; }
+.nav-hamburger { display: none; }
+
+@media (max-width: 767px) {
+  .nav-desktop   { display: none; }
+  .nav-hamburger { display: flex; }
+
+  .nav-mobile {
+    display:         flex;
+    flex-direction:  column;
+    position:        fixed;
+    top: 0; right:   -100%;
+    width:           min(320px, 85vw);
+    height:          100vh;
+    background:      rgba(8, 4, 18, 0.97);
+    backdrop-filter: var(--backdrop-blur);
+    border-left:     1px solid var(--color-border);
+    padding:         var(--space-8) var(--space-6);
+    z-index:         var(--z-modal);
+    transition:      right var(--duration-medium) var(--ease-out);
+  }
+  .nav-mobile.is-open { right: 0; }
+
+  .nav-mobile-overlay {
+    display:    none;
+    position:   fixed;
+    inset:      0;
+    background: rgba(0,0,0,0.65);
+    z-index:    calc(var(--z-modal) - 1);
+    backdrop-filter: blur(2px);
+  }
+  .nav-mobile-overlay.is-open { display: block; }
+}
+
+/* ── Touch alternatives ── */
+@media (hover: none) and (pointer: coarse) {
+  .garment-layer:hover    { filter: none; transform: none; }
+  .costume-card:hover     { transform: none; box-shadow: var(--shadow-card); }
+  .costume-card.is-tapped { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); border-color: var(--color-gold); }
+  .theme-card:hover       { transform: none; }
+  .theme-card.is-tapped   { transform: translateY(-5px) scale(1.015); }
+}
+
+/* ── Comparison grid ── */
+.comparison-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: var(--space-6); }
+@media (max-width: 599px) { .comparison-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Kiroween - 3D proof of concept (development only)</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #34313a; color: #ece8f2; font: 14px/1.4 system-ui, sans-serif; }
+    #stage { position: fixed; inset: 0; }
+    #stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    #status { position: fixed; left: 12px; bottom: 12px; max-width: 60ch; margin: 0; padding: 0; list-style: none; }
+    #status li { margin-top: 6px; padding: 6px 10px; border-radius: 4px; background: rgba(20, 18, 24, 0.8); }
+    #status li.error { background: #6b1022; color: #fff; }
+    #stats { position: fixed; left: 12px; top: 12px; margin: 0; padding: 8px 10px; border-radius: 4px; background: rgba(20, 18, 24, 0.78); font: 12px/1.45 ui-monospace, Consolas, monospace; pointer-events: none; }
+    #stats dl { display: grid; grid-template-columns: auto auto; column-gap: 12px; margin: 0; }
+    #stats dt { color: #b9b3c4; }
+    #stats dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+    #stats p { margin: 4px 0 0; color: #b9b3c4; font-size: 11px; }
+    #views { position: fixed; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    #views button { min-width: 112px; padding: 6px 12px; border: 1px solid #8a8496; border-radius: 4px; background: rgba(20, 18, 24, 0.8); color: #ece8f2; font: inherit; cursor: pointer; }
+    #views button:hover { background: rgba(60, 54, 70, 0.9); }
+    #views button[aria-pressed="true"] { background: #ece8f2; color: #1a1820; border-color: #ece8f2; }
+    #views button:focus-visible { outline: 3px solid #ffd479; outline-offset: 2px; }
+    #stats .gpu { max-width: 34ch; overflow-wrap: anywhere; }
+    #bench-start { position: fixed; right: 12px; bottom: 12px; margin: 0; }
+    #bench-start button, #bench button { padding: 6px 12px; border: 1px solid #8a8496; border-radius: 4px; background: rgba(20, 18, 24, 0.85); color: #ece8f2; font: inherit; cursor: pointer; }
+    #bench-start button:focus-visible, #bench button:focus-visible, #bench a:focus-visible { outline: 3px solid #ffd479; outline-offset: 2px; }
+    #bench { position: fixed; right: 12px; top: 220px; width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 240px); overflow: auto; padding: 10px 12px; border-radius: 6px; background: rgba(20, 18, 24, 0.92); }
+    #bench h2 { margin: 0 0 6px; font-size: 15px; }
+    #bench p { margin: 6px 0; }
+    #bench a { color: #ffd479; }
+    #bench .verdict { font-size: 26px; font-weight: 700; letter-spacing: 0.04em; }
+    #bench .verdict.pass { color: #7ee2a0; }
+    #bench .verdict.fail { color: #ff8a9a; }
+    #bench .warning { padding: 8px 10px; border: 2px solid #ffd479; border-radius: 4px; background: #5a3a00; color: #fff; font-size: 15px; font-weight: 700; }
+    #bench table { width: 100%; border-collapse: collapse; font: 12px/1.45 ui-monospace, Consolas, monospace; }
+    #bench th, #bench td { padding: 2px 4px; text-align: left; vertical-align: top; }
+    #bench td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    #bench .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    #bench textarea { width: 100%; box-sizing: border-box; font: 11px/1.3 ui-monospace, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <!--
+    Development-only proof of concept (3D Costume Studio, Phase 1, task 1.4).
+    Served by `npm run dev` at /dev/3d-poc.html. Not linked from the app and
+    not part of the production build: Vite only builds index.html.
+    Dev-only pose check: /dev/3d-poc.html?pose=lying
+  -->
+  <main id="stage" aria-label="3D preview of a mannequin wearing a black floor-length cape"></main>
+  <section id="stats" aria-label="Performance statistics">
+    <dl>
+      <dt>fps</dt><dd data-stat="fps">0</dd>
+      <dt>frame ms (cpu)</dt><dd data-stat="frameMs">n/a</dd>
+      <dt>draw calls</dt><dd data-stat="calls">n/a</dd>
+      <dt>triangles</dt><dd data-stat="triangles">n/a</dd>
+      <dt>textures</dt><dd data-stat="textures">n/a</dd>
+      <dt>geometries</dt><dd data-stat="geometries">n/a</dd>
+      <dt>JS heap</dt><dd data-stat="heap">n/a</dd>
+    </dl>
+    <p class="gpu">GPU: <span data-stat="gpu">n/a</span></p>
+    <p>fps = rendered frames in the last second; 0 when idle</p>
+  </section>
+  <nav id="views" aria-label="Preset views">
+    <button type="button" data-view="front" aria-pressed="false">Front</button>
+    <button type="button" data-view="back" aria-pressed="false">Back</button>
+    <button type="button" data-view="left" aria-pressed="false">Left</button>
+    <button type="button" data-view="right" aria-pressed="false">Right</button>
+    <button type="button" data-view="three-quarter" aria-pressed="false">Three-quarter</button>
+  </nav>
+  <p id="bench-start"><button type="button">Start 60 s benchmark</button></p>
+  <!-- Timed benchmark: /dev/3d-poc.html?bench=60 (or ?bench=10 for a quick check). See docs/hd520-benchmark.md. -->
+  <section id="bench" aria-labelledby="bench-title" hidden>
+    <h2 id="bench-title">Benchmark</h2>
+    <p id="bench-progress" role="status" aria-live="polite"></p>
+    <div id="bench-results" hidden>
+      <p id="bench-verdict" class="verdict"></p>
+      <p id="bench-software" class="warning" hidden>Software rendering: not a hardware measurement. The browser is not using the GPU, so these numbers say nothing about the HD 520.</p>
+      <table id="bench-table"><tbody></tbody></table>
+      <div class="actions">
+        <button type="button" id="bench-copy">Copy JSON</button>
+        <button type="button" id="bench-download">Download JSON</button>
+        <a id="bench-again" href="?bench=60">Run again</a>
+      </div>
+      <p id="bench-copy-status" role="status" aria-live="polite"></p>
+      <details><summary>JSON</summary><textarea id="bench-json" rows="12" readonly aria-label="Benchmark result JSON"></textarea></details>
+    </div>
+  </section>
+  <ul id="status" role="status" aria-live="polite"></ul>
+  <script type="module" src="./3d-poc.js"></script>
+</body>
+</html>

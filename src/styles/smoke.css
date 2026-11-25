@@ -1,0 +1,525 @@
+/* ============================================================
+   KIROWEEN — SMOKE & ATMOSPHERE SYSTEM
+   Pure CSS layered smoke effects for the hero section.
+   Multiple independent layers at different speeds/opacity
+   create genuine depth without canvas or heavy JS.
+   All animations respect prefers-reduced-motion via global.css
+   token zeroing.
+   ============================================================ */
+
+/* ─────────────────────────────────────────────────────────
+   SMOKE CONTAINER
+───────────────────────────────────────────────────────── */
+.smoke-stage {
+  position:       absolute;
+  inset:          0;
+  overflow:       hidden;
+  pointer-events: none;
+  z-index:        1;
+}
+
+/* ─────────────────────────────────────────────────────────
+   SMOKE KEYFRAMES — five independent motion paths
+───────────────────────────────────────────────────────── */
+
+/* Slow horizontal drift — left to right */
+@keyframes smokeDriftR {
+  0%   { transform: translateX(-18%) translateY(0%)   scale(1);    opacity: 0;   }
+  8%   { opacity: var(--smoke-opacity, 0.45); }
+  85%  { opacity: var(--smoke-opacity, 0.45); }
+  100% { transform: translateX(18%)  translateY(-6%)  scale(1.12); opacity: 0;   }
+}
+
+/* Slow drift right to left */
+@keyframes smokeDriftL {
+  0%   { transform: translateX(15%)  translateY(0%)   scale(1);    opacity: 0;   }
+  10%  { opacity: var(--smoke-opacity, 0.35); }
+  88%  { opacity: var(--smoke-opacity, 0.35); }
+  100% { transform: translateX(-15%) translateY(-4%)  scale(1.1);  opacity: 0;   }
+}
+
+/* Diagonal rise — bottom-left to upper-right */
+@keyframes smokeRise {
+  0%   { transform: translateX(-10%) translateY(20%)  scale(0.9);  opacity: 0;   }
+  12%  { opacity: var(--smoke-opacity, 0.3); }
+  82%  { opacity: var(--smoke-opacity, 0.3); }
+  100% { transform: translateX(12%)  translateY(-12%) scale(1.15); opacity: 0;   }
+}
+
+/* Wisp — fast, thin, diagonal */
+@keyframes smokeWisp {
+  0%   { transform: translateX(-25%) translateY(5%)   scaleX(0.7); opacity: 0;   }
+  15%  { opacity: var(--smoke-opacity, 0.22); }
+  80%  { opacity: var(--smoke-opacity, 0.22); }
+  100% { transform: translateX(25%)  translateY(-8%)  scaleX(1);   opacity: 0;   }
+}
+
+/* Foreground ground fog — very slow horizontal */
+@keyframes smokeGround {
+  0%   { transform: translateX(-12%) scaleY(1);   opacity: 0;   }
+  10%  { opacity: var(--smoke-opacity, 0.55); }
+  88%  { opacity: var(--smoke-opacity, 0.55); }
+  100% { transform: translateX(12%)  scaleY(1.05); opacity: 0;  }
+}
+
+/* Pulse — slow breathe for atmospheric orbs */
+@keyframes smokePulse {
+  0%, 100% { transform: scale(1);    opacity: 0.15; }
+  50%       { transform: scale(1.15); opacity: 0.3;  }
+}
+
+/* ─────────────────────────────────────────────────────────
+   SMOKE LAYER BASE — all smoke elements share this
+───────────────────────────────────────────────────────── */
+.smoke {
+  position:         absolute;
+  border-radius:    50%;
+  filter:           blur(var(--smoke-blur, 48px));
+  will-change:      transform, opacity;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode:       both;
+}
+
+/* ─────────────────────────────────────────────────────────
+   BACKGROUND FOG LAYER — slowest, biggest, deepest purple
+───────────────────────────────────────────────────────── */
+.smoke-bg-1 {
+  --smoke-opacity: 0.32;
+  --smoke-blur:    80px;
+  width:   900px;  height: 500px;
+  background: radial-gradient(ellipse,
+    rgba(91,31,168,0.7) 0%, rgba(45,10,78,0.4) 45%, transparent 75%);
+  top: -10%; left: -15%;
+  animation-name:     smokeDriftR;
+  animation-duration: 28s;
+  animation-delay:    0s;
+}
+
+.smoke-bg-2 {
+  --smoke-opacity: 0.28;
+  --smoke-blur:    90px;
+  width:   800px;  height: 600px;
+  background: radial-gradient(ellipse,
+    rgba(58,13,110,0.65) 0%, rgba(13,27,62,0.3) 50%, transparent 78%);
+  top: 20%; right: -20%;
+  animation-name:     smokeDriftL;
+  animation-duration: 34s;
+  animation-delay:    -10s;
+}
+
+.smoke-bg-3 {
+  --smoke-opacity: 0.22;
+  --smoke-blur:    100px;
+  width:   700px;  height: 700px;
+  background: radial-gradient(ellipse,
+    rgba(45,10,78,0.5) 0%, rgba(30,8,60,0.25) 50%, transparent 72%);
+  bottom: -20%; left: 20%;
+  animation-name:     smokeRise;
+  animation-duration: 40s;
+  animation-delay:    -6s;
+}
+
+/* ─────────────────────────────────────────────────────────
+   MIDGROUND SMOKE — medium speed, medium opacity
+───────────────────────────────────────────────────────── */
+.smoke-mid-1 {
+  --smoke-opacity: 0.38;
+  --smoke-blur:    55px;
+  width:   600px;  height: 300px;
+  background: radial-gradient(ellipse,
+    rgba(120,40,200,0.6) 0%, rgba(80,20,140,0.3) 50%, transparent 75%);
+  top: 30%; left: 5%;
+  animation-name:     smokeDriftR;
+  animation-duration: 20s;
+  animation-delay:    -4s;
+}
+
+.smoke-mid-2 {
+  --smoke-opacity: 0.35;
+  --smoke-blur:    60px;
+  width:   500px;  height: 350px;
+  background: radial-gradient(ellipse,
+    rgba(100,30,180,0.55) 0%, rgba(60,15,120,0.25) 55%, transparent 78%);
+  top: 15%; right: 10%;
+  animation-name:     smokeDriftL;
+  animation-duration: 24s;
+  animation-delay:    -14s;
+}
+
+.smoke-mid-3 {
+  --smoke-opacity: 0.28;
+  --smoke-blur:    65px;
+  width:   650px;  height: 280px;
+  background: radial-gradient(ellipse,
+    rgba(140,50,220,0.5) 0%, rgba(70,20,130,0.22) 52%, transparent 76%);
+  top: 55%; left: 30%;
+  animation-name:     smokeRise;
+  animation-duration: 32s;
+  animation-delay:    -20s;
+}
+
+/* ─────────────────────────────────────────────────────────
+   WISP LAYER — fast, thin, crossing edges
+───────────────────────────────────────────────────────── */
+.smoke-wisp-1 {
+  --smoke-opacity: 0.22;
+  --smoke-blur:    35px;
+  width:   400px;  height: 120px;
+  background: radial-gradient(ellipse,
+    rgba(160,80,255,0.5) 0%, transparent 70%);
+  top: 18%; left: -5%;
+  animation-name:     smokeWisp;
+  animation-duration: 14s;
+  animation-delay:    -2s;
+}
+
+.smoke-wisp-2 {
+  --smoke-opacity: 0.18;
+  --smoke-blur:    30px;
+  width:   350px;  height: 100px;
+  background: radial-gradient(ellipse,
+    rgba(180,100,255,0.45) 0%, transparent 68%);
+  top: 62%; right: -5%;
+  animation-name:     smokeWisp;
+  animation-duration: 16s;
+  animation-delay:    -8s;
+  transform: scaleX(-1); /* mirror direction */
+}
+
+.smoke-wisp-3 {
+  --smoke-opacity: 0.15;
+  --smoke-blur:    28px;
+  width:   300px;  height: 90px;
+  background: radial-gradient(ellipse,
+    rgba(200,120,255,0.4) 0%, transparent 65%);
+  top: 40%; left: 60%;
+  animation-name:     smokeWisp;
+  animation-duration: 18s;
+  animation-delay:    -12s;
+}
+
+/* ─────────────────────────────────────────────────────────
+   FOREGROUND GROUND FOG — hugs the bottom, heaviest opacity
+───────────────────────────────────────────────────────── */
+.smoke-ground-1 {
+  --smoke-opacity: 0.55;
+  --smoke-blur:    40px;
+  width:   110%;  height: 200px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(80,20,140,0.5) 20%,
+    rgba(100,30,180,0.6) 50%,
+    rgba(60,10,120,0.5) 80%,
+    transparent 100%);
+  bottom: 0; left: -5%;
+  border-radius: 60% 60% 0 0 / 40% 40% 0 0;
+  animation-name:     smokeGround;
+  animation-duration: 22s;
+  animation-delay:    0s;
+}
+
+.smoke-ground-2 {
+  --smoke-opacity: 0.45;
+  --smoke-blur:    50px;
+  width:   110%;  height: 160px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(60,10,120,0.45) 25%,
+    rgba(90,25,160,0.55) 55%,
+    rgba(50,8,110,0.45) 78%,
+    transparent 100%);
+  bottom: 0; left: -5%;
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  animation-name:     smokeGround;
+  animation-duration: 28s;
+  animation-delay:    -11s;
+}
+
+/* ─────────────────────────────────────────────────────────
+   ATMOSPHERIC GLOW ORBS — fixed, pulsing, behind everything
+───────────────────────────────────────────────────────── */
+.smoke-orb-1 {
+  width:   500px;  height: 500px;
+  --smoke-blur: 120px;
+  background: radial-gradient(circle,
+    rgba(91,31,168,0.4) 0%, transparent 65%);
+  top: -10%; left: 5%;
+  animation-name:     smokePulse;
+  animation-duration: 12s;
+  animation-delay:    0s;
+  animation-timing-function: ease-in-out;
+}
+
+.smoke-orb-2 {
+  width:   400px;  height: 400px;
+  --smoke-blur: 100px;
+  background: radial-gradient(circle,
+    rgba(45,10,78,0.5) 0%, transparent 65%);
+  bottom: 10%; right: 5%;
+  animation-name:     smokePulse;
+  animation-duration: 16s;
+  animation-delay:    -5s;
+  animation-timing-function: ease-in-out;
+}
+
+.smoke-orb-3 {
+  width:   300px;  height: 300px;
+  --smoke-blur: 80px;
+  background: radial-gradient(circle,
+    rgba(123,29,58,0.35) 0%, transparent 65%);
+  top: 40%; left: 45%;
+  animation-name:     smokePulse;
+  animation-duration: 20s;
+  animation-delay:    -9s;
+  animation-timing-function: ease-in-out;
+}
+
+/* ─────────────────────────────────────────────────────────
+   PARTICLES — tiny glowing motes drifting up
+───────────────────────────────────────────────────────── */
+@keyframes particleRise {
+  0%   { transform: translateY(0)    translateX(0)    scale(1);    opacity: 0;    }
+  20%  { opacity: 0.7; }
+  80%  { opacity: 0.4; }
+  100% { transform: translateY(-120px) translateX(var(--px-drift, 20px)) scale(0.5); opacity: 0; }
+}
+
+.smoke-particle {
+  position:         absolute;
+  border-radius:    50%;
+  width:            4px;
+  height:           4px;
+  background:       rgba(180,120,255,0.8);
+  filter:           blur(1px);
+  animation-name:   particleRise;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  will-change:      transform, opacity;
+}
+
+.smoke-particle:nth-child(1)  { --px-drift:  15px; bottom: 8%;  left: 12%; animation-duration: 6s;  animation-delay: 0s;    }
+.smoke-particle:nth-child(2)  { --px-drift: -10px; bottom: 5%;  left: 28%; animation-duration: 7s;  animation-delay: -2s;   }
+.smoke-particle:nth-child(3)  { --px-drift:  20px; bottom: 12%; left: 45%; animation-duration: 5.5s;animation-delay: -1s;   }
+.smoke-particle:nth-child(4)  { --px-drift: -15px; bottom: 6%;  left: 60%; animation-duration: 8s;  animation-delay: -3.5s; }
+.smoke-particle:nth-child(5)  { --px-drift:  10px; bottom: 9%;  left: 75%; animation-duration: 6.5s;animation-delay: -0.5s; }
+.smoke-particle:nth-child(6)  { --px-drift: -20px; bottom: 4%;  left: 88%; animation-duration: 7.5s;animation-delay: -4s;   }
+.smoke-particle:nth-child(7)  { --px-drift:  18px; bottom: 15%; left: 20%; animation-duration: 9s;  animation-delay: -1.5s; }
+.smoke-particle:nth-child(8)  { --px-drift: -8px;  bottom: 7%;  left: 50%; animation-duration: 6s;  animation-delay: -5s;   }
+.smoke-particle:nth-child(9)  { --px-drift:  12px; bottom: 11%; left: 68%; animation-duration: 8.5s;animation-delay: -2.5s; }
+.smoke-particle:nth-child(10) { --px-drift: -18px; bottom: 3%;  left: 35%; animation-duration: 7s;  animation-delay: -3s;   }
+
+/* ─────────────────────────────────────────────────────────
+   SLIDESHOW STYLES
+───────────────────────────────────────────────────────── */
+.hero-slideshow {
+  position:   absolute;
+  inset:      0;
+  z-index:    2; /* above smoke orbs, below smoke wisps */
+}
+
+.slide {
+  position:   absolute;
+  inset:      0;
+  opacity:    0;
+  transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow:   hidden;
+}
+
+.slide.is-active {
+  opacity: 1;
+}
+
+.slide-image {
+  position:   absolute;
+  inset:      0;
+  background-size:     cover;
+  background-position: center top;
+  background-repeat:   no-repeat;
+  /* Slow cinematic zoom — Ken Burns */
+  animation: slideZoom 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes slideZoom {
+  from { transform: scale(1);    }
+  to   { transform: scale(1.07); }
+}
+
+/* Image overlay — keeps text readable, preserves atmosphere */
+.slide-overlay {
+  position:   absolute;
+  inset:      0;
+  background: linear-gradient(
+    135deg,
+    rgba(15,5,30,0.65) 0%,
+    rgba(30,10,55,0.35) 40%,
+    rgba(15,5,30,0.2)  70%,
+    rgba(20,8,40,0.5)  100%
+  );
+}
+
+/* Per-slide atmospheric colour tint */
+.slide-tint {
+  position:   absolute;
+  inset:      0;
+  mix-blend-mode: multiply;
+  opacity:    0.4;
+}
+
+/* ── Drop zone (upload) — shown when no image is loaded ── */
+.slide-dropzone {
+  position:       absolute;
+  inset:          0;
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  justify-content:center;
+  gap:            var(--space-4);
+  cursor:         pointer;
+  border:         2px dashed rgba(180,120,255,0.35);
+  background:     radial-gradient(ellipse at center,
+    rgba(60,20,100,0.6) 0%, rgba(15,5,30,0.8) 100%);
+  transition:     border-color var(--duration-normal) var(--ease-out),
+                  background   var(--duration-normal) var(--ease-out);
+}
+.slide-dropzone:hover,
+.slide-dropzone.drag-over {
+  border-color: rgba(200,150,255,0.7);
+  background:   radial-gradient(ellipse at center,
+    rgba(80,30,140,0.7) 0%, rgba(20,8,40,0.85) 100%);
+}
+.slide-dropzone input[type="file"] {
+  position: absolute;
+  inset:    0;
+  opacity:  0;
+  cursor:   pointer;
+  width:    100%;
+  height:   100%;
+}
+.slide-dropzone-icon {
+  width:  64px;
+  height: 64px;
+  opacity: 0.5;
+}
+.slide-dropzone-label {
+  font-family:    var(--font-body);
+  font-size:      var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  color:          rgba(200,160,255,0.7);
+  text-align:     center;
+  pointer-events: none;
+}
+.slide-dropzone-sub {
+  font-family: var(--font-editorial);
+  font-size:   var(--text-xs);
+  font-style:  italic;
+  color:       rgba(160,120,220,0.5);
+  pointer-events: none;
+}
+
+/* ── Slide info overlay — costume name + theme ── */
+.slide-info {
+  position:       absolute;
+  bottom:         var(--space-16);
+  left:           50%;
+  transform:      translateX(-50%);
+  text-align:     center;
+  z-index:        10;
+  pointer-events: none;
+  transition:     opacity 0.8s ease;
+}
+
+.slide-theme-label {
+  font-family:    var(--font-body);
+  font-size:      var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color:          rgba(200,160,255,0.7);
+  margin-bottom:  var(--space-2);
+}
+
+.slide-costume-name {
+  font-family:  var(--font-editorial);
+  font-size:    clamp(1.4rem, 3vw, var(--text-3xl));
+  font-weight:  var(--weight-medium);
+  color:        var(--color-champagne);
+  line-height:  var(--leading-snug);
+  text-shadow:  0 2px 24px rgba(0,0,0,0.8);
+}
+
+/* ── Slideshow nav dots ── */
+.slideshow-dots {
+  position:        absolute;
+  bottom:          var(--space-8);
+  left:            50%;
+  transform:       translateX(-50%);
+  display:         flex;
+  gap:             var(--space-3);
+  z-index:         20;
+  pointer-events:  auto;
+}
+
+.slideshow-dot {
+  width:            8px;
+  height:           8px;
+  border-radius:    50%;
+  background:       rgba(180,120,255,0.3);
+  border:           1px solid rgba(180,120,255,0.5);
+  cursor:           pointer;
+  transition:       background var(--duration-normal) var(--ease-out),
+                    transform  var(--duration-normal) var(--ease-spring);
+  padding:          0;
+}
+.slideshow-dot:hover  { background: rgba(180,120,255,0.6); }
+.slideshow-dot.is-active {
+  background:  rgba(201,162,39,0.9);
+  border-color:rgba(201,162,39,0.9);
+  transform:   scale(1.4);
+}
+
+/* ── Prev/Next arrows ── */
+.slideshow-arrow {
+  position: absolute;
+  top:      50%;
+  transform:translateY(-50%);
+  z-index:  20;
+  width:    48px;
+  height:   48px;
+  display:  flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30,10,60,0.5);
+  border:   1px solid rgba(180,120,255,0.25);
+  border-radius: 50%;
+  cursor:   pointer;
+  transition: background var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+  color:    rgba(200,160,255,0.7);
+  font-size:var(--text-lg);
+  line-height: 1;
+  padding:  0;
+  user-select: none;
+}
+.slideshow-arrow:hover, .slideshow-arrow:focus-visible {
+  background:   rgba(60,20,120,0.7);
+  border-color: rgba(200,160,255,0.5);
+  color:        var(--color-champagne);
+}
+.slideshow-arrow-prev { left:  var(--space-6); }
+.slideshow-arrow-next { right: var(--space-6); }
+
+/* How It Works styles live in home.css (single source). */
+
+/* ─────────────────────────────────────────────────────────
+   REDUCED MOTION — stop all smoke / slideshow animations
+───────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .smoke,
+  .smoke-particle,
+  .slide-image { animation: none !important; }
+
+  .smoke-stage { opacity: 0.4; } /* keep atmosphere, just freeze it */
+
+  .slide { transition: opacity 0.01ms !important; }
+}

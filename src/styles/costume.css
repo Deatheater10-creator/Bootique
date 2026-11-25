@@ -1,0 +1,64 @@
+/* ============================================================
+   KIROWEEN — Costume stage (renderer output)
+   Layers are full-canvas elements stacked in one box whose aspect
+   ratio comes from the pose set (set inline by the renderer), so SVG
+   placeholders and raster art line up without per-layer offsets.
+   Viewer controls live in garment-preview.css.
+   ============================================================ */
+
+.garment-preview {
+  margin: 0;
+}
+
+.costume-stage {
+  position:      relative;
+  width:         100%;
+  aspect-ratio:  2 / 3; /* default; renderer sets the pose's ratio */
+  overflow:      hidden;
+  border-radius: var(--gp-radius, 22px);
+  isolation:     isolate; /* keep layer z-indexes local to the stage */
+  background:    #1e0d38;
+}
+
+.costume-layer {
+  position:       absolute;
+  inset:          0;
+  width:          100%;
+  height:         100%;
+  display:        block;
+  pointer-events: none;
+  user-select:    none;
+  transition:     opacity 0.2s ease-out;
+}
+
+img.costume-layer {
+  object-fit: contain;
+}
+
+/* Selection: darken the other components (not transparency, which would
+   show the body through them), outline the selected one */
+.costume-stage[data-has-selection] .costume-layer:not(.is-selected):not([data-band="base"]) {
+  filter: brightness(0.5) saturate(0.55);
+}
+.costume-layer.is-selected {
+  filter: drop-shadow(0 0 2px var(--gp-accent, #e2bc4a)) drop-shadow(0 0 6px var(--gp-accent, #e2bc4a));
+}
+
+.garment-preview-caption {
+  margin-top:  0.75rem;
+  font-family: var(--font-body, inherit);
+  font-size:   0.875rem;
+  opacity:     0.8;
+}
+
+.garment-preview-caption strong {
+  display:     block;
+  font-family: var(--font-editorial, inherit);
+  font-size:   1.25rem;
+  font-weight: 600;
+  opacity:     1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .costume-layer { transition: none; }
+}

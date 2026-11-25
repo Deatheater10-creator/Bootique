@@ -1,0 +1,102 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add dependencies and script folder": [
+      {
+        "executionId": "d24dc2d9-73de-4e2c-a3db-e3c13fc83e61",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795171703691
+      },
+      {
+        "executionId": "d24dc2d9-73de-4e2c-a3db-e3c13fc83e61",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795172037743
+      }
+    ],
+    "1.2 Write the placeholder avatar generator script": [
+      {
+        "executionId": "d24dc2d9-73de-4e2c-a3db-e3c13fc83e61",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795172128477
+      },
+      {
+        "executionId": "d24dc2d9-73de-4e2c-a3db-e3c13fc83e61",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795172385643
+      },
+      {
+        "executionId": "591cf9f7-50cd-4a66-8bf5-334bf300df97",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795174843697
+      },
+      {
+        "executionId": "591cf9f7-50cd-4a66-8bf5-334bf300df97",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795176278760
+      }
+    ],
+    "1.3 Write the cape generator script": [
+      {
+        "executionId": "a3917e97-fdb2-4b52-83c2-3faf2db497d4",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795177234443
+      },
+      {
+        "executionId": "d636965f-ca96-4a2f-815e-65881c16dca4",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795178555461
+      }
+    ],
+    "1.4 Build the PoC page with scene, lights and orbit/zoom": [
+      {
+        "executionId": "f9e26604-e7a9-497c-b390-0e9e93310cd2",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795178760576
+      },
+      {
+        "executionId": "08daeae4-c74c-4293-91a8-bd6f278de96e",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795179666540
+      },
+      {
+        "executionId": "ac24879e-6146-45f2-82c1-87ca53260edd",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795179924604
+      },
+      {
+        "executionId": "1362ef99-313c-4cd5-9616-1e53290bd218",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795180890070
+      }
+    ],
+    "1.5 Add PoC overlay and preset view buttons": [
+      {
+        "executionId": "b4354554-0302-4ca2-8775-04068be1cd6f",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795181210421
+      },
+      {
+        "executionId": "dad95c78-ab6c-4a26-a7ef-916eae807aa3",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795182074619
+      }
+    ],
+    "1. Prove the 3D foundation on the target HD 520": [
+      {
+        "executionId": "7f517805-9455-46dc-ac12-196a9d8f8a9c",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795183589319
+      },
+      {
+        "executionId": "3a7e7b1b-1f81-4f9d-9f8e-a0ec8e82f2cf",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795193236780
+      },
+      {
+        "executionId": "3a7e7b1b-1f81-4f9d-9f8e-a0ec8e82f2cf",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795193961426
+      }
+    ]
+  }
+}

@@ -1,0 +1,193 @@
+/* ============================================================
+   KIROWEEN — ANIMATION SYSTEM
+   CSS handles: fabric motion, UI micro-interactions, looping effects.
+   Page entrance / scroll reveals are handled by GSAP (see animations.js).
+   All durations respect the reduced-motion token overrides in global.css.
+   ============================================================ */
+
+/* ────────────────────────────────────────────────────────────
+   1. FABRIC — Sway (sleeves, skirts, loose panels)
+──────────────────────────────────────────────────────────── */
+@keyframes sway {
+  0%   { transform: rotate(-1.8deg) translateX(-3px); }
+  50%  { transform: rotate( 1.8deg) translateX( 3px); }
+  100% { transform: rotate(-1.8deg) translateX(-3px); }
+}
+.anim-sway {
+  animation: sway var(--duration-sway) var(--ease-fabric) infinite;
+  transform-origin: top center;
+}
+
+/* ────────────────────────────────────────────────────────────
+   2. FABRIC — Flow (capes, trailing fabric)
+──────────────────────────────────────────────────────────── */
+@keyframes flow {
+  0%   { transform: rotate(-3deg)   translateX(-4px) scaleX(0.975); }
+  33%  { transform: rotate( 1.8deg) translateX( 3px) scaleX(1.01); }
+  66%  { transform: rotate(-1.2deg) translateX(-2px) scaleX(0.99); }
+  100% { transform: rotate(-3deg)   translateX(-4px) scaleX(0.975); }
+}
+.anim-flow {
+  animation: flow var(--duration-flow) var(--ease-fabric) infinite;
+  transform-origin: top center;
+}
+
+/* ────────────────────────────────────────────────────────────
+   3. FABRIC — Shimmer (satin, metallic, jewelled details)
+──────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.anim-shimmer {
+  background-image: var(--gradient-shimmer);
+  background-size:  200% 100%;
+  animation: shimmer var(--duration-shimmer) linear infinite;
+}
+
+/* ────────────────────────────────────────────────────────────
+   4. FABRIC — Breathe (very subtle scale for body garments)
+──────────────────────────────────────────────────────────── */
+@keyframes breathe {
+  0%, 100% { transform: scale(1);    }
+  50%       { transform: scale(1.012); }
+}
+.anim-breathe {
+  animation: breathe 5s var(--ease-in-out) infinite;
+  transform-origin: center bottom;
+}
+
+/* ────────────────────────────────────────────────────────────
+   5. UI — Float (decorative background elements)
+──────────────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+.anim-float           { animation: float 4200ms var(--ease-in-out) infinite; }
+.anim-float-delayed-1 { animation: float 4000ms  600ms var(--ease-in-out) infinite; }
+.anim-float-delayed-2 { animation: float 4600ms 1200ms var(--ease-in-out) infinite; }
+.anim-float-delayed-3 { animation: float 3800ms 1800ms var(--ease-in-out) infinite; }
+
+/* ────────────────────────────────────────────────────────────
+   6. UI — Sparkle (star/gem decorative elements)
+──────────────────────────────────────────────────────────── */
+@keyframes sparkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.75) rotate(0deg);   }
+  50%       { opacity: 1;   transform: scale(1.15) rotate(180deg); }
+}
+.anim-sparkle            { animation: sparkle 2200ms var(--ease-in-out) infinite; }
+.anim-sparkle-delayed-1  { animation: sparkle 2000ms  400ms var(--ease-in-out) infinite; }
+.anim-sparkle-delayed-2  { animation: sparkle 2600ms  900ms var(--ease-in-out) infinite; }
+
+/* ────────────────────────────────────────────────────────────
+   7. UI — Pulse glow (used on hero CTA only)
+──────────────────────────────────────────────────────────── */
+@keyframes pulseGold {
+  0%, 100% { box-shadow: var(--shadow-md), var(--shadow-glow-gold); }
+  50%       { box-shadow: var(--shadow-lg), 0 0 48px rgba(201,162,39,0.65); }
+}
+.anim-pulse-gold {
+  animation: pulseGold 2600ms var(--ease-in-out) infinite;
+}
+
+/* ────────────────────────────────────────────────────────────
+   8. GARMENT LAYER INTERACTIONS
+──────────────────────────────────────────────────────────── */
+.garment-layer {
+  transition:
+    filter    var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-spring);
+}
+.garment-layer.is-hovered {
+  filter:    brightness(1.18) saturate(1.25);
+  transform: translateY(-4px) scale(1.025);
+  z-index:   var(--z-raised);
+}
+.garment-layer.is-selected {
+  filter:     brightness(1.25) saturate(1.35);
+  box-shadow: var(--shadow-glow-gold);
+}
+
+/* ────────────────────────────────────────────────────────────
+   9. CARD INTERACTIONS (hover — touch via .is-tapped)
+──────────────────────────────────────────────────────────── */
+.costume-card {
+  transition:
+    transform    var(--duration-medium) var(--ease-spring),
+    box-shadow   var(--duration-medium) var(--ease-out),
+    border-color var(--duration-medium) var(--ease-out);
+}
+.costume-card:hover, .costume-card.is-tapped {
+  transform:    translateY(-6px);
+  box-shadow:   var(--shadow-card-hover);
+  border-color: var(--color-gold);
+}
+
+/* Theme cards — each has its own hover color set via inline style */
+.theme-card {
+  transition:
+    transform    var(--duration-medium) var(--ease-spring),
+    box-shadow   var(--duration-medium) var(--ease-out);
+}
+.theme-card:hover, .theme-card.is-tapped {
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* ────────────────────────────────────────────────────────────
+   10. NAV LINK UNDERLINE SLIDE
+──────────────────────────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  display:  inline-block;
+  padding-block-end: 3px;
+}
+.nav-link::after {
+  content:       '';
+  position:      absolute;
+  bottom:        0; left: 0;
+  width:         0; height: 2px;
+  background:    var(--gradient-gold);
+  border-radius: var(--radius-full);
+  transition:    width var(--duration-normal) var(--ease-out);
+}
+.nav-link:hover::after,
+.nav-link.is-active::after { width: 100%; }
+
+/* ────────────────────────────────────────────────────────────
+   11. NAVBAR SCROLL STATE
+──────────────────────────────────────────────────────────── */
+.navbar {
+  transition: background var(--duration-slow) var(--ease-out),
+              box-shadow  var(--duration-slow) var(--ease-out);
+}
+.navbar.is-scrolled {
+  background: rgba(10, 5, 22, 0.95) !important;
+  box-shadow: 0 2px 24px rgba(0,0,0,0.5);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+}
+
+/* ────────────────────────────────────────────────────────────
+   12. PAGE TRANSITION (fallback when GSAP not ready)
+──────────────────────────────────────────────────────────── */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-view {
+  animation: pageFadeIn var(--duration-medium) var(--ease-out) both;
+}
+
+/* ────────────────────────────────────────────────────────────
+   13. SKELETON LOADER
+──────────────────────────────────────────────────────────── */
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: 0.85; }
+}
+.skeleton {
+  background: var(--color-surface-raised, #2a1250);
+  border-radius: var(--radius-md);
+  animation: skeletonPulse 1900ms var(--ease-in-out) infinite;
+}

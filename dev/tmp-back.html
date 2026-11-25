@@ -1,0 +1,12 @@
+﻿<!doctype html><html><head><meta charset="utf-8"><title>tmp</title>
+<link rel="stylesheet" href="/src/styles/global.css"><link rel="stylesheet" href="/src/styles/garment-preview.css"></head>
+<body style="background:#1a1a22;color:#eee"><div id="root" style="display:flex;gap:20px;padding:10px"></div>
+<script type="module">
+import { createGarmentPreview } from '/src/components/garment-preview.js';
+import { getCuratedOutfit } from '/src/data/catalogue.js';
+for (const id of ['nocturne-count','coven-witch']) {
+  const p = createGarmentPreview(getCuratedOutfit(id), { caption: true, controls: true });
+  p.element.dataset.outfit = id; p.element.style.width='420px';
+  document.getElementById('root').append(p.element);
+}
+</script></body></html>

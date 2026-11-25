@@ -1,0 +1,89 @@
+---
+inclusion: fileMatch
+fileMatchPattern: "{api/**,src/ai/**,fixtures/**}"
+---
+
+# AI pipeline — prompts, schemas and flow
+
+Three stages: **concept** (Gemini text) → **paint** (Nano Banana, 4 views) → **forge** (Tripo,
+optional). Prompts below are starting points; tune wording, keep the rules.
+
+## Shared system instruction (every Gemini text call)
+> You are the head designer of BOOtique, a haunted costume boutique. You turn a visitor's wish
+> into one Halloween costume that looks striking, means something personal to them, and could
+> really be made or bought. Your humour is dry and playful, never mean. Follow these rules:
+> no costumes based on ethnic, cultural or religious identity, real people, or mocking
+> disabilities, bodies or tragedies; nothing sexualised; no realistic gore; reinterpret famous
+> characters as original designs without logos or trademarks. If a wish breaks a rule, set
+> `refused` and suggest a fun alternative instead. Answer only with JSON matching the schema.
+
+## Stage 1 — Concept (`/api/concept`, `TEXT_MODEL`)
+**New costume input:** `{ wish: string }`
+**Alteration input:** `{ wish, current: Concept, alteration: string }` → return the updated
+concept; keep the name unless the alteration changes the idea; fill `change_summary`.
+
+**Prompt (new costume):**
+> Wish: "{wish}". Design one costume. Name it with a short familiar phrase that gains a spooky
+> double meaning (style: "Lost in Orbit", "Ghosted", "Fangs a Latte"). Write a cheeky one-line
+> tagline. In `why_this_is_you`, connect the costume to the visitor's own words in 2 sentences,
+> second person. `visual_brief` must describe the full costume precisely for an image model:
+> garments, materials, textures, colours, accessories, silhouette — no people, faces, text or logos.
+
+**Schema `Concept`:**
+```js
+{
+  refused: null | { reason: string, alternative_wish: string },
+  name: string,               // "Fangs a Latte"
+  tagline: string,            // ≤ 20 words
+  wish_quote: string,         // the visitor's words, shortened if long
+  why_this_is_you: string,    // 2 sentences
+  palette: [{ name: string, hex: string }],          // 3–5 colours
+  pieces: [{ name: string, material: string, colour: string }],  // 3–8 pieces
+  visual_brief: string,       // 60–120 words
+  safety_notes: string[],
+  change_summary: string | null   // alterations only
+}
+```
+
+## Stage 2 — Paint (`/api/paint`, `IMAGE_MODEL`, aspect ratio 3:4)
+Views: `front`, `right`, `back`, `left` (90° apart). Paint `front` first and show it immediately;
+then paint the other three **with the front image passed as a reference image**.
+
+**Front prompt:**
+```
+Full-body photograph of a Halloween costume displayed on a faceless matte grey mannequin with a
+simple stand. Costume: {visual_brief}. Colour palette: {palette}.
+Front view, centred, the entire figure visible from head to stand, plain neutral grey background,
+soft even studio lighting, sharp fabric detail. No people, no face, no text, no logos.
+```
+**Other views (with the front image attached):**
+```
+The attached image shows a costume on a mannequin. Show exactly the same costume on the same
+mannequin, same background and lighting, seen from the {right side | back | left side}.
+Keep every colour, material and detail consistent. Full figure visible. No text.
+```
+**Alteration:** edit the current front image with the change ("{alteration}"), keeping everything
+else identical; then repaint the other three views from the new front.
+
+Return each image to the browser as soon as it is ready. Every version of the four views is kept.
+
+## Stage 3 — Forge in 3D (`/api/forge`, `/api/forge-status`)
+- Send the four views to Tripo as a **multi-view task** (multiple images cost the same as one).
+  Check the docs for the exact task type, the view order it expects, image upload steps and
+  output format. Request a GLB with texture.
+- Tripo tasks are asynchronous: `forge` starts the task and returns its id; the browser polls
+  `forge-status` every few seconds and shows progress.
+- When finished, the GLB is downloaded once and stored in the wardrobe (result links may expire).
+  Check the file size: Vercel functions have response size limits, so confirm with the owner how
+  the GLB reaches the browser if it is too large to pass through a function.
+- Show remaining Tripo credits (Tripo has a balance endpoint) and disable Forge politely when
+  credits or limits run out. The painted turntable always keeps working.
+
+## Errors (all stages)
+Friendly, themed messages; never show raw errors or keys. Timeouts: text 30 s, image 60 s.
+Safety refusals from Gemini or Nano Banana become a gentle "the spirits won't sew that one"
+message with the suggested alternative.
+
+## Mock mode (`MOCK_AI=1`)
+`fixtures/` holds one complete costume: concept JSON, four view images, a small GLB. Every stage
+returns these with realistic delays (concept ~1 s, each view ~2 s, forge ~10 s with progress).

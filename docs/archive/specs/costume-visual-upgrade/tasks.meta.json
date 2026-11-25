@@ -1,0 +1,684 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add test tooling and record the baseline": [
+      {
+        "executionId": "7d49a755-db83-4462-bd4a-e74583149c87",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794932425269
+      },
+      {
+        "executionId": "7d49a755-db83-4462-bd4a-e74583149c87",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794932562659
+      }
+    ],
+    "1.2 Implement `src/engine/geometry.js`": [
+      {
+        "executionId": "7d49a755-db83-4462-bd4a-e74583149c87",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794932568509
+      },
+      {
+        "executionId": "7d49a755-db83-4462-bd4a-e74583149c87",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794932745512
+      }
+    ],
+    "1. Stage 0: Test infrastructure and geometry": [
+      {
+        "executionId": "7d49a755-db83-4462-bd4a-e74583149c87",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794932745718
+      }
+    ],
+    "2.1 Write tests for the partial edits and fix any defects they expose": [
+      {
+        "executionId": "7d49a755-db83-4462-bd4a-e74583149c87",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794932752108
+      },
+      {
+        "executionId": "7d49a755-db83-4462-bd4a-e74583149c87",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933011751
+      }
+    ],
+    "2. Stage 1: Verify the untested partial edits (velvet, foldStyle, rim, lace)": [
+      {
+        "executionId": "7d49a755-db83-4462-bd4a-e74583149c87",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933011922
+      }
+    ],
+    "3. Checkpoint - Stage 1 complete": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933166035
+      },
+      {
+        "executionId": "d64be6eb-1dee-48e6-ac65-d3d137154cd7",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933221184
+      },
+      {
+        "executionId": "d64be6eb-1dee-48e6-ac65-d3d137154cd7",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933394084
+      }
+    ],
+    "4.1 Add the `closure` shape kind": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933166216
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933512784
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933625096
+      }
+    ],
+    "4.2 Retag closures in the Witch templates": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933166332
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933631089
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934003452
+      }
+    ],
+    "4.3 Audit and fix Witch template construction": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933166424
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934008747
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934203763
+      }
+    ],
+    "5.1 Write back-panel opacity tests and fix any defects": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933166523
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934210079
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934414959
+      }
+    ],
+    "6. Checkpoint - Stages 2 and 3 complete": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933166623
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934420979
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934538548
+      }
+    ],
+    "7.1 Implement `src/engine/silhouette.js`": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933166726
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934544599
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934795807
+      }
+    ],
+    "7.2 Hook markers into `resolveOutfit` and add Witch markers": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933166915
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934801831
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794935048099
+      }
+    ],
+    "8.1 Add `bodyOf`, pose contacts and anchor consistency tests": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933167035
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794935054202
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794935336638
+      }
+    ],
+    "8.2 Implement `src/engine/fit-check.js`": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933167144
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794935342104
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794935601373
+      }
+    ],
+    "8.4 Write rook structure and layer order tests": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933167246
+      },
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794935606948
+      },
+      {
+        "executionId": "9001b0b8-a3cc-4a61-92a6-56f81c3d9777",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794935748518
+      },
+      {
+        "executionId": "9001b0b8-a3cc-4a61-92a6-56f81c3d9777",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794935906827
+      }
+    ],
+    "9. Checkpoint - Stages 4 and 5 complete": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933167348
+      },
+      {
+        "executionId": "9001b0b8-a3cc-4a61-92a6-56f81c3d9777",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794935912661
+      },
+      {
+        "executionId": "9001b0b8-a3cc-4a61-92a6-56f81c3d9777",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794936003898
+      }
+    ],
+    "10.1 Add Vampire catalogue data": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933167444
+      },
+      {
+        "executionId": "9001b0b8-a3cc-4a61-92a6-56f81c3d9777",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794936010066
+      },
+      {
+        "executionId": "9001b0b8-a3cc-4a61-92a6-56f81c3d9777",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794936199134
+      }
+    ],
+    "10.2 Add Vampire templates": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933167548
+      },
+      {
+        "executionId": "9001b0b8-a3cc-4a61-92a6-56f81c3d9777",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794936205362
+      },
+      {
+        "executionId": "9001b0b8-a3cc-4a61-92a6-56f81c3d9777",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794936696942
+      }
+    ],
+    "10.3 Add the `nocturne-count` outfit and its markers": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933167653
+      },
+      {
+        "executionId": "9001b0b8-a3cc-4a61-92a6-56f81c3d9777",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794936698227
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794994202228
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794994342576
+      }
+    ],
+    "11.1 Add Superhero catalogue data": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933167756
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794994349125
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794994714460
+      }
+    ],
+    "11.2 Add Superhero templates": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933167871
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794994720292
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794995120741
+      }
+    ],
+    "11.3 Add the `midnight-vanguard` outfit and update theme gaps": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933167964
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794995127723
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794995770055
+      }
+    ],
+    "12. Checkpoint - Stages 6 and 7 complete": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933168063
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794995775748
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794995993817
+      }
+    ],
+    "13.1 Implement `src/components/viewer-logic.js`": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933168230
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794996007108
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794996152566
+      }
+    ],
+    "13.3 Implement `src/engine/hit-test.js`": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933168396
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794996157896
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794996333106
+      }
+    ],
+    "13.5 Add the reduced-motion listener to `src/engine/motion.js`": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933168493
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794996339829
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794996557029
+      }
+    ],
+    "13.6 Rewire `src/components/garment-preview.js`": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933168591
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794996563954
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794997036163
+      }
+    ],
+    "13.7 Update `src/styles/garment-preview.css`": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933168706
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794997042109
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794997231729
+      }
+    ],
+    "14. Checkpoint - Stage 8 complete": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933168805
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794997231981
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794997502545
+      }
+    ],
+    "15.1 Extract `resolveBrokenImage` in `src/engine/renderer.js`": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933168906
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794997513759
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794997663061
+      }
+    ],
+    "16.1 Author the standing-back mannequin and anchors": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933169010
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794997672038
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794998429182
+      }
+    ],
+    "16.2 Draw the Vampire back templates and declare them": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933169125
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794998429799
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794999010286
+      }
+    ],
+    "16.3 Implement `src/engine/pose-readiness.js`": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933169308
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794999010657
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794999591328
+      }
+    ],
+    "16.4 Gate the status change for `standing-back`": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933169459
+      },
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794999591648
+      },
+      {
+        "executionId": "9d4e8a19-3cb3-44ae-b0d0-809ae10b2406",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795001921818
+      },
+      {
+        "executionId": "9d4e8a19-3cb3-44ae-b0d0-809ae10b2406",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795002600533
+      }
+    ],
+    "18. Checkpoint - Stages 9 to 11 complete": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933169559
+      },
+      {
+        "executionId": "9d4e8a19-3cb3-44ae-b0d0-809ae10b2406",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795002600900
+      },
+      {
+        "executionId": "9d4e8a19-3cb3-44ae-b0d0-809ae10b2406",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795002843910
+      }
+    ],
+    "19.1 Run the full suite and build, then write the Final_Report": [
+      {
+        "executionId": "06f29015-b3e2-4675-bcbb-a4d4a06ec432",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794933169660
+      },
+      {
+        "executionId": "9d4e8a19-3cb3-44ae-b0d0-809ae10b2406",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795002844686
+      },
+      {
+        "executionId": "9d4e8a19-3cb3-44ae-b0d0-809ae10b2406",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795003171008
+      }
+    ],
+    "4. Stage 2: Closure kind and Witch construction": [
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934203930
+      }
+    ],
+    "5. Stage 3: Opaque cape back panels": [
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794934415183
+      }
+    ],
+    "7. Stage 4: Silhouette markers": [
+      {
+        "executionId": "0d25dcd1-4516-48be-9f1e-eb4a3602c2ec",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794935048297
+      }
+    ],
+    "8. Stage 5: Mannequin fit, rook structure and layer order": [
+      {
+        "executionId": "9001b0b8-a3cc-4a61-92a6-56f81c3d9777",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794935907002
+      }
+    ],
+    "10. Stage 6: Vampire reference costume": [
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794994342785
+      }
+    ],
+    "11. Stage 7: Superhero reference costume": [
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794995770357
+      }
+    ],
+    "13. Stage 8: Viewer touch, keyboard and live announcements": [
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794997232395
+      }
+    ],
+    "15. Stage 9: Raster readiness, performance and integrity": [
+      {
+        "executionId": "4a2e84a3-2145-471a-8345-70bd16ba0161",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1794997663334
+      }
+    ],
+    "16. Stage 10: Standing-back pose pilot (Vampire costume)": [
+      {
+        "executionId": "9d4e8a19-3cb3-44ae-b0d0-809ae10b2406",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795002601137
+      }
+    ],
+    "19. Stage 12: Final verification and report": [
+      {
+        "executionId": "9d4e8a19-3cb3-44ae-b0d0-809ae10b2406",
+        "chatSessionId": "sess_03f60bd7-8a60-4812-b8e9-0f22f4720e60",
+        "timestamp": 1795003171532
+      }
+    ]
+  }
+}

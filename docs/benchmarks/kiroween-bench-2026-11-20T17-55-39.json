@@ -1,0 +1,125 @@
+{
+  "schema": "kiroween-poc-bench/1",
+  "timestamp": "2026-11-20T15:55:39.020Z",
+  "page": "/dev/3d-poc.html?bench=60",
+  "durationS": 60,
+  "warmupS": 3,
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "devicePixelRatio": 0.5,
+    "pixelRatio": 0.5,
+    "canvas": {
+      "cssWidth": 2640,
+      "cssHeight": 1288,
+      "width": 1320,
+      "height": 644
+    },
+    "viewport": {
+      "width": 2640,
+      "height": 1288
+    },
+    "hardwareConcurrency": 4,
+    "deviceMemoryGB": 8,
+    "gpu": {
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (Intel)",
+      "source": "WEBGL_debug_renderer_info"
+    },
+    "softwareRendering": false
+  },
+  "frames": {
+    "frames": 3603,
+    "durationMs": 60004.3,
+    "avgFps": 60.05,
+    "slowestWindowFps": 59,
+    "slowestWindowStartS": 56.67,
+    "frameMs": {
+      "mean": 16.65,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.9,
+      "max": 33.2
+    },
+    "cpuMs": {
+      "mean": 0.98,
+      "p50": 1,
+      "p95": 1.6,
+      "p99": 1.9,
+      "max": 10.9
+    }
+  },
+  "heap": {
+    "available": true,
+    "pageLoadMB": 10.7,
+    "startMB": 13.6,
+    "peakMB": 14.7,
+    "endMB": 14,
+    "peakIncreaseFromLoadMB": 4
+  },
+  "renderer": {
+    "calls": 4,
+    "triangles": 25628,
+    "textures": 4,
+    "geometries": 4,
+    "programs": 3
+  },
+  "scene": {
+    "meshes": 4,
+    "lights": {
+      "directional": 1,
+      "hemisphere": 1,
+      "other": 0
+    },
+    "shadows": false,
+    "pose": "stand",
+    "hiddenZones": []
+  },
+  "pageMemoryIncreaseMB": null,
+  "thresholds": {
+    "minAvgFps": 30,
+    "minWindowFps": 24,
+    "maxCalls": 10,
+    "maxTriangles": 40000
+  },
+  "checks": [
+    {
+      "id": "avgFps",
+      "label": "Average fps",
+      "value": 60.05,
+      "limit": "≥ 30",
+      "pass": true,
+      "gating": true,
+      "requirement": "14.10"
+    },
+    {
+      "id": "slowestWindowFps",
+      "label": "Slowest 1-s window fps",
+      "value": 59,
+      "limit": "≥ 24",
+      "pass": true,
+      "gating": true,
+      "requirement": "12.11"
+    },
+    {
+      "id": "calls",
+      "label": "Draw calls",
+      "value": 4,
+      "limit": "≤ 10",
+      "pass": true,
+      "gating": true,
+      "requirement": "14.9"
+    },
+    {
+      "id": "triangles",
+      "label": "Triangles",
+      "value": 25628,
+      "limit": "≤ 40000",
+      "pass": true,
+      "gating": true,
+      "requirement": "14.9"
+    }
+  ],
+  "pass": true,
+  "validHardwareRun": true,
+  "notes": []
+}

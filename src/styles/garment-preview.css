@@ -1,0 +1,197 @@
+/* ============================================================
+   KIROWEEN — Garment preview controls (isolated)
+   Neutral styles for the reusable viewer. Everything is scoped to
+   .garment-preview / .gp-* and themed through the custom properties
+   below, so a frontend redesign can restyle or replace this file
+   without touching the renderer or the component.
+   ============================================================ */
+
+.garment-preview {
+  --gp-fg:      currentColor;
+  --gp-muted:   color-mix(in srgb, currentColor 65%, transparent);
+  --gp-border:  color-mix(in srgb, currentColor 25%, transparent);
+  --gp-bg:      color-mix(in srgb, currentColor 6%, transparent);
+  --gp-accent:  #e2bc4a;
+  --gp-radius:  10px;
+  --gp-font:    inherit;
+  --gp-gap:     10px;
+  margin: 0;
+  font-family: var(--gp-font);
+  color: var(--gp-fg);
+}
+
+.garment-preview.has-controls {
+  display: grid;
+  gap: var(--gp-gap);
+}
+
+/* Toolbar */
+.gp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gp-gap);
+  align-items: center;
+}
+.gp-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.gp-btn {
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  padding: 6px 10px;
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius);
+  background: var(--gp-bg);
+  color: inherit;
+  cursor: pointer;
+}
+.gp-btn:hover:not(:disabled) { border-color: var(--gp-accent); }
+.gp-btn[aria-pressed="true"] {
+  border-color: var(--gp-accent);
+  background: color-mix(in srgb, var(--gp-accent) 22%, transparent);
+}
+.gp-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.gp-zoom-level {
+  font-size: 0.75rem;
+  min-width: 3.2em;
+  text-align: center;
+  color: var(--gp-muted);
+}
+
+/* Stage viewport: zoom and pan */
+.gp-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--gp-radius);
+  touch-action: pan-y;
+}
+.gp-viewport.is-zoomed { cursor: grab; touch-action: none; }
+.gp-viewport.is-zoomed:active,
+.gp-viewport.is-dragging { cursor: grabbing; }
+.gp-viewport.is-dragging { user-select: none; -webkit-user-select: none; }
+.gp-pan {
+  transform-origin: 50% 50%;
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+/* Side panel */
+.gp-panel {
+  display: grid;
+  gap: var(--gp-gap);
+  font-size: 0.85rem;
+}
+.gp-heading {
+  margin: 0;
+  font-weight: 600;
+}
+.gp-components {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.gp-component-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.gp-component { flex: 1 1 auto; text-align: left; }
+.gp-component-row.is-unavailable .gp-component { font-style: italic; }
+.gp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--gp-muted);
+}
+.gp-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--gp-muted);
+}
+.gp-details dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 10px;
+  margin: 6px 0 0;
+}
+.gp-details dt { color: var(--gp-muted); }
+.gp-details dd { margin: 0; }
+.gp-description { margin: 4px 0 0; }
+
+@media (min-width: 720px) {
+  .garment-preview.has-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 280px);
+    grid-template-areas: "toolbar toolbar" "stage panel" "caption caption";
+    align-items: start;
+  }
+  .garment-preview.has-controls .gp-toolbar  { grid-area: toolbar; }
+  .garment-preview.has-controls .gp-viewport { grid-area: stage; }
+  .garment-preview.has-controls .gp-panel    { grid-area: panel; }
+  .garment-preview.has-controls .garment-preview-caption { grid-area: caption; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-pan { transition: none; }
+}
+
+/* ---- Accessibility and input rules (task 13.7) ---- */
+
+/* 44 x 44 px minimum targets */
+.gp-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+/* The label is the hit area; clicking it toggles the checkbox */
+.gp-toggle {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Focus ring: gold #e2bc4a outline over a #0d1b3e halo, so the ring keeps
+   >= 3:1 contrast on both dark and light adjacent surfaces */
+.gp-btn:focus-visible,
+.gp-viewport:focus-visible,
+.gp-toggle input:focus-visible {
+  outline: 3px solid #e2bc4a;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #0d1b3e;
+}
+
+/* aria-disabled: focusable, dimmed, tooltips still work */
+.gp-btn[aria-disabled="true"],
+.gp-toggle input[aria-disabled="true"],
+.gp-toggle:has(input[aria-disabled="true"]) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.gp-btn[aria-disabled="true"]:hover { border-color: var(--gp-border); }
+
+/* Visually hidden, still read by assistive tech */
+.gp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Reduced motion */
+.gp-reduced .gp-pan { transition: none; }
