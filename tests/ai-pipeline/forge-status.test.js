@@ -196,7 +196,7 @@ test('handler: POST gives 405, GET gives no-store JSON', async () => {
 });
 
 test('handler in mock mode (no delay) returns success for a task started by the mock forge', async () => {
-  const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(16, 1)]);
+  const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(16, 1), Buffer.from([0xff, 0xd9])]);
   const image = `data:image/jpeg;base64,${jpeg.toString('base64')}`;
   const call = async (body) => {
     const res = fakeRes();

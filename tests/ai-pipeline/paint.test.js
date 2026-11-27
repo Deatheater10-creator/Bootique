@@ -177,7 +177,7 @@ test('other model errors give internal_error and restore counters', async () => 
 });
 
 test('oversized JPEG from the model gives 502 and restores counters', async () => {
-  const big = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(1024 * 1024)]);
+  const big = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(1024 * 1024), Buffer.from([0xff, 0xd9])]);
   const image = { async paint() { return { data: big, mimeType: 'image/jpeg' }; } };
   const { run, used, images } = setup({ image });
   await rejects(run(), 'internal_error', 502);

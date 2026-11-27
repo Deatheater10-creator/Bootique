@@ -33,6 +33,7 @@ import { TOKEN_TTL_SECONDS, getStore } from './store.js';
 import { getLimiter, limitError } from './limiter.js';
 import { mockDelay, loadFixture, viewFixtureName } from './mock.js';
 import { createImageClient } from './image.js';
+import { decodeJpeg, isValidJpeg } from './jpeg.js';
 
 export const MAX_ALTERATION = 500;
 export const MAX_REFERENCE_BYTES = 1024 * 1024;
@@ -45,21 +46,11 @@ const bad = (message) => new FriendlyError(CODES.BAD_REQUEST, message, 400);
 const invalidToken = () =>
   new FriendlyError(CODES.INVALID_TOKEN, 'This costume ticket is no longer valid. Please design the costume again.', 403);
 
-export const isJpeg = (buf) => buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+export const isJpeg = isValidJpeg;
 
 /** Decodes a JPEG data URL or bare base64 string. Throws 400 for anything else. */
 export function decodeJpegReference(value) {
-  if (typeof value !== 'string' || value === '') throw bad('The reference image must be a JPEG.');
-  let b64 = value;
-  const m = /^data:image\/jpeg;base64,/i.exec(value);
-  if (m) b64 = value.slice(m[0].length);
-  else if (value.startsWith('data:')) throw bad('The reference image must be a JPEG.');
-  if (b64.length > Math.ceil((MAX_REFERENCE_BYTES * 4) / 3) + 4) throw bad('The reference image is too large.');
-  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) throw bad('The reference image must be a JPEG.');
-  const buf = Buffer.from(b64, 'base64');
-  if (buf.length > MAX_REFERENCE_BYTES) throw bad('The reference image is too large.');
-  if (!isJpeg(buf)) throw bad('The reference image must be a JPEG.');
-  return buf;
+  return decodeJpeg(value, { maxBytes: MAX_REFERENCE_BYTES, label: 'reference image' });
 }
 
 /** Validates the body. Returns { view, concept, alteration, reference } or throws 400. */
@@ -221,7 +212,8 @@ export async function paintView({ body, deps = {} }) {
 
     const buf = result && toBuffer(result.data);
     if (!buf || buf.length === 0) throw internalError();
-    const jpeg = result.mimeType === 'image/jpeg' && isJpeg(buf);
+    // jpeg = declared image/jpeg AND a complete JPEG (SOI..EOI); otherwise the client converts.
+    const jpeg = result.mimeType === 'image/jpeg' && isValidJpeg(buf);
     const limit = jpeg ? MAX_REFERENCE_BYTES : MAX_NON_JPEG_BYTES;
     if (buf.length > limit) {
       throw new FriendlyError(CODES.INTERNAL_ERROR, 'The painted image came out too large. Please try again.', 502);

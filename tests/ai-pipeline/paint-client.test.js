@@ -41,7 +41,7 @@ test('paintFront edit sends frontImage and alteration', async () => {
   assert.equal(calls.length, 1);
   assert.equal(calls[0].view, 'front');
   assert.equal(calls[0].alteration, 'taller collar');
-  assert.deepEqual(calls[0].frontImage, front);
+  assert.deepEqual(calls[0].frontImage, front.dataUrl);
 });
 
 test('paintFront failure throws, no onView, and no side requests are made', async () => {
@@ -71,7 +71,7 @@ test('paintSides requests all three views in parallel with the front reference',
   assert.deepEqual(calls.map((c) => c.view).sort(), ['back', 'left', 'right']);
   for (const c of calls) {
     assert.equal(c.paintToken, 'tok.sig');
-    assert.deepEqual(c.frontImage, front);
+    assert.deepEqual(c.frontImage, front.dataUrl);
     assert.equal('alteration' in c, false);
   }
   assert.deepEqual(Object.keys(r.views).sort(), ['back', 'left', 'right']);

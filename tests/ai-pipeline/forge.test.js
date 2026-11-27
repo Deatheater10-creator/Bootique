@@ -13,7 +13,7 @@ const DAY = dayBucket(NOW);
 const V = 'visitor1';
 const IP = '203.0.113.9';
 
-const jpegBuf = (extra = 16) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(extra, 1)]);
+const jpegBuf = (extra = 16) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(extra, 1), Buffer.from([0xff, 0xd9])]);
 const jpegUrl = (buf = jpegBuf()) => `data:image/jpeg;base64,${buf.toString('base64')}`;
 const REFS = { front: 'tok-front', right: 'tok-right', back: 'tok-back', left: 'tok-left' };
 

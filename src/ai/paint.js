@@ -18,9 +18,22 @@ function safe(fn, ...args) {
   }
 }
 
+/**
+ * The server wants the front view as a data URL string. Callers may pass the string or the
+ * image object returned by paintFront/paintSides ({ dataUrl, ... }). Returns '' for anything else.
+ */
+export function toDataUrl(frontImage) {
+  const v = typeof frontImage === 'string' ? frontImage : frontImage && frontImage.dataUrl;
+  return typeof v === 'string' ? v : '';
+}
+
 async function paintOne({ concept, paintToken, view, frontImage, alteration, convert, signal, fetch }) {
   const body = { concept, paintToken, view };
-  if (frontImage) body.frontImage = frontImage;
+  if (frontImage) {
+    const url = toDataUrl(frontImage);
+    if (!url) throw new AiError('bad_request', 'The front image is not usable. Paint the front view first.');
+    body.frontImage = url;
+  }
   if (alteration) body.alteration = alteration;
   const raw = await postJSON('/api/paint', body, { signal, fetch });
   return ensureJpeg(raw, convert);
@@ -55,7 +68,7 @@ export async function paintSides({
   const valid = Array.isArray(missing) && missing.length > 0
     && new Set(missing).size === missing.length && missing.every((v) => SIDE_VIEWS.includes(v));
   if (!valid) throw new AiError('bad_request', 'Choose which views to paint.');
-  if (!frontImage) throw new AiError('bad_request', 'Paint the front view first.');
+  if (!toDataUrl(frontImage)) throw new AiError('bad_request', 'Paint the front view first.');
 
   const views = {};
   const errors = {};

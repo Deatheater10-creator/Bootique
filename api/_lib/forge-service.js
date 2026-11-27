@@ -21,7 +21,7 @@
 import { FriendlyError, CODES, busyError, internalError, missingEnvError } from './errors.js';
 import { getLimiter, limitError } from './limiter.js';
 import { createMockTripoClient } from './mock-tripo.js';
-import { isJpeg } from './paint-service.js';
+import { decodeJpeg } from './jpeg.js';
 import { createTripoClient } from './tripo.js';
 
 export const VIEW_NAMES = ['front', 'right', 'back', 'left'];
@@ -41,17 +41,9 @@ export function createRealTripoClient(env = process.env) {
 
 /** Decodes a JPEG data URL or bare base64 string. Throws 400 for anything else. */
 export function decodeUploadImage(value) {
-  if (typeof value !== 'string' || value === '') throw bad('The image must be a JPEG.');
-  let b64 = value;
-  const m = /^data:image\/jpeg;base64,/i.exec(value);
-  if (m) b64 = value.slice(m[0].length);
-  else if (value.startsWith('data:')) throw bad('The image must be a JPEG.');
-  if (b64.length > Math.ceil((MAX_UPLOAD_BYTES * 4) / 3) + 4) throw bad('The image is too large (1 MB at most).');
-  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) throw bad('The image must be a JPEG.');
-  const buf = Buffer.from(b64, 'base64');
-  if (buf.length > MAX_UPLOAD_BYTES) throw bad('The image is too large (1 MB at most).');
-  if (!isJpeg(buf)) throw bad('The image must be a JPEG.');
-  return buf;
+  return decodeJpeg(value, {
+    maxBytes: MAX_UPLOAD_BYTES, label: 'image', tooLargeMessage: 'The image is too large (1 MB at most).',
+  });
 }
 
 /** Validates the four upload references. Returns { front, right, back, left } or throws 400. */
