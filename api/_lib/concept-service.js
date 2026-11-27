@@ -2,23 +2,22 @@
 //
 // Order (design.md, api/concept.js): validate input (400) -> concept-request cap (429)
 // -> env check -> reserve new_costume/alteration (429) -> model call (retry once on bad
-// JSON/schema) -> refusal handling -> issue token and seed token:{id}:remaining.
+// JSON/schema) -> refusal handling -> issue the token (no counter is stored).
 //
 // Choices:
 // - Visitor id comes from the `x-visitor-id` header (the handler reads it); the body is
 //   never trusted for it.
 // - A concept that stays invalid after the retry gives code `internal_error`, HTTP 502
 //   ("the costume could not be designed"). No new error code was added.
-// - The real text model (gemini.js, task 10.1) is not written yet. Until then the default
-//   real model throws internal_error WITHOUT any network call and logs a server-side note.
+// - The real text model is gemini.js (createTextModel), built lazily, chosen once by MOCK_AI.
 import { FriendlyError, CODES, busyError, internalError, missingEnvError } from './errors.js';
 import { parseNonNegativeInt } from './env.js';
 import { SYSTEM_INSTRUCTION, buildConceptPrompt, buildAlterationPrompt } from './prompts.js';
 import { validateConcept, parseConcept } from './schema.js';
-import { issueToken, resolveTokenSecret, TOKEN_CALLS } from './token.js';
-import { TOKEN_TTL_SECONDS, getStore } from './store.js';
+import { issueToken, resolveTokenSecret } from './token.js';
 import { getLimiter, limitError } from './limiter.js';
 import { mockDelay, loadConceptFixture } from './mock.js';
+import { createTextModel } from './gemini.js';
 
 export const MAX_TEXT = 500;
 export const MAX_BODY_BYTES = 64 * 1024;
@@ -70,16 +69,6 @@ export function createMockModel() {
   };
 }
 
-/** Placeholder until gemini.js exists (task 10.1). Makes no network call. */
-export function createUnwiredRealModel() {
-  return {
-    async generate() {
-      console.error('[api] concept: the real text model is not wired yet (gemini.js, task 10.1)');
-      throw internalError();
-    },
-  };
-}
-
 const isRateLimit = (e) => e && (e.status === 429 || e.code === 429);
 
 async function callWithTimeout(model, args, timeoutMs) {
@@ -112,13 +101,14 @@ async function askModel(model, args, timeoutMs) {
 
 /**
  * @param {{ body: unknown, visitorId?: string, ip?: string, deps?: object }} args
- * deps: { limiter, store, model, now, env, timeoutMs }
+ * deps: { limiter, model, now, env, timeoutMs }
  * @returns {Promise<{ concept, paintToken } | { refused: { reason, alternative_wish } }>}
  */
 export async function createConcept({ body, visitorId, ip, deps = {} }) {
   const env = deps.env || process.env;
   const now = deps.now || (() => Date.now());
-  const timeoutMs = deps.timeoutMs ?? parseNonNegativeInt(env.CONCEPT_TIMEOUT_MS, MODEL_TIMEOUT_MS);
+  // CONCEPT_TIMEOUT_MS: empty, invalid or 0 gives the default 30000 ms (a 0 ms timeout is meaningless).
+  const timeoutMs = deps.timeoutMs ?? (parseNonNegativeInt(env.CONCEPT_TIMEOUT_MS, 0) || MODEL_TIMEOUT_MS);
 
   // 1. Validate. Nothing is counted or called on failure.
   const req = validateConceptRequest(body);
@@ -149,7 +139,7 @@ export async function createConcept({ body, visitorId, ip, deps = {} }) {
 
   try {
     // 5. Model call, at most 2 attempts.
-    const model = deps.model || (mock ? createMockModel() : createUnwiredRealModel());
+    const model = deps.model || (mock ? createMockModel() : createTextModel({ env }));
     const args = {
       systemInstruction: SYSTEM_INSTRUCTION,
       prompt: altering
@@ -177,20 +167,8 @@ export async function createConcept({ body, visitorId, ip, deps = {} }) {
       return { refused: { reason: parsed.refused.reason, alternative_wish: parsed.refused.alternative_wish } };
     }
 
-    // 7. Token and remaining-calls counter.
+    // 7. Token. Paint tracks its own use count (token:{id}:used), so nothing is stored here.
     const paintToken = issueToken(parsed, { secret, now: now(), env });
-    const id = paintToken.split('.')[0];
-    const tokenId = JSON.parse(Buffer.from(id, 'base64url').toString('utf8')).id;
-    const store = deps.store || getStore();
-    try {
-      await store.set(`token:${tokenId}:remaining`, TOKEN_CALLS, TOKEN_TTL_SECONDS);
-    } catch {
-      throw new FriendlyError(
-        CODES.STORE_UNAVAILABLE,
-        'The boutique ledger is unavailable right now. Please try again later.',
-        503,
-      );
-    }
     return { concept: parsed, paintToken };
   } catch (e) {
     await release();

@@ -43,14 +43,15 @@ const refusedConcept = () => ({
 const rejects = (p, code, status) =>
   assert.rejects(p, (e) => e instanceof FriendlyError && e.code === code && (!status || e.httpStatus === status));
 
-test('success returns a valid concept and a token the verifier accepts, remaining seeded to 6', async () => {
+test('success returns a valid concept and a token the verifier accepts, no remaining or used key written', async () => {
   const { run, store, calls } = setup();
   const r = await run({ wish: '  I run on coffee  ' });
   assert.equal(calls.length, 1);
   assert.equal(r.concept.name, 'Fangs a Latte');
   const v = verifyToken(r.paintToken, r.concept, { secret: DEV_SECRET, now: NOW });
   assert.equal(v.valid, true);
-  assert.equal(await store.get(`token:${v.payload.id}:remaining`), 6);
+  assert.equal(await store.get(`token:${v.payload.id}:remaining`), 0);
+  assert.equal(await store.get(`token:${v.payload.id}:used`), 0);
   assert.equal(await store.get(`visitor:${V}:new:${DAY}`), 1);
 });
 

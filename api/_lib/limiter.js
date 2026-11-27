@@ -163,6 +163,11 @@ export function createLimiter({ store, env = process.env, now = () => Date.now()
       const r = await incr(`global:forge:${day()}`, lim('LIMIT_TRIPO_TASKS_PER_DAY', 2), DAY_TTL_SECONDS);
       return r.allowed ? OK : fail('global');
     },
+
+    /** Undoes a successful reserveForgeTask after a downstream failure. */
+    async releaseForgeTask() {
+      await decr(`global:forge:${day()}`);
+    },
   };
 }
 

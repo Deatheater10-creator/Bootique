@@ -229,6 +229,80 @@
         "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
         "timestamp": 1795781808624
       }
+    ],
+    "9.1 Implement `api/forge.js` (upload and start) in mock mode": [
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795790055891
+      },
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795790526095
+      }
+    ],
+    "9.2 Implement `api/forge-status.js` in mock mode": [
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795790526748
+      },
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795790759049
+      }
+    ],
+    "9.3 Implement the Tripo client `api/_lib/tripo.js` (real branch, not called yet)": [
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795790759873
+      },
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795791007282
+      }
+    ],
+    "10.1 Implement `api/_lib/gemini.js` and `api/_lib/image.js`": [
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795791007893
+      },
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795791475946
+      }
+    ],
+    "9. Forge endpoints (mock first, Tripo v3 shape)": [
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795791008329
+      }
+    ],
+    "11. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795791476147
+      },
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795791602788
+      }
+    ],
+    "10. Real Gemini and Vertex branches (wired, never called)": [
+      {
+        "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795791476305
+      }
     ]
   }
 }

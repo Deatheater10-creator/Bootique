@@ -140,33 +140,33 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - **Property 8: View_Image size cap**
     - **Validates: Requirements 3.9, 4.5, 4.7, 4.8**
 
-- [ ] 9. Forge endpoints (mock first, Tripo v3 shape)
-  - [ ] 9.1 Implement `api/forge.js` (upload and start) in mock mode
+- [x] 9. Forge endpoints (mock first, Tripo v3 shape)
+  - [x] 9.1 Implement `api/forge.js` (upload and start) in mock mode
     - Upload order: validate view name, JPEG, at most 1 MB (400, no conversion, no Tripo call, not counted) → `countUpload(ip)` (never released) → `checkOnly('forge', visitorId, ip)` (does not increment) → Tripo upload → Upload_Reference
     - Start: require exactly four distinct non-empty references; reserve visitor, IP and global forge counts; check balance (mock balance available); return a task id
     - Unit tests: non-JPEG upload rejected without conversion and not counted; 9th upload from one IP rejected with scope `ip` and no Tripo call; upload leaves forge counts unchanged; missing or duplicated view rejected with no task; limit reached gives 429; balance too low or unreadable gives a friendly error and releases counts
     - _Requirements: 5.1–5.4, 5.10, 6.5, 6.6, 6.7, 6.16, 9.8, 9.15_
 
-  - [ ] 9.2 Implement `api/forge-status.js` in mock mode
+  - [x] 9.2 Implement `api/forge-status.js` in mock mode
     - `?taskId=` returns status, integer progress and balance; `?balance=1` returns balance only; unknown or empty id gives a friendly error; on success returns the GLB link, `sizeBytes` and `tooLargeForFunction`
     - Mock GLB link is served from `fixtures/model.glb` through the dev server (for example a small `api/mock-model.js`, mock mode only)
     - _Requirements: 5.6, 5.7, 5.8, 5.9, 2.5_
 
-  - [ ] 9.3 Implement the Tripo client `api/_lib/tripo.js` (real branch, not called yet)
+  - [x] 9.3 Implement the Tripo client `api/_lib/tripo.js` (real branch, not called yet)
     - Before writing, read the current docs at developers.tripo3d.ai (File Upload, Multiview to 3D Model, Task Query, Account). Use only confirmed endpoints and fields; if anything is unclear, ask the owner
     - `upload`, `startMultiviewTask` (view-key `inputs`, `model` from `TRIPO_MODEL_VERSION`, non-HD, `texture:false` and `compress:'geometry'` when `TRIPO_LIGHT_GLB=1`), `status`, `balance`; 10 s timeout; 429 maps to `busy`; `Authorization: Bearer` header with the key read from env only
     - Unit tests with an injected fake `fetch`: request shape, header present, timeout, 429, missing `TRIPO_API_KEY` or `TRIPO_MODEL_VERSION` names the variable; no real call
     - _Requirements: 5.3, 5.5, 5.11, 5.12, 2.7, 2.8, 2.9_
 
-- [ ] 10. Real Gemini and Vertex branches (wired, never called)
-  - [ ] 10.1 Implement `api/_lib/gemini.js` and `api/_lib/image.js`
+- [x] 10. Real Gemini and Vertex branches (wired, never called)
+  - [x] 10.1 Implement `api/_lib/gemini.js` and `api/_lib/image.js`
     - Check whether `@google/genai` is in `package.json`; if not, **ask the owner before installing it** (required by `tech.md`)
     - Text client: AI Studio key, `TEXT_MODEL` from env, JSON output. Image client: `vertexai: true`, project, location, service-account credentials from `GOOGLE_SERVICE_ACCOUNT_JSON`, `IMAGE_MODEL` from env, `imageConfig` `outputMimeType: 'image/jpeg'`, `aspectRatio: '3:4'`; report the mime type actually returned in `jpeg`
     - Clients are created lazily so missing keys never fail at import; handlers choose mock or real once by `isMockMode()`
     - Unit tests with injected fake SDK objects only; no network
     - _Requirements: 2.8, 4.5, 4.10, 4.11, 2.9_
 
-- [ ] 11. Checkpoint - Ensure all tests pass
+- [x] 11. Checkpoint - Ensure all tests pass
   - Ensure `npm test` and `npm run build` pass, ask the user if questions arise.
 
 - [ ] 12. Browser helpers in `src/ai/`

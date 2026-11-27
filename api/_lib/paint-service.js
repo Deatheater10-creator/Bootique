@@ -23,8 +23,7 @@
 //   non-JPEG over 3.2 MB (base64 would break the 4.5 MB response cap), gives 502
 //   internal_error "image too large" and both are released. A non-JPEG up to 3.2 MB is
 //   returned with jpeg:false and the client converts it (src/ai/jpeg.js).
-// - The real image client (image.js, task 10.1) does not exist yet; the default real client
-//   throws internal_error with no network call.
+// - The real image client is image.js (createImageClient), built lazily, chosen once by MOCK_AI.
 import { FriendlyError, CODES, busyError, internalError, missingEnvError } from './errors.js';
 import { parseNonNegativeInt } from './env.js';
 import { VIEWS, buildFrontPrompt, buildSidePrompt, buildAlterationImagePrompt } from './prompts.js';
@@ -33,6 +32,7 @@ import { verifyToken, resolveTokenSecret, TOKEN_CALLS } from './token.js';
 import { TOKEN_TTL_SECONDS, getStore } from './store.js';
 import { getLimiter, limitError } from './limiter.js';
 import { mockDelay, loadFixture, viewFixtureName } from './mock.js';
+import { createImageClient } from './image.js';
 
 export const MAX_ALTERATION = 500;
 export const MAX_REFERENCE_BYTES = 1024 * 1024;
@@ -95,16 +95,6 @@ export function createMockImageClient() {
       await mockDelay('view');
       const name = viewFixtureName(alteration ? 'front' : view);
       return { data: loadFixture(name), mimeType: 'image/jpeg' };
-    },
-  };
-}
-
-/** Placeholder until image.js exists (task 10.1). Makes no network call. */
-export function createUnwiredImageClient() {
-  return {
-    async paint() {
-      console.error('[api] paint: the real image model is not wired yet (image.js, task 10.1)');
-      throw internalError();
     },
   };
 }
@@ -203,7 +193,7 @@ export async function paintView({ body, deps = {} }) {
 
   // 5. Model call.
   try {
-    const client = deps.image || (mock ? createMockImageClient() : createUnwiredImageClient());
+    const client = deps.image || (mock ? createMockImageClient() : createImageClient({ env }));
     let prompt;
     if (req.alteration) prompt = buildAlterationImagePrompt(req.concept, req.alteration);
     else if (req.view === 'front') prompt = buildFrontPrompt(req.concept);

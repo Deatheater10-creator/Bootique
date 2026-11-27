@@ -2,7 +2,7 @@
 
 Steps for the owner, in PowerShell, from the project folder. Mock mode makes no paid or limited call.
 
-Note: the `/api` functions do not exist yet. They arrive in later tasks. Until then the dev server only shows the existing site.
+Status: the owner confirmed that `/api/health` works locally and shows `mockMode: true`.
 
 ## 1. Install the Vercel CLI
 
@@ -19,7 +19,7 @@ Option A, no account needed (recommended for mock mode):
 npm run dev:api -- --local
 ```
 
-Without a linked project the CLI does not pull environment variables from Vercel. It uses `.env.local` and local config only.
+Without a linked project the CLI does not pull environment variables from Vercel. It reads `.env` (not `.env.local`) and local config only.
 
 Option B, link to your Vercel project:
 
@@ -33,13 +33,16 @@ If `vercel dev` asks setup questions, accept the detected defaults. The framewor
 
 No `vercel.json` is needed. Vercel detects Vite and serves the `api/` folder as functions.
 
-## 3. Create `.env.local`
+## 3. Create `.env`
+
+`vercel dev --local` reads `.env` on this machine, not `.env.local`.
 
 ```powershell
-Copy-Item .env.example .env.local
-```
+Copy-Item .env.example .env
+```n
+Open `.env` and check that `MOCK_AI=1`. Leave the key fields empty for now. `.env` is git-ignored (`.gitignore` lists `.env`). Never commit it, never put keys in a `VITE_` variable.
 
-Open `.env.local` and check that `MOCK_AI=1`. Leave the key fields empty for now. `.env.local` is git-ignored. Never commit keys, never put them in a `VITE_` variable.
+A project linked with `vercel link` and `vercel env pull` may use `.env.local` instead.
 
 ## 4. Run the dev server
 
@@ -64,7 +67,7 @@ npm test
 Counters work without it: with no Upstash variables the app uses an in-memory store (per server instance, reset on restart). For real limits on Vercel:
 
 1. In the Vercel dashboard open the project, go to Storage / Marketplace, and add Upstash Redis (free plan).
-2. Vercel injects the variables into the project. Run `vercel env pull .env.local` to copy them locally (this needs a linked project).
+2. Vercel injects the variables into the project. Run `vercel env pull` (writes `.env.local`) or copy the values into `.env` to use them locally (this needs a linked project).
 
 The code reads these pairs, in this order:
 

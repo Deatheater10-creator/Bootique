@@ -8,6 +8,7 @@ import { createLimiter } from '../../api/_lib/limiter.js';
 import { loadConceptFixture, loadFixture } from '../../api/_lib/mock.js';
 import { issueToken, DEV_SECRET } from '../../api/_lib/token.js';
 import { FriendlyError } from '../../api/_lib/errors.js';
+import { createImageClient } from '../../api/_lib/image.js';
 
 const NOW = Date.UTC(2025, 9, 31, 12);
 const DAY = dayBucket(NOW);
@@ -201,19 +202,23 @@ test('real mode without TOKEN_SECRET gives missing_env and no call', async () =>
   assert.deepEqual(await images(), [0, 0]);
 });
 
-test('real mode without a wired image client fails with no network call', async () => {
+test('real mode uses the image client built on an injected fake SDK (no network)', async () => {
   const env = {
     MOCK_AI: '0', TOKEN_SECRET: 'real-secret', GOOGLE_CLOUD_PROJECT: 'p',
-    GOOGLE_SERVICE_ACCOUNT_JSON: '{}', IMAGE_MODEL: 'm',
+    GOOGLE_SERVICE_ACCOUNT_JSON: '{"client_email":"x"}', IMAGE_MODEL: 'm',
   };
   const store = createTestStore({ now: () => NOW });
   const limiter = createLimiter({ store, env, now: () => NOW });
   const token = issueToken(concept(), { secret: 'real-secret', now: NOW, env });
-  await rejects(
-    paintView({ body: { concept: concept(), paintToken: token, view: 'front' }, deps: { store, limiter, env, now: () => NOW } }),
-    'internal_error',
-    500,
-  );
+  const sdk = () => ({ models: { generateContent: async () => ({
+    candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/jpeg', data: FRONT.toString('base64') } }] } }],
+  }) } });
+  const image = createImageClient({ env, sdk });
+  const r = await paintView({
+    body: { concept: concept(), paintToken: token, view: 'front' },
+    deps: { store, limiter, env, image, now: () => NOW },
+  });
+  assert.equal(r.jpeg, true);
 });
 
 function fakeRes() {
