@@ -106,16 +106,16 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - Test with a fake client injected into the store; no network
     - _Requirements: 6.9, 6.10_
 
-- [ ] 6. Checkpoint - Ensure all tests pass
+- [x] 6. Checkpoint - Ensure all tests pass
   - Ensure `npm test` and `npm run build` pass, ask the user if questions arise.
 
-- [ ] 7. Health and concept endpoints (mock first)
-  - [ ] 7.1 Implement `api/health.js`
+- [x] 7. Health and concept endpoints (mock first)
+  - [x] 7.1 Implement `api/health.js`
     - Full response (`mockMode`, `storeKind`, `upstashVarPair`, per-variable booleans) only in Mock_Mode or when `isLocalRequest(req)` is true; otherwise only `mockMode` and `storeKind`; never values; works with no `.env.local`
     - Unit tests (Req 9.16): Mock_Mode off with a remote caller returns only `mockMode` and `storeKind`; Mock_Mode on, 127.0.0.1, `::1` and host `localhost` return the full response; no response contains a variable value; missing `.env.local` does not crash
     - _Requirements: 1.4, 1.5, 1.7, 1.8, 9.16_
 
-  - [ ] 7.2 Implement `api/concept.js` (mock branch plus injectable model)
+  - [x] 7.2 Implement `api/concept.js` (mock branch plus injectable model)
     - Order: validate input (400), concept-request cap, env check, reserve new/alteration, model call (mock: `mockDelay` + `concept.json`), retry once on invalid JSON or schema, release on failure, refusal handling, issue token, seed `token:{id}:remaining` to 6
     - The model client is injected so tests can feed invalid JSON, refusals and 429s
     - Unit tests: wish length gate; `current`/`alteration` pairing; invalid JSON retried exactly once then friendly error with no token; refusal returns no token, no retry, and releases the reservation; 429 gives `busy`, no retry, released; missing `TOKEN_SECRET` outside Mock_Mode names the variable and calls nothing; 16th request rejected even if earlier ones were refusals
@@ -127,8 +127,8 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - **Property 4: Concept generation retries at most once**
     - **Validates: Requirements 3.1, 3.2, 3.4, 3.5, 3.7, 3.8**
 
-- [ ] 8. Paint endpoint (mock first)
-  - [ ] 8.1 Implement `api/paint.js` (mock branch plus injectable image client)
+- [x] 8. Paint endpoint (mock first)
+  - [x] 8.1 Implement `api/paint.js` (mock branch plus injectable image client)
     - Order: validate view, Concept, alteration, JPEG reference at most 1 MB (400); verify token and remaining count (403, no counter change); `reserveImageCall()` (daily and monthly caps) before the token decrement; if capped return `limit_reached`, 429, scope `global`, "the boutique is closed tonight", with no model call and no counter change; then decrement the token count; call the image model (mock: `mockDelay('view')` + matching fixture); return `{ view, dataUrl, jpeg, bytes }`
     - Non-front view without a front image gives 400 and no model call; safety refusal gives "the spirits won't sew that one" and is not refunded; 60 s timeout gives `timeout`; 429 gives `busy` and releases the reservation and the token decrement
     - Unit tests for each case above, including the 7th call rejected, response size under 4.5 MB, and a capped request leaving the token count and both image counters unchanged
