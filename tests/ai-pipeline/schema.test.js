@@ -91,7 +91,26 @@ test('alteration option requires change_summary', () => {
   assert.equal(validateConcept(good({ change_summary: 'x'.repeat(301) }), { alteration: true }).valid, false);
 });
 
-test('parseConcept rejects invalid JSON and fenced JSON', () => {
+test('parseConcept rejects invalid JSON', () => {
   assert.equal(parseConcept('{nope').valid, false);
-  assert.equal(parseConcept('```json\n' + serializeConcept(good()) + '\n```').valid, false);
+});
+
+test('parseConcept accepts a fenced reply (```json, plain, whitespace, uppercase tag)', () => {
+  const j = serializeConcept(good());
+  for (const input of [
+    '```json\n' + j + '\n```',
+    '```\n' + j + '\n```',
+    '  \n\n```json\n' + j + '\n```\n\n  ',
+    '```JSON\n' + j + '\n```',
+    '```json\r\n' + j + '\r\n```',
+  ]) {
+    const r = parseConcept(input);
+    assert.equal(r.valid, true);
+    assert.deepEqual(r.concept, good());
+  }
+});
+
+test('parseConcept: invalid JSON inside a fence, or prose around a fence, is still invalid', () => {
+  assert.equal(parseConcept('```json\n{nope\n```').valid, false);
+  assert.equal(parseConcept('Here you go:\n```json\n' + serializeConcept(good()) + '\n```').valid, false);
 });

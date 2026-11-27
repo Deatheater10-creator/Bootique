@@ -64,8 +64,8 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - **Property 15: Mock forge progress is monotonic and bounded**
     - **Validates: Requirements 2.5**
 
-- [ ] 4. Paint_Token
-  - [ ] 4.1 Implement `api/_lib/token.js`
+- [x] 4. Paint_Token
+  - [x] 4.1 Implement `api/_lib/token.js`
     - `issueToken`, `verifyToken` (HMAC-SHA256, `timingSafeEqual`), `decrementToken` helper, concept hash over canonical JSON, expiry 1 hour, 6 calls
     - Fixed dev secret only when `MOCK_AI=1` and `TOKEN_SECRET` is empty; refused when Mock_Mode is off
     - Unit tests: valid token accepted; missing, forged, expired, other-Concept and exhausted (7th call) tokens rejected; dev-secret token refused when `MOCK_AI` is not `1`; rejection changes no counter
@@ -75,13 +75,13 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - **Property 5: Paint_Token validity is exactly its four conditions**
     - **Validates: Requirements 4.6, 9.4**
 
-- [ ] 5. Counter store and limiter
-  - [ ] 5.1 Implement `api/_lib/store.js` with the in-memory store
+- [x] 5. Counter store and limiter
+  - [x] 5.1 Implement `api/_lib/store.js` with the in-memory store
     - Interface `incrWithLimit`, `decr`, `get`, `set`, `health`; memory implementation with lazy expiry; `selectStore()` chooses memory when no Upstash pair is set
     - Day buckets use UTC `YYYY-MM-DD`; add a month bucket helper (UTC `YYYY-MM`, TTL about 32 days); both accept an injectable `now`
     - _Requirements: 6.4, 6.9, 6.14_
 
-  - [ ] 5.2 Implement `api/_lib/ip.js` and `api/_lib/limiter.js`
+  - [x] 5.2 Implement `api/_lib/ip.js` and `api/_lib/limiter.js`
     - `ip.js`: `getVisitorIp(req)` from `x-forwarded-for` / `x-real-ip`, else shared `unknown` bucket; `isLocalRequest(req)` true for client IP `127.0.0.1`, `::1`, `::ffff:127.0.0.1`, or host `localhost` / `127.0.0.1` (port stripped)
     - `countConceptRequest` (cap default 15, never released), `checkAndReserve` (visitor and IP counters, defaults 3/5/1 and 6/10/2), `release`, `checkOnly('forge', visitorId, ip)` (reads, never increments)
     - `reserveImageCall` / `releaseImageCall` over `global:images:{day}` (default 25) and `global:images_month:{YYYY-MM}` (default 120): day first, then month; a failure at either undoes both and returns scope `global`; release decrements both
@@ -99,7 +99,7 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - **Property 17: Global image caps are exact and counted together**
     - **Validates: Requirements 6.1, 6.2, 6.4, 6.5, 6.6, 6.7, 6.8, 6.12, 6.14, 6.15, 6.16**
 
-  - [ ] 5.4 Add the Upstash store (`api/_lib/upstash.js`)
+  - [x] 5.4 Add the Upstash store (`api/_lib/upstash.js`)
     - **Ask the owner before installing `@upstash/redis`** (already approved as the one dependency; confirm at install time)
     - `INCR` then `EXPIRE key ttl NX` when the value is 1; read `UPSTASH_REDIS_REST_*` first, then `KV_REST_API_*`
     - If Upstash is selected and a call fails, the limiter returns `store_unavailable` and makes no AI call; it never falls back to memory

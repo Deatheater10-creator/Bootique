@@ -8,8 +8,8 @@
 //   model has nothing to design). Anything present is still type- and length-checked.
 // - { alteration: true } additionally requires change_summary to be 1-300 characters
 //   after trimming (Requirement 3.2). Without it, change_summary is null or a string <= 300.
-// - parseConcept does not strip ```json fences: the model is told to answer with JSON only,
-//   so fenced output counts as invalid and goes through the single retry.
+// - parseConcept strips a Markdown code fence (```json or ```) that wraps the whole reply
+//   (owner-approved). It does not extract JSON from surrounding prose.
 
 export const LIMITS = {
   name: 80,
@@ -176,13 +176,22 @@ export function serializeConcept(concept) {
   return JSON.stringify(concept);
 }
 
+// Removes a Markdown code fence only when it wraps the whole reply (after trimming).
+// Prose around the fence is left alone, so it still fails JSON.parse.
+const FENCE = /^```[a-zA-Z]*[ \t]*\r?\n?([\s\S]*?)\r?\n?```$/;
+function stripFence(s) {
+  const t = s.trim();
+  const m = FENCE.exec(t);
+  return m ? m[1].trim() : t;
+}
+
 export function parseConcept(textInput, options = {}) {
   if (typeof textInput !== 'string') {
     return { valid: false, errors: ['concept: input must be a JSON string'] };
   }
   let obj;
   try {
-    obj = JSON.parse(textInput);
+    obj = JSON.parse(stripFence(textInput));
   } catch {
     return { valid: false, errors: ['concept: not valid JSON'] };
   }
