@@ -28,8 +28,8 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - Add a short section on adding Upstash through the Vercel Marketplace and which variable pairs are read
     - _Requirements: 1.1, 1.2, 1.3, 1.6_
 
-- [ ] 2. Shared server basics: env, errors, schema, prompts
-  - [ ] 2.1 Implement `api/_lib/env.js` and `api/_lib/errors.js`
+- [x] 2. Shared server basics: env, errors, schema, prompts
+  - [x] 2.1 Implement `api/_lib/env.js` and `api/_lib/errors.js`
     - `isMockMode`, `requireEnv`, `getUpstashVarPair`, `getStoreKind`, `listEnvStatus`, `parseNonNegativeInt(value, default)`; names only, never values
     - `FriendlyError`, `CODES`, and `sendFriendlyError(res, e)` that hides raw errors and stacks
     - Unit tests: missing env names the variable and never prints its value; unknown errors become `internal_error`; `parseNonNegativeInt` handles 0, empty, negative, fractional and non-numeric
@@ -39,7 +39,7 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - **Property 14: Mock delay parsing is total and defaulted**
     - **Validates: Requirements 2.3, 2.4, 6.3**
 
-  - [ ] 2.3 Implement `api/_lib/schema.js` and `api/_lib/prompts.js`
+  - [x] 2.3 Implement `api/_lib/schema.js` and `api/_lib/prompts.js`
     - `validateConcept`, `serializeConcept`, `parseConcept` following the Concept shape in `.kiro/steering/ai-pipeline.md` (read that file first)
     - `prompts.js` holds the system instruction and the concept, front, side and alteration prompt templates from `ai-pipeline.md`, including the content rules from `product.md`
     - Unit tests: at least 3 valid and 5 invalid Concepts (missing field, wrong type, over-length text, empty string, unknown extra value)
@@ -49,13 +49,13 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - **Property 1: Concept round-trip**
     - **Validates: Requirements 3.10**
 
-- [ ] 3. Fixtures and mock helpers
-  - [ ] 3.1 Create fixtures in `fixtures/`
+- [x] 3. Fixtures and mock helpers
+  - [x] 3.1 Create fixtures in `fixtures/`
     - `concept.json` (valid Concept), `view-front.jpg`, `view-right.jpg`, `view-back.jpg`, `view-left.jpg` (each a real JPEG, at most 1 MB; generate small placeholder JPEGs with a Node script that uses no new dependency, or ask the owner for images), and a small valid `model.glb` (glTF binary header; may be built with the existing `@gltf-transform/core`)
     - No keys or user data in fixtures
     - _Requirements: 2.3, 9.8_
 
-  - [ ] 3.2 Implement `api/_lib/mock.js`
+  - [x] 3.2 Implement `api/_lib/mock.js`
     - `loadFixture(name)` (cached), `mockDelay(stage)` using `MOCK_DELAY_CONCEPT_MS` / `_VIEW_MS` / `_FORGE_MS` with defaults 1000 / 2000 / 10000 ms, `mockProgress(startedAt, now, totalMs)`
     - Unit tests: delay 0 returns without waiting; bad values fall back to defaults; every fixture JPEG has the JPEG magic bytes and is at most 1 MB; the GLB starts with `glTF` magic
     - _Requirements: 2.3, 2.4, 2.5, 9.8, 9.10_

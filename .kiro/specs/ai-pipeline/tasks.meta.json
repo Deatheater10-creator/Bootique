@@ -43,6 +43,68 @@
         "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
         "timestamp": 1795623728769
       }
+    ],
+    "2.1 Implement `api/_lib/env.js` and `api/_lib/errors.js`": [
+      {
+        "executionId": "a4393379-d13d-4af2-a6b3-f31d14c4fb5a",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795778918336
+      },
+      {
+        "executionId": "a4393379-d13d-4af2-a6b3-f31d14c4fb5a",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795779082146
+      }
+    ],
+    "2.3 Implement `api/_lib/schema.js` and `api/_lib/prompts.js`": [
+      {
+        "executionId": "a4393379-d13d-4af2-a6b3-f31d14c4fb5a",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795779092571
+      },
+      {
+        "executionId": "a4393379-d13d-4af2-a6b3-f31d14c4fb5a",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795779247808
+      }
+    ],
+    "3.1 Create fixtures in `fixtures/`": [
+      {
+        "executionId": "a4393379-d13d-4af2-a6b3-f31d14c4fb5a",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795779093177
+      },
+      {
+        "executionId": "a4393379-d13d-4af2-a6b3-f31d14c4fb5a",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795779543103
+      }
+    ],
+    "2. Shared server basics: env, errors, schema, prompts": [
+      {
+        "executionId": "a4393379-d13d-4af2-a6b3-f31d14c4fb5a",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795779248048
+      }
+    ],
+    "3.2 Implement `api/_lib/mock.js`": [
+      {
+        "executionId": "a4393379-d13d-4af2-a6b3-f31d14c4fb5a",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795779548146
+      },
+      {
+        "executionId": "a4393379-d13d-4af2-a6b3-f31d14c4fb5a",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795779641934
+      }
+    ],
+    "3. Fixtures and mock helpers": [
+      {
+        "executionId": "a4393379-d13d-4af2-a6b3-f31d14c4fb5a",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795779642330
+      }
     ]
   }
 }

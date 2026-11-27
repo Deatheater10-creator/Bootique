@@ -1,0 +1,26 @@
+{
+  "refused": null,
+  "name": "Fangs a Latte",
+  "tagline": "A vampire who never sleeps because the espresso machine never does.",
+  "wish_quote": "I run on coffee and never sleep",
+  "why_this_is_you": "You said you run on coffee and never sleep, so we gave you a vampire who has fully committed to the night shift. The cape is lined in latte foam and the cup never leaves your hand, because why would it?",
+  "palette": [
+    { "name": "Espresso black", "hex": "#1E1410" },
+    { "name": "Crema gold", "hex": "#C8964B" },
+    { "name": "Latte foam", "hex": "#F3E6D3" },
+    { "name": "Blood cherry", "hex": "#7A1226" }
+  ],
+  "pieces": [
+    { "name": "Standing collar cape", "material": "Heavy velvet", "colour": "Espresso black" },
+    { "name": "Foam-ruffle cape lining", "material": "Quilted satin", "colour": "Latte foam" },
+    { "name": "Fitted waistcoat", "material": "Brocade with coffee bean embroidery", "colour": "Blood cherry" },
+    { "name": "Oversized takeaway cup", "material": "Painted foam and card", "colour": "Crema gold" },
+    { "name": "Costume fangs", "material": "Soft moulded plastic", "colour": "Latte foam" }
+  ],
+  "visual_brief": "A long floor-length cape in espresso black velvet with a tall pointed standing collar, lined with quilted latte-foam satin that swirls in a rosette pattern. Underneath, a fitted blood cherry brocade waistcoat embroidered with tiny gold coffee beans, brass buttons and a crema gold pocket watch chain. Black tailored trousers and polished boots. One gloved hand holds an oversized takeaway coffee cup with a gold lid and a small bat drawn in the foam. A thin gold brooch fastens the cape at the neck. Elegant, slim silhouette with dramatic cape volume, rich matte textures, no text.",
+  "safety_notes": [
+    "Keep the cape hem above the ankles so you can walk and climb stairs safely.",
+    "The takeaway cup is a prop and should not be filled with hot drinks."
+  ],
+  "change_summary": null
+}
