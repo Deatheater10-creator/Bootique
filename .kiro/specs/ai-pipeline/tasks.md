@@ -169,15 +169,15 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
 - [x] 11. Checkpoint - Ensure all tests pass
   - Ensure `npm test` and `npm run build` pass, ask the user if questions arise.
 
-- [ ] 12. Browser helpers in `src/ai/`
-  - [ ] 12.1 Implement `src/ai/client.js`, `src/ai/concept.js` and `src/ai/costs.js`
+- [x] 12. Browser helpers in `src/ai/`
+  - [x] 12.1 Implement `src/ai/client.js`, `src/ai/concept.js` and `src/ai/costs.js`
     - `getVisitorId` (localStorage, in-memory fallback), `postJSON` same-origin wrapper that throws `{code, message}` errors and supports `AbortSignal`
     - `createConcept`, `alterConcept` keep the Paint_Token for later paint calls
     - `costs.js`: concept and alteration 1 image, "Paint 360° views" 3 images, forge 3 images when sides are missing (otherwise 0) plus the constant label "about 20–55 credits"
     - Unit tests (jsdom): Visitor_Id reused; localStorage unavailable falls back; network error and non-Friendly_Error response give a generic friendly error; abort cancels
     - _Requirements: 7.1, 7.5, 7.6, 7.7, 7.8, 8.9_
 
-  - [ ] 12.2 Implement `src/ai/jpeg.js` and `src/ai/paint.js`
+  - [x] 12.2 Implement `src/ai/jpeg.js` and `src/ai/paint.js`
     - `ensureJpeg(image, convert)`: converts only when `jpeg === false`; error if conversion throws or result is over 1 MB
     - `paintFront`: requests only the front view (new, or edited when `alteration` and `frontImage` are given), calls `onView('front', ...)`, throws on failure
     - `paintSides`: requests the views in a `missing` subset of right/back/left in parallel with `Promise.allSettled`, front image as reference, `onView`/`onViewError` per arrival in any order, single-view retry with `missing: [view]` and the same token
@@ -189,13 +189,13 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - **Property 10: Parallel side-view delivery is order-independent** (for any `missing` subset passed to `paintSides`)
     - **Validates: Requirements 4.4, 7.2, 7.3, 7.9, 7.10, 7.11**
 
-  - [ ] 12.4 Implement `src/ai/forge.js`
+  - [x] 12.4 Implement `src/ai/forge.js`
     - `forgeCostume`: if any of right/back/left is missing, call `paintSides` for them first; then four sequential uploads, start, then recursive `setTimeout` polling every 3000 ms (injectable timer for tests), `onProgress(percent)` integer 0–100, stop on success, failure or abort
     - Unit tests with fake timers and a fake fetch: missing sides painted before any upload; no paint call when all views exist; poll interval, progress callbacks, no further calls after failure or abort
     - _Requirements: 7.4, 7.6, 7.8_
 
-- [ ] 13. Developer test page
-  - [ ] 13.1 Create `dev/pipeline.html`, `dev/pipeline.js` and `dev/pipeline-viewer.js`
+- [x] 13. Developer test page
+  - [x] 13.1 Create `dev/pipeline.html`, `dev/pipeline.js` and `dev/pipeline-viewer.js`
     - Plain unstyled page with real buttons and labels, keyboard operable; no change to existing pages or stylesheets
     - Mock/real banner from `/api/health` (5 s timeout shows "unknown", and "unknown" for any detail the response leaves out); wish form with length checks that keep typed text; Concept as JSON and plain text
     - After a concept or alteration, paint and show the front view only; a "Paint 360° views" button paints the missing right, back and left views in parallel, each shown as it arrives with alt text naming the view; per-view retry; alteration form and a version list kept until the page closes

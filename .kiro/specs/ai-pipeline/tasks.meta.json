@@ -303,6 +303,68 @@
         "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
         "timestamp": 1795791476305
       }
+    ],
+    "12.1 Implement `src/ai/client.js`, `src/ai/concept.js` and `src/ai/costs.js`": [
+      {
+        "executionId": "fd7afc96-eec5-4e60-aaaf-eb3c8a3a907c",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795791788013
+      },
+      {
+        "executionId": "fd7afc96-eec5-4e60-aaaf-eb3c8a3a907c",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795791924805
+      }
+    ],
+    "12.2 Implement `src/ai/jpeg.js` and `src/ai/paint.js`": [
+      {
+        "executionId": "fd7afc96-eec5-4e60-aaaf-eb3c8a3a907c",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795791925606
+      },
+      {
+        "executionId": "fd7afc96-eec5-4e60-aaaf-eb3c8a3a907c",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795792100748
+      }
+    ],
+    "12.4 Implement `src/ai/forge.js`": [
+      {
+        "executionId": "fd7afc96-eec5-4e60-aaaf-eb3c8a3a907c",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795792101413
+      },
+      {
+        "executionId": "fd7afc96-eec5-4e60-aaaf-eb3c8a3a907c",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795792346795
+      }
+    ],
+    "12. Browser helpers in `src/ai/`": [
+      {
+        "executionId": "fd7afc96-eec5-4e60-aaaf-eb3c8a3a907c",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795792347551
+      }
+    ],
+    "13.1 Create `dev/pipeline.html`, `dev/pipeline.js` and `dev/pipeline-viewer.js`": [
+      {
+        "executionId": "fd7afc96-eec5-4e60-aaaf-eb3c8a3a907c",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795792348190
+      },
+      {
+        "executionId": "fd7afc96-eec5-4e60-aaaf-eb3c8a3a907c",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795792658866
+      }
+    ],
+    "13. Developer test page": [
+      {
+        "executionId": "fd7afc96-eec5-4e60-aaaf-eb3c8a3a907c",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795792659274
+      }
     ]
   }
 }
