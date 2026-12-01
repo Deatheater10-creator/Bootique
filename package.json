@@ -8,6 +8,7 @@
     "dev:api": "vercel dev",
     "build": "vite build",
     "preview": "vite preview",
+    "real-check": "node scripts/real-call-check.mjs",
     "test": "node --import ./tests/helpers/register.mjs --test \"tests/**/*.test.js\""
   },
   "devDependencies": {

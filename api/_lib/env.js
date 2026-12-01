@@ -7,6 +7,11 @@ export const ENV_NAMES = [
   'GEMINI_API_KEY',
   'TEXT_MODEL',
   'CONCEPT_TIMEOUT_MS',
+  'IMAGE_PROVIDER',
+  'IMAGES_ENABLED',
+  'CLOUDFLARE_ACCOUNT_ID',
+  'CLOUDFLARE_API_TOKEN',
+  'CF_IMAGE_MODEL',
   'GOOGLE_CLOUD_PROJECT',
   'GOOGLE_CLOUD_LOCATION',
   'GOOGLE_SERVICE_ACCOUNT_JSON',
@@ -42,6 +47,30 @@ const isSet = (name) => {
 
 export function isMockMode() {
   return process.env.MOCK_AI === '1';
+}
+
+/** Painting is on unless IMAGES_ENABLED is `0` or `false` (case-insensitive). Empty = on. */
+export function imagesEnabled(env = process.env) {
+  const v = String(env.IMAGES_ENABLED ?? '').trim().toLowerCase();
+  return !(v === '0' || v === 'false');
+}
+
+export const IMAGE_PROVIDERS = ['cloudflare', 'vertex'];
+
+/**
+ * Reads IMAGE_PROVIDER: empty gives 'cloudflare'; anything but cloudflare or vertex throws a
+ * missing_env error naming IMAGE_PROVIDER (the value itself is never echoed).
+ */
+export function resolveImageProvider(env = process.env) {
+  const v = String(env.IMAGE_PROVIDER ?? '').trim().toLowerCase();
+  if (v === '') return 'cloudflare';
+  if (IMAGE_PROVIDERS.includes(v)) return v;
+  throw new FriendlyError(
+    CODES.MISSING_ENV,
+    'Server setup is incomplete. IMAGE_PROVIDER must be "cloudflare" or "vertex".',
+    500,
+    { missing: ['IMAGE_PROVIDER'] },
+  );
 }
 
 /** @returns {{ok: true} | {ok: false, missing: string[]}} */

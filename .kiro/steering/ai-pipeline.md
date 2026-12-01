@@ -45,7 +45,20 @@ concept; keep the name unless the alteration changes the idea; fill `change_summ
 }
 ```
 
-## Stage 2 — Paint (`/api/paint`, `IMAGE_MODEL`, aspect ratio 3:4)
+## Stage 2 — Paint (`/api/paint`, provider `IMAGE_PROVIDER`)
+**Provider:** Cloudflare Workers AI (default), model from `CF_IMAGE_MODEL`
+(`@cf/black-forest-labs/flux-2-klein-4b`), called by REST with multipart form data. Nano Banana
+through Vertex (`IMAGE_MODEL`, 3:4) stays available with `IMAGE_PROVIDER=vertex`.
+- Every Cloudflare view is **384×512** (3:4). Reference images must be smaller than 512×512, so
+  the painted front view can be passed back as `input_image_0` for the side views and the front
+  alteration edit. The server checks the reference's JPEG size first (400 if larger).
+- The returned format is detected from the magic bytes (JPEG, PNG or WebP). A non-JPEG is sent
+  with `jpeg:false` and the browser converts it with a canvas (`src/ai/jpeg.js`, max 1 MB).
+- Quota, rate limit or capacity answers (HTTP 429 and similar) become `images_unavailable`
+  (503, "Images are unavailable today. Please come back tomorrow."); the counters are released.
+- `IMAGES_ENABLED=0` (or `false`) makes `/api/paint` answer `images_unavailable` before any
+  counter work, in mock and real mode. `/api/health` reports `imagesEnabled`.
+
 Views: `front`, `right`, `back`, `left` (90° apart). Paint `front` first and show it immediately;
 then paint the other three **with the front image passed as a reference image**.
 
@@ -81,7 +94,7 @@ Return each image to the browser as soon as it is ready. Every version of the fo
 
 ## Errors (all stages)
 Friendly, themed messages; never show raw errors or keys. Timeouts: text 30 s, image 60 s.
-Safety refusals from Gemini or Nano Banana become a gentle "the spirits won't sew that one"
+Safety refusals from Gemini or the image provider become a gentle "the spirits won't sew that one"
 message with the suggested alternative.
 
 ## Mock mode (`MOCK_AI=1`)

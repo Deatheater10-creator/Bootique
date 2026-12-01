@@ -27,12 +27,17 @@ export function formatHealth(health) {
     store: h && typeof h.storeKind === 'string' ? h.storeKind : UNKNOWN,
     upstash: h && typeof h.upstashVarPair === 'string' ? h.upstashVarPair : UNKNOWN,
     env,
+    // false only when the server says so; unknown counts as enabled
+    imagesEnabled: !(h && h.imagesEnabled === false),
     // cost labels are shown while mock mode is off or unknown
     showCosts: mock !== true,
   };
 }
 
+export const IMAGES_UNAVAILABLE_MESSAGE = 'Images are unavailable today. Please come back tomorrow.';
+
 const CAUSES = {
+  images_unavailable: IMAGES_UNAVAILABLE_MESSAGE,
   busy: 'The spirits are busy. Try again in a minute.',
   limit_reached: 'A usage limit was reached.',
   invalid_token: 'The paint token was refused (expired, used up or not valid). Make a new concept.',

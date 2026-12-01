@@ -24,15 +24,22 @@
 //   internal_error "image too large" and both are released. A non-JPEG up to 3.2 MB is
 //   returned with jpeg:false and the client converts it (src/ai/jpeg.js).
 // - The real image client is image.js (createImageClient), built lazily, chosen once by MOCK_AI.
-import { FriendlyError, CODES, busyError, internalError, missingEnvError } from './errors.js';
-import { parseNonNegativeInt } from './env.js';
+//   In mock mode the mock client is used whatever IMAGE_PROVIDER says. In real mode
+//   IMAGE_PROVIDER picks Cloudflare (default) or Vertex.
+// - IMAGES_ENABLED=0|false: 503 images_unavailable first of all (nothing counted).
+// - Provider quota/rate limit/capacity: the client throws a FriendlyError images_unavailable
+//   (503). It passes through unchanged, no retry, image reservation and token call released.
+import {
+  FriendlyError, CODES, busyError, internalError, missingEnvError, imagesUnavailableError,
+} from './errors.js';
+import { parseNonNegativeInt, imagesEnabled } from './env.js';
 import { VIEWS, buildFrontPrompt, buildSidePrompt, buildAlterationImagePrompt } from './prompts.js';
 import { validateConcept } from './schema.js';
 import { verifyToken, resolveTokenSecret, TOKEN_CALLS } from './token.js';
 import { TOKEN_TTL_SECONDS, getStore } from './store.js';
 import { getLimiter, limitError } from './limiter.js';
 import { mockDelay, loadFixture, viewFixtureName } from './mock.js';
-import { createImageClient } from './image.js';
+import { createImageClient, requiredImageEnv } from './image.js';
 import { decodeJpeg, isValidJpeg } from './jpeg.js';
 
 export const MAX_ALTERATION = 500;
@@ -40,7 +47,6 @@ export const MAX_REFERENCE_BYTES = 1024 * 1024;
 export const MAX_BODY_BYTES = 4 * 1024 * 1024;
 export const MAX_NON_JPEG_BYTES = 3_200_000;
 export const IMAGE_TIMEOUT_MS = 60_000;
-const REAL_ENV = ['TOKEN_SECRET', 'GOOGLE_CLOUD_PROJECT', 'GOOGLE_SERVICE_ACCOUNT_JSON', 'IMAGE_MODEL'];
 
 const bad = (message) => new FriendlyError(CODES.BAD_REQUEST, message, 400);
 const invalidToken = () =>
@@ -135,12 +141,17 @@ export async function paintView({ body, deps = {} }) {
   const timeoutMs = deps.timeoutMs ?? parseNonNegativeInt(env.IMAGE_TIMEOUT_MS, IMAGE_TIMEOUT_MS);
   const mock = env.MOCK_AI === '1';
 
+  // 0. Painting switched off (IMAGES_ENABLED=0|false): 503 before anything else, in mock and
+  //    real mode. No token, limit or counter work and no model call.
+  if (!imagesEnabled(env)) throw imagesUnavailableError();
+
   // 1. Validate (400). Nothing is counted or called on failure.
   const req = validatePaintRequest(body);
 
   // 2. Env (real mode) and token (403). No counter changes.
+  //    Real mode needs TOKEN_SECRET plus the variables of the chosen IMAGE_PROVIDER.
   if (!mock) {
-    const missing = REAL_ENV.filter((n) => typeof env[n] !== 'string' || env[n].trim() === '');
+    const missing = ['TOKEN_SECRET', ...requiredImageEnv(env)].filter((n) => typeof env[n] !== 'string' || env[n].trim() === '');
     if (missing.length) throw missingEnvError(missing);
   }
   const secret = resolveTokenSecret(env);

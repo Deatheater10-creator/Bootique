@@ -37,3 +37,28 @@ export function decodeJpeg(value, { maxBytes, label = 'image', tooLargeMessage }
   if (!isValidJpeg(buf)) throw notJpeg();
   return buf;
 }
+
+/**
+ * Reads { width, height } from the first SOF marker of a JPEG, or null when none is found.
+ * Walks the marker segments only; no image library and no decoding.
+ */
+export function jpegDimensions(buf) {
+  if (!buf || buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+  let i = 2;
+  while (i + 3 < buf.length) {
+    if (buf[i] !== 0xff) return null;
+    let marker = buf[i + 1];
+    while (marker === 0xff && i + 2 < buf.length) { i += 1; marker = buf[i + 1]; } // fill bytes
+    if (marker === 0xd9 || marker === 0xda) return null; // EOI or start of scan: no SOF seen
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd8)) { i += 2; continue; } // no length
+    const len = buf.readUInt16BE(i + 2);
+    const isSof = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
+    if (isSof) {
+      if (i + 8 >= buf.length) return null;
+      return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+    }
+    if (len < 2) return null;
+    i += 2 + len;
+  }
+  return null;
+}

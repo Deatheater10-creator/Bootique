@@ -195,7 +195,7 @@ test('non-JPEG result is returned with jpeg false', async () => {
 });
 
 test('real mode without TOKEN_SECRET gives missing_env and no call', async () => {
-  const env = { MOCK_AI: '0', GOOGLE_CLOUD_PROJECT: 'p', GOOGLE_SERVICE_ACCOUNT_JSON: '{}', IMAGE_MODEL: 'm' };
+  const env = { MOCK_AI: '0', IMAGE_PROVIDER: 'vertex', GOOGLE_CLOUD_PROJECT: 'p', GOOGLE_SERVICE_ACCOUNT_JSON: '{}', IMAGE_MODEL: 'm' };
   const { run, calls, images } = setup({ env });
   await rejects(run(), 'missing_env', 500);
   assert.equal(calls.length, 0);
@@ -204,7 +204,7 @@ test('real mode without TOKEN_SECRET gives missing_env and no call', async () =>
 
 test('real mode uses the image client built on an injected fake SDK (no network)', async () => {
   const env = {
-    MOCK_AI: '0', TOKEN_SECRET: 'real-secret', GOOGLE_CLOUD_PROJECT: 'p',
+    MOCK_AI: '0', TOKEN_SECRET: 'real-secret', IMAGE_PROVIDER: 'vertex', GOOGLE_CLOUD_PROJECT: 'p',
     GOOGLE_SERVICE_ACCOUNT_JSON: '{"client_email":"x"}', IMAGE_MODEL: 'm',
   };
   const store = createTestStore({ now: () => NOW });

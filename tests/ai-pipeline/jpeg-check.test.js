@@ -1,4 +1,5 @@
 import '../helpers/ai-env.mjs';
+import '../helpers/no-network.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isValidJpeg, decodeJpeg } from '../../api/_lib/jpeg.js';

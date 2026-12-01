@@ -10,6 +10,7 @@ import { issueToken } from '../../api/_lib/token.js';
 
 const CREDS = { client_email: 'svc@example.iam', private_key: 'PRIVATE-KEY-VALUE' };
 const ENV = {
+  IMAGE_PROVIDER: 'vertex',
   GOOGLE_CLOUD_PROJECT: 'proj-1',
   GOOGLE_SERVICE_ACCOUNT_JSON: JSON.stringify(CREDS),
   IMAGE_MODEL: 'image-model-x',

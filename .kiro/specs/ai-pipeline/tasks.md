@@ -111,8 +111,8 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
 
 - [x] 7. Health and concept endpoints (mock first)
   - [x] 7.1 Implement `api/health.js`
-    - Full response (`mockMode`, `storeKind`, `upstashVarPair`, per-variable booleans) only in Mock_Mode or when `isLocalRequest(req)` is true; otherwise only `mockMode` and `storeKind`; never values; works with no `.env.local`
-    - Unit tests (Req 9.16): Mock_Mode off with a remote caller returns only `mockMode` and `storeKind`; Mock_Mode on, 127.0.0.1, `::1` and host `localhost` return the full response; no response contains a variable value; missing `.env.local` does not crash
+    - Full response (`mockMode`, `storeKind`, `imagesEnabled`, `upstashVarPair`, per-variable booleans) only in Mock_Mode or when `isLocalRequest(req)` is true; otherwise exactly `mockMode`, `storeKind` and `imagesEnabled`; never values; works with no `.env.local`
+    - Unit tests (Req 9.16): Mock_Mode off with a remote caller returns exactly `mockMode`, `storeKind` and `imagesEnabled`; Mock_Mode on, 127.0.0.1, `::1` and host `localhost` return the full response; no response contains a variable value; missing `.env.local` does not crash
     - _Requirements: 1.4, 1.5, 1.7, 1.8, 9.16_
 
   - [x] 7.2 Implement `api/concept.js` (mock branch plus injectable model)
@@ -205,22 +205,22 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - Unit test (jsdom) for the pure parts: wish length validation message, version list behaviour
     - _Requirements: 8.1–8.10_
 
-- [ ] 14. Full mock flow and wrap-up
-  - [ ] 14.1 Write `tests/ai-pipeline/flow.test.js`
+- [x] 14. Full mock flow and wrap-up
+  - [x] 14.1 Write `tests/ai-pipeline/flow.test.js`
     - One run in Mock_Mode with the in-memory store: concept, front view only, "Paint 360° views" through `paintSides` (right/back/left in parallel; assert final state, not arrival order), one alteration giving a new version with a front view only, forge that first paints the missing sides, then four uploads, start and polling to `success`, GLB buffer starts with the glTF magic `0x46546C67`
     - Assert paint and forge requests and responses stay under 4.5 MB and zero network calls happen
     - _Requirements: 9.1, 9.7, 9.8_
 
-  - [ ] 14.2 Final check of mock mode and docs
+  - [x] 14.2 Final check of mock mode and docs
     - Run `npm test` and `npm run build`; confirm all legacy tests still pass
     - Update `docs/pipeline-setup.md` with the final commands and `DEVLOG.md` with a summary stating what is mocked (all services) and not done (no real call made yet)
     - _Requirements: 9.12, 9.13_
 
-- [ ] 15. Checkpoint - Ensure all tests pass
+- [x] 15. Checkpoint - Ensure all tests pass
   - Ensure `npm test` and `npm run build` pass, ask the user if questions arise.
 
-- [ ] 16. Real-call check (the owner runs it)
-  - [ ] 16.1 Write `scripts/real-call-check.mjs` and add a `real-check` script to `package.json`
+- [x] 16. Real-call check (the owner runs it)
+  - [x] 16.1 Write `scripts/real-call-check.mjs` and add a `real-check` script to `package.json`
     - The coding agent only writes the script and tests its logic with injected fakes (approval prompt, declines, step ordering, output redaction). The agent does not run it against real services
     - **The owner runs this script. At that moment Kiro states the cost of each step (1 text call, 1 image, 3 images, one Tripo task in credits) and asks the owner for approval.** Nothing real is called before the owner types explicit approval for that run
     - Flow: print planned steps and costs; wait for typed approval (decline or no answer means zero real calls and "run cancelled"); exactly one real text call, then exactly one real front-view image call with `MOCK_AI` off for this run only (`.env.local` untouched); report whether the image model returned JPEG directly

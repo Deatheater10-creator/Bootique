@@ -16,11 +16,13 @@ inclusion: always
 | Purpose | Service | Access | Cost |
 |---|---|---|---|
 | Understand the wish, write concept and prompts | Gemini Flash (text) | Google AI Studio API key | Free tier |
-| Paint the 4 views and alterations | Nano Banana (Gemini Flash Image) | Vertex AI, Google Cloud project with the owner's monthly Google AI Pro credits | Paid from credits |
+| Paint the 4 views and alterations | Cloudflare Workers AI, FLUX.2 [klein] 4B (default, `IMAGE_PROVIDER=cloudflare`) | REST with Cloudflare account id + API token | Free daily allocation |
+| Paint (alternative, kept) | Nano Banana (Gemini Flash Image), only with `IMAGE_PROVIDER=vertex` | Vertex AI, Google Cloud project with the owner's monthly Google AI Pro credits | Paid from credits |
 | Forge in 3D | Tripo API (`https://openapi.tripo3d.ai/v3`) | Tripo API key | Free monthly credits, very limited |
 
-- Use the **@google/genai** SDK for both Gemini backends (AI Studio key for text; `vertexai: true`
-  with project, location and service-account credentials for images).
+- Use the **@google/genai** SDK for Gemini text (AI Studio key) and for Vertex images only
+  (`vertexai: true` with project, location and service-account credentials). Cloudflare images
+  use plain `fetch` (multipart REST), no SDK.
 - **Model IDs come from environment variables**, never hard-coded in logic.
 - For Tripo, the API version is v3. Read the current official docs at developers.tripo3d.ai
   (docs.tripo3d.ai is the older docs) before writing code. Do not guess
@@ -32,8 +34,10 @@ inclusion: always
   or in chat output. Commit a `.env.example` with empty values.
 - Environment variables:
   `GEMINI_API_KEY`, `TEXT_MODEL`,
+  `IMAGE_PROVIDER` (`cloudflare` default, or `vertex`), `CLOUDFLARE_ACCOUNT_ID`,
+  `CLOUDFLARE_API_TOKEN`, `CF_IMAGE_MODEL`, `IMAGES_ENABLED` (`0`/`false` turns painting off),
   `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` (default `global`),
-  `GOOGLE_SERVICE_ACCOUNT_JSON`, `IMAGE_MODEL`,
+  `GOOGLE_SERVICE_ACCOUNT_JSON`, `IMAGE_MODEL` (the last four only for `IMAGE_PROVIDER=vertex`),
   `TRIPO_API_KEY`, `TRIPO_MODEL_VERSION`,
   `MOCK_AI` (`1` = mock mode), plus the limit values below.
 

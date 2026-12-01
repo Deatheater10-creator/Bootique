@@ -11,6 +11,7 @@ export const CODES = {
   MISSING_ENV: 'missing_env',
   STORE_UNAVAILABLE: 'store_unavailable',
   INTERNAL_ERROR: 'internal_error',
+  IMAGES_UNAVAILABLE: 'images_unavailable',
 };
 
 export class FriendlyError extends Error {
@@ -34,6 +35,18 @@ export function busyError(extra = {}) {
     'The spirits are busy right now. Try again in a minute.',
     429,
     extra,
+  );
+}
+
+/**
+ * 503 images_unavailable: painting is switched off (IMAGES_ENABLED) or the image provider
+ * reports that its quota, rate limit or capacity is used up. Placeholder wording.
+ */
+export function imagesUnavailableError() {
+  return new FriendlyError(
+    CODES.IMAGES_UNAVAILABLE,
+    'Images are unavailable today. Please come back tomorrow.',
+    503,
   );
 }
 

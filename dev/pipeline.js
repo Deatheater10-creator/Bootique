@@ -7,6 +7,7 @@ import { costLabel } from '../src/ai/costs.js';
 import { canvasToJpeg } from '../src/ai/jpeg.js';
 import {
   validateText, formatHealth, describeError, describeForgeError, createVersionList, UNKNOWN,
+  IMAGES_UNAVAILABLE_MESSAGE,
 } from './pipeline-lib.js';
 
 const VIEWS = ['front', 'right', 'back', 'left'];
@@ -18,8 +19,16 @@ let showCosts = true; // mock off or unknown
 let controller = new AbortController();
 let forging = false;
 let disposeViewer = null;
+let imagesOff = false; // health says painting is off, or a paint call said so
 
 const say = (text) => { $('status').textContent = text; };
+
+/** After an images_unavailable answer, painting stays off for the rest of the session. */
+function noteImagesError(err) {
+  if (!err || err.code !== 'images_unavailable' || imagesOff) return;
+  imagesOff = true;
+  render();
+}
 
 function missingSides(v) {
   return SIDE_VIEWS.filter((s) => !(v.views && v.views[s]));
@@ -81,6 +90,7 @@ function renderViews(v) {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = `Retry ${view}`;
+      b.disabled = imagesOff;
       b.addEventListener('click', () => retryView(view));
       li.append(b);
       errs.append(li);
@@ -104,9 +114,11 @@ function renderButtons() {
   const v = currentVersion();
   const has = !!v && !!v.paintToken;
   const hasFront = has && !!v.views.front;
-  $('sides-btn').disabled = !hasFront || missingSides(v).length === 0 || forging;
+  $('sides-btn').disabled = !hasFront || missingSides(v).length === 0 || forging || imagesOff;
   $('alter-submit').disabled = !has;
-  $('forge-btn').disabled = !hasFront || forging;
+  // Forge needs the painted sides; with painting off it works only when all four views exist.
+  $('forge-btn').disabled = !hasFront || forging || (imagesOff && missingSides(v).length > 0);
+  $('images-note').textContent = imagesOff ? IMAGES_UNAVAILABLE_MESSAGE : '';
 }
 
 function render() {
@@ -130,6 +142,10 @@ function stored(idx) {
 
 async function paintFrontFor(idx, signal, alteration, frontImage) {
   const v = stored(idx);
+  if (imagesOff) {
+    say(IMAGES_UNAVAILABLE_MESSAGE);
+    return;
+  }
   say('Painting the front view...');
   try {
     await paintFront({
@@ -139,6 +155,7 @@ async function paintFrontFor(idx, signal, alteration, frontImage) {
     say('Front view ready.');
   } catch (e) {
     if (isAbortError(e)) return;
+    noteImagesError(e);
     say(`Front view failed. ${describeError(e)}`);
   }
 }
@@ -174,7 +191,7 @@ async function runConcept({ alteration } = {}) {
 function onSideResult(idx) {
   return {
     onView: (view, image) => patch(idx, { views: { [view]: image }, errors: { [view]: null } }),
-    onViewError: (view, err) => patch(idx, { errors: { [view]: err } }),
+    onViewError: (view, err) => { noteImagesError(err); patch(idx, { errors: { [view]: err } }); },
   };
 }
 
@@ -190,7 +207,7 @@ async function paintMissing(views) {
     });
     say(Object.keys(r.errors).length ? 'Some views failed. See the list below the views.' : 'Views ready.');
   } catch (e) {
-    if (!isAbortError(e)) say(`Painting failed. ${describeError(e)}`);
+    if (!isAbortError(e)) { noteImagesError(e); say(`Painting failed. ${describeError(e)}`); }
   }
 }
 
@@ -227,7 +244,7 @@ async function forge() {
         : `The 3D viewer failed: ${e.message || 'unknown cause'}`;
     }
   } catch (e) {
-    if (!isAbortError(e)) text.textContent = describeForgeError(e);
+    if (!isAbortError(e)) { noteImagesError(e); text.textContent = describeForgeError(e); }
   } finally {
     bar.hidden = true;
     forging = false;
@@ -264,11 +281,12 @@ async function loadHealth() {
   }
   const h = formatHealth(health);
   showCosts = h.showCosts;
+  if (!h.imagesEnabled) imagesOff = true;
   $('banner').textContent = h.mockText;
   $('banner-store').textContent = `Store: ${h.store}`;
   $('banner-upstash').textContent = `Upstash variables: ${h.upstash}`;
   $('banner-env').textContent = `Environment: ${h.env === UNKNOWN ? UNKNOWN : h.env}`;
-  renderCosts();
+  render();
 }
 
 wire();

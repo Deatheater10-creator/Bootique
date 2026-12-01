@@ -276,6 +276,16 @@
         "executionId": "ec54eaa9-00e4-4700-b1c2-fc93a23d6f05",
         "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
         "timestamp": 1795791475946
+      },
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795879116244
+      },
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795880120790
       }
     ],
     "9. Forge endpoints (mock first, Tripo v3 shape)": [
@@ -374,6 +384,78 @@
         "executionId": "fd7afc96-eec5-4e60-aaaf-eb3c8a3a907c",
         "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
         "timestamp": 1795792659274
+      }
+    ],
+    "14.1 Write `tests/ai-pipeline/flow.test.js`": [
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795880121718
+      },
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795880141679
+      }
+    ],
+    "14.2 Final check of mock mode and docs": [
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795880141987
+      },
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795880692629
+      }
+    ],
+    "14. Full mock flow and wrap-up": [
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795880692945
+      }
+    ],
+    "15. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795880693197
+      },
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795880922648
+      }
+    ],
+    "16.1 Write `scripts/real-call-check.mjs` and add a `real-check` script to `package.json`": [
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795880923319
+      },
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795881447140
+      },
+      {
+        "executionId": "abd9487c-6875-40b1-ba8b-890b47d8f435",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796161050508
+      },
+      {
+        "executionId": "abd9487c-6875-40b1-ba8b-890b47d8f435",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796161467504
+      }
+    ],
+    "16. Real-call check (the owner runs it)": [
+      {
+        "executionId": "b13b74be-f3dd-40c8-9d45-46cc65a13e56",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1795881447352
       }
     ]
   }

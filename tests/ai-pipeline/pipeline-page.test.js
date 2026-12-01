@@ -53,4 +53,11 @@ test('describeError names the cause', () => {
   assert.match(describeError(new AiError('limit_reached', 'closed', { extra: { scope: 'global' } })), /global/);
   assert.match(describeError(new AiError('invalid_token', 'x')), /token/);
   assert.match(describeError(new AiError('timeout', 'x')), /timeout/);
+  assert.equal(
+    describeError(new AiError('images_unavailable', 'x')),
+    'Images are unavailable today. Please come back tomorrow.',
+  );
+  assert.equal(formatHealth({ mockMode: false, imagesEnabled: false }).imagesEnabled, false);
+  assert.equal(formatHealth({ mockMode: false, imagesEnabled: true }).imagesEnabled, true);
+  assert.equal(formatHealth(null).imagesEnabled, true);
 });

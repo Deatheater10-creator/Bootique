@@ -39,10 +39,11 @@ async function call({ method = 'GET', headers = {}, remoteAddress } = {}) {
 
 const REMOTE = { 'x-forwarded-for': '203.0.113.5', host: 'example.vercel.app' };
 
-test('mock off + remote caller: only mockMode and storeKind', async () => {
+test('mock off + remote caller: only mockMode, storeKind and imagesEnabled', async () => {
   const res = await call({ headers: REMOTE });
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(Object.keys(res.body).sort(), ['mockMode', 'storeKind']);
+  assert.deepEqual(Object.keys(res.body).sort(), ['imagesEnabled', 'mockMode', 'storeKind']);
+  assert.equal(res.body.imagesEnabled, true);
   assert.equal(res.body.mockMode, false);
   assert.equal(res.headers['cache-control'], 'no-store');
 });
@@ -51,6 +52,7 @@ test('mock on + remote caller: full response', async () => {
   process.env.MOCK_AI = '1';
   const res = await call({ headers: REMOTE });
   assert.equal(res.body.mockMode, true);
+  assert.equal(res.body.imagesEnabled, true);
   assert.equal(res.body.upstashVarPair, null);
   assert.equal(res.body.env.MOCK_AI, true);
   assert.equal(res.body.env.GEMINI_API_KEY, false);
@@ -100,6 +102,14 @@ test('empty environment (no .env.local) does not crash', async () => {
   assert.equal(res.body.storeKind, 'memory');
   assert.equal(res.body.upstashVarPair, null);
   assert.ok(Object.values(res.body.env).every((v) => v === false));
+});
+
+test('IMAGES_ENABLED=0 or false gives imagesEnabled false in the remote and the full response', async () => {
+  for (const flag of ['0', 'false']) {
+    process.env.IMAGES_ENABLED = flag;
+    assert.equal((await call({ headers: REMOTE })).body.imagesEnabled, false);
+    assert.equal((await call({ headers: { host: 'localhost:3000' } })).body.imagesEnabled, false);
+  }
 });
 
 test('POST gives 405 with Allow header', async () => {

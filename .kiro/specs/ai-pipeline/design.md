@@ -7,7 +7,7 @@ The pipeline is three serverless functions plus a shared `_lib` layer:
 1. `api/concept.js` — wish (or wish + current + alteration) → Concept JSON + Paint_Token (Gemini text, `TEXT_MODEL`).
 2. `api/paint.js` — Concept + Paint_Token + view → one View_Image (Vertex AI image model, `IMAGE_MODEL`).
 3. `api/forge.js` + `api/forge-status.js` — four View_Images → Tripo task → GLB.
-4. `api/health.js` — reports Mock_Mode and Counter_Store kind to everyone, and the Upstash variable pair and which env vars are set only in Mock_Mode or to local callers.
+4. `api/health.js` — reports Mock_Mode, Counter_Store kind and `imagesEnabled` to everyone, and the Upstash variable pair and which env vars are set only in Mock_Mode or to local callers.
 
 Everything above the HTTP boundary is pure, injectable functions in `api/_lib/`, so the whole
 pipeline except the actual network calls is tested with `node --test` + `fast-check` in Mock_Mode,
@@ -145,8 +145,8 @@ scripts/
 - `isLocalRequest(req)` → true when the client IP is `127.0.0.1`, `::1` or `::ffff:127.0.0.1`, or the `Host` header (port stripped) is `localhost` or `127.0.0.1`. On Vercel the Host header is the deployment host and the IP comes from Vercel, so remote callers never match. The real-call check runs locally with `vercel dev`.
 
 ### `api/health.js`
-- When Mock_Mode is on, or `isLocalRequest(req)` is true: `{ mockMode, storeKind, upstashVarPair, env: listEnvStatus() }` (Requirement 1.4).
-- Otherwise (Mock_Mode off and not local): `{ mockMode, storeKind }` only (Requirement 1.8).
+- When Mock_Mode is on, or `isLocalRequest(req)` is true: `{ mockMode, storeKind, imagesEnabled, upstashVarPair, env: listEnvStatus() }` (Requirement 1.4).
+- Otherwise (Mock_Mode off and not local): `{ mockMode, storeKind, imagesEnabled }` only (Requirement 1.8). `imagesEnabled` is `true` unless `IMAGES_ENABLED` is `0` or `false`.
 - With a missing `.env.local` the local response reports every variable as not set, Mock_Mode off and `storeKind` `memory`, and the handler does not crash (Requirement 1.7). No response ever contains a value.
 
 ### `api/_lib/errors.js`
@@ -353,7 +353,7 @@ include `{ modelUrl, sizeBytes, tooLargeForFunction: sizeBytes > 4*1024*1024 }` 
 
 Behaviour (Requirements 8.1, 8.4, 8.9): on load the page calls `/api/health` (5 s timeout) and
 shows Mock_Mode on, off or "unknown", and "unknown" for any detail the response leaves out (a
-remote caller with Mock_Mode off gets only `mockMode` and `storeKind`). After a concept or
+remote caller with Mock_Mode off gets only `mockMode`, `storeKind` and `imagesEnabled`). After a concept or
 alteration the page calls `paintFront` and shows the front view only. A "Paint 360° views" button
 calls `paintSides` for the missing sides. "Forge in 3D" calls `forgeCostume`, which paints missing
 sides first. While Mock_Mode is off or unknown, each action shows its cost from `src/ai/costs.js`:
@@ -616,8 +616,8 @@ message "the boutique is closed tonight" and no image model call; the month roll
 validated upload from one IP is rejected with scope `ip` and no Tripo call, an invalid upload is
 not counted, and an upload checks but does not increase the forge counts. `/api/health` is called
 with Mock_Mode off from 127.0.0.1, `::1`, `::ffff:127.0.0.1`, host `localhost` and host
-`127.0.0.1` (full response), and from a remote IP with another host (only `mockMode` and
-`storeKind`); no response contains a variable value.
+`127.0.0.1` (full response), and from a remote IP with another host (exactly `mockMode`, `storeKind` and
+`imagesEnabled`); no response contains a variable value.
 
 **Network lockdown** (Requirement 9.1/9.2): `tests/helpers/` gets a new `no-network.mjs` helper that
 monkey-patches global `fetch` (and Node's `http`/`https` `request`) to throw
@@ -657,4 +657,4 @@ No open items remain. Each point below matches `requirements.md`.
 8. **Budget caps (Q9a).** Global image caps are 25 per day and 120 per month (UTC `YYYY-MM`), and Tripo tasks are capped at 2 per day. Reaching an image cap gives `limit_reached`, scope `global`, "the boutique is closed tonight" (Req 6.4, 6.15).
 9. **On-demand views (Q9b).** Only the front view is painted after a concept or alteration. `paintSides` and Forge in 3D paint the rest (Req 4.4, 7.2, 7.4).
 10. **Upload cap (Q9c).** `LIMIT_UPLOADS_PER_IP` defaults to 8 per IP per day, is counted after validation and is never released (Req 6.16).
-11. **Health privacy (Q9d).** With Mock_Mode off, non-local callers of `/api/health` get only `mockMode` and `storeKind` (Req 1.8).
+11. **Health privacy (Q9d).** With Mock_Mode off, non-local callers of `/api/health` get exactly `mockMode`, `storeKind` and `imagesEnabled` (Req 1.8).
