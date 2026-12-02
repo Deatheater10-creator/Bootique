@@ -94,6 +94,10 @@ Return each image to the browser as soon as it is ready. Every version of the fo
 
 ## Errors (all stages)
 Friendly, themed messages; never show raw errors or keys. Timeouts: text 30 s, image 60 s.
+The text timeout is ONE deadline for the whole concept step (`CONCEPT_TIMEOUT_MS`, default
+30000): retries, the fallback model and the ~2 s busy wait all count against it. Text retries:
+busy (429/503) → same model once after ~2 s → `TEXT_MODEL_FALLBACK` once if set → `busy`;
+invalid JSON/schema → one retry on the same model, never on the fallback. Up to 4 calls in total.
 Safety refusals from Gemini or the image provider become a gentle "the spirits won't sew that one"
 message with the suggested alternative.
 

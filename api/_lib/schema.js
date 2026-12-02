@@ -192,8 +192,9 @@ export function parseConcept(textInput, options = {}) {
   let obj;
   try {
     obj = JSON.parse(stripFence(textInput));
-  } catch {
-    return { valid: false, errors: ['concept: not valid JSON'] };
+  } catch (e) {
+    // parseError is for diagnostics only (the real-call check); callers may ignore it.
+    return { valid: false, errors: ['concept: not valid JSON'], parseError: String(e && e.message).slice(0, 200) };
   }
   return validateConcept(obj, options);
 }

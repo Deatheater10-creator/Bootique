@@ -118,8 +118,9 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
   - [x] 7.2 Implement `api/concept.js` (mock branch plus injectable model)
     - Order: validate input (400), concept-request cap, env check, reserve new/alteration, model call (mock: `mockDelay` + `concept.json`), retry once on invalid JSON or schema, release on failure, refusal handling, issue token, seed `token:{id}:remaining` to 6
     - The model client is injected so tests can feed invalid JSON, refusals and 429s
+    - Busy rule: on 503/429 wait about 2 s and retry the same model once, then `TEXT_MODEL_FALLBACK` once if set, then `busy` (usage released); invalid output retried once on the same model only; one `CONCEPT_TIMEOUT_MS` deadline; at most 4 model calls (Req 2.9, 3.4)
     - Unit tests: wish length gate; `current`/`alteration` pairing; invalid JSON retried exactly once then friendly error with no token; refusal returns no token, no retry, and releases the reservation; 429 gives `busy`, no retry, released; missing `TOKEN_SECRET` outside Mock_Mode names the variable and calls nothing; 16th request rejected even if earlier ones were refusals
-    - _Requirements: 3.1–3.9, 2.9, 6.12, 6.13, 9.9, 9.11_
+    - _Requirements: 3.1–3.9, 2.9, 6.12, 6.13, 9.9, 9.11, 9.17_
 
   - [ ]* 7.3 Write property tests for concept validation and retries
     - **Property 2: Wish length gate is exact**
@@ -163,6 +164,7 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
     - Check whether `@google/genai` is in `package.json`; if not, **ask the owner before installing it** (required by `tech.md`)
     - Text client: AI Studio key, `TEXT_MODEL` from env, JSON output. Image client: `vertexai: true`, project, location, service-account credentials from `GOOGLE_SERVICE_ACCOUNT_JSON`, `IMAGE_MODEL` from env, `imageConfig` `outputMimeType: 'image/jpeg'`, `aspectRatio: '3:4'`; report the mime type actually returned in `jpeg`
     - Clients are created lazily so missing keys never fail at import; handlers choose mock or real once by `isMockMode()`
+    - Text client sets API version `v1beta` and sends `responseJsonSchema` from `api/_lib/concept-json-schema.js`; `schema.js` stays the authority for content rules; `TEXT_MODEL_FALLBACK` read from env only (Q10)
     - Unit tests with injected fake SDK objects only; no network
     - _Requirements: 2.8, 4.5, 4.10, 4.11, 2.9_
 
@@ -223,13 +225,17 @@ Language: JavaScript ES modules (Node.js serverless functions in `api/`, browser
   - [x] 16.1 Write `scripts/real-call-check.mjs` and add a `real-check` script to `package.json`
     - The coding agent only writes the script and tests its logic with injected fakes (approval prompt, declines, step ordering, output redaction). The agent does not run it against real services
     - **The owner runs this script. At that moment Kiro states the cost of each step (1 text call, 1 image, 3 images, one Tripo task in credits) and asks the owner for approval.** Nothing real is called before the owner types explicit approval for that run
-    - Flow: print planned steps and costs; wait for typed approval (decline or no answer means zero real calls and "run cancelled"); exactly one real text call, then exactly one real front-view image call with `MOCK_AI` off for this run only (`.env.local` untouched); report whether the image model returned JPEG directly
+    - Flow: print planned steps and costs; wait for typed approval (decline or no answer means zero real calls and "run cancelled"); one text step through the real concept service (up to 4 text calls with the app's busy and invalid-output retries), then exactly one real front-view image call with `MOCK_AI` off for this run only (`.env.local` untouched); report whether the image model returned JPEG directly
     - Optional 3-view step, separately approved after showing its cost of 3 images: paint right, back and left with the front view as reference (answers Q4). If declined, failed, or any image is not a JPEG: no Tripo step, mark it "not run", no conversion, report format and size of a non-JPEG
     - Optional Tripo step, separately approved after showing its credit cost, only if four JPEG views exist: upload the four views, start one task, poll up to 300 s (timeout keeps the task id in the output); print exact credits used (balance before minus balance after, including frozen credits where reported) and GLB size in KB; these numbers become the confirmed forge cost in `src/ai/costs.js` after the owner agrees
     - At the end print answers for Q1 (GLB link downloadable by a browser, needs auth, or expires), Q3, Q4 and Q5, marking unknown ones "not revealed in this run"; print only pass or fail per service (text, image, Tripo); never print keys, tokens or service-account content
-    - Any real call that fails stops the run without retry and marks the remaining services "not run"
+    - Apart from the text step's own retries, any real call that fails stops the run without retry and marks the remaining services "not run"
+    - Text step runs through the real Concept_Service: follows the busy and invalid-output retries (up to 4 text calls), prints each retry, "answered by: <model id>" and the real text call count (replaces the old "exactly one text call" rule)
+    - Flags: `--text-only` (only `GEMINI_API_KEY` and `TEXT_MODEL`, no image or Tripo client, one approval, others "not run (--text-only)"); `--use-fixture-concept` (skip Gemini, validate `fixtures/concept.json`, real Paint_Token, usual approvals); both together is an error with zero calls; flags read whether npm passes them through or keeps them as its own config
+    - On failure print provider, HTTP status, provider error code and message; for non-HTTP failures per-attempt diagnostics (error type and message, `finishReason`, `blockReason`, empty `response.text`, parse error, failed schema fields, response length, first 80 characters, never the full response); all lines redacted; details stay in the check, visitor responses unchanged
+    - Shell variables already set (non-empty) win over `.env` and `.env.local`; outputs saved in the git-ignored `real-check-output/<run start time>/`
     - The script runs locally, so `/api/health` shows full details. Every real image call counts against the global daily and monthly image caps like any other (1 image for the front view, 3 more for the optional 3-view step); if a cap is reached the run stops with the `limit_reached` message and marks the remaining services "not run"
-    - _Requirements: 10.1–10.10, 8.9, 6.4, 6.15_
+    - _Requirements: 10.1–10.10, 8.9, 6.4, 6.15, 9.18_
 
 ## Notes
 

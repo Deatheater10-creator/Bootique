@@ -209,10 +209,10 @@ test('a side view failing in the 3-view step stops without Tripo', async () => {
   assert.match(r.answers.Q4, /not revealed/);
 });
 
-test('text failure: no image call, rest not run, no retry', async () => {
+test('text failure: invalid output gets one retry (2 calls), no image call, rest not run', async () => {
   const s = setup({ answers: ['yes', 'yes'], text: () => '{ not json' });
   const r = await s.run();
-  assert.equal(s.calls.text, 1);
+  assert.equal(s.calls.text, 2);
   assert.equal(s.calls.image.length, 0);
   assert.equal(r.results.text, 'fail');
   assert.equal(r.results.image, 'not run');
@@ -439,4 +439,143 @@ test('Cloudflare client onDebug hook receives non-secret metadata (wrapper shape
   assert.equal(events[0].mimeType, 'image/jpeg');
   assert.ok(!JSON.stringify(events).includes(SECRETS.CLOUDFLARE_API_TOKEN));
   assert.ok(!JSON.stringify(events).includes(SECRETS.CLOUDFLARE_ACCOUNT_ID));
+});
+
+// ---------- --text-only, --use-fixture-concept, diagnostics, redaction, env precedence ----------
+import { redactPatterns, describeAttempts } from '../../scripts/lib/real-call-check.mjs';
+
+function flagSetup({ env = baseEnv(), replies = [], answers = ['yes', 'yes', 'yes'], fixture = JSON.parse(CONCEPT_JSON) } = {}) {
+  const made = { textClient: 0, imageClient: 0, tripoClient: 0, textCalls: [], image: 0, asks: [], sleeps: [] };
+  const lines = [];
+  const queue = [...replies];
+  const deps = {
+    textModel: () => {
+      made.textClient += 1;
+      return {
+        async generate(args) {
+          made.textCalls.push(args.model);
+          const r = queue.length ? queue.shift() : CONCEPT_JSON;
+          if (r instanceof Error) throw r;
+          return r;
+        },
+      };
+    },
+    imageClient: () => {
+      made.imageClient += 1;
+      return { async paint() { made.image += 1; return { data: makeJpeg(), mimeType: 'image/jpeg' }; } };
+    },
+    tripo: () => { made.tripoClient += 1; throw new Error('no tripo in tests'); },
+    fetch: async () => { throw new Error('no fetch in tests'); },
+    fixtureConcept: () => fixture,
+  };
+  const q = [...answers];
+  const run = (opts = {}) => runCheck({
+    env, deps, print: (l) => lines.push(l),
+    ask: async (question) => { made.asks.push(question); return q.length ? q.shift() : null; },
+    sleep: async (ms) => { made.sleeps.push(ms); }, ...opts,
+  });
+  return { run, made, text: () => lines.join('\n') };
+}
+
+test('--text-only: only text calls, one question, no image or Tripo client, only text env needed', async () => {
+  const env = { GEMINI_API_KEY: SECRETS.GEMINI_API_KEY, TEXT_MODEL: 'text-model-x' };
+  const s = flagSetup({ env });
+  const r = await s.run({ textOnly: true });
+  assert.equal(r.results.text, 'pass');
+  assert.equal(r.results.image, 'not run (--text-only)');
+  assert.equal(r.results.tripo, 'not run (--text-only)');
+  assert.equal(s.made.textCalls.length, 1);
+  assert.equal(s.made.asks.length, 1);
+  assert.equal(s.made.imageClient + s.made.tripoClient + s.made.image, 0);
+  assert.match(s.text(), /answered by: text-model-x/);
+  assert.match(s.text(), /Image: not run \(--text-only\)/);
+});
+
+test('--use-fixture-concept: zero text calls, a real token, then the image step with its approvals', async () => {
+  const s = flagSetup({ answers: ['yes', 'no'] });
+  const r = await s.run({ useFixtureConcept: true });
+  assert.equal(s.made.textClient, 0);
+  assert.equal(s.made.textCalls.length, 0);
+  assert.equal(r.results.text, 'skipped (--use-fixture-concept)');
+  assert.equal(r.results.image, 'pass', 'paint-service accepted the issued Paint_Token');
+  assert.equal(s.made.image, 1);
+  assert.equal(s.made.asks.length, 2);
+  assert.equal(s.made.tripoClient, 0);
+  assert.match(s.text(), /Text \(Gemini\): skipped \(--use-fixture-concept\)/);
+});
+
+test('--use-fixture-concept with an invalid fixture stops before any image call', async () => {
+  const s = flagSetup({ fixture: { name: 'x' } });
+  const r = await s.run({ useFixtureConcept: true });
+  assert.equal(r.results.text, 'fail');
+  assert.equal(s.made.imageClient + s.made.image, 0);
+});
+
+test('both flags: clear error, zero calls, no question', async () => {
+  const s = flagSetup();
+  await s.run({ textOnly: true, useFixtureConcept: true });
+  assert.match(s.text(), /cannot be used together/);
+  assert.equal(s.made.textClient + s.made.imageClient + s.made.tripoClient, 0);
+  assert.equal(s.made.asks.length, 0);
+});
+
+for (const status of [503, 429]) {
+  test(`check: ${status} retry, then fallback, then busy; each retry printed`, async () => {
+    const err = () => Object.assign(new Error('busy'), { status });
+    const env = baseEnv({ TEXT_MODEL_FALLBACK: 'lite-model' });
+    const s = flagSetup({ env, replies: [err(), err(), err()] });
+    const r = await s.run({ textOnly: true });
+    assert.equal(r.results.text, 'fail');
+    assert.deepEqual(s.made.textCalls, ['text-model-x', 'text-model-x', 'lite-model']);
+    assert.equal(s.made.sleeps.length, 1);
+    const t = s.text();
+    assert.match(t, /retry \(the model is busy \(429 or 503\)\)\. Next: same model text-model-x/);
+    assert.match(t, /Next: fallback model lite-model/);
+    assert.match(t, /busy:/);
+    assert.match(t, /Real text calls made: 3/);
+  });
+}
+
+test('check: invalid output prints both attempts with schema fields and a redacted 80-char preview', async () => {
+  const bad = JSON.stringify({ refused: false, costume_name: `Dead ${SECRETS.GEMINI_API_KEY}` });
+  const s = flagSetup({ replies: [bad, bad] });
+  await s.run({ textOnly: true });
+  const t = s.text();
+  assert.match(t, /Attempt 1 \(model text-model-x\): invalid_output/);
+  assert.match(t, /Attempt 2 \(model text-model-x\): invalid_output/);
+  assert.match(t, /unknown key "costume_name"/);
+  assert.match(t, /refused: must be null or an object/);
+  assert.match(t, new RegExp(`response length: ${bad.length} characters`));
+  assert.match(t, /first 80 characters: /);
+  assert.ok(!t.includes(SECRETS.GEMINI_API_KEY));
+  assert.ok(!t.includes(bad), 'never the full response');
+});
+
+test('describeAttempts covers parse error, empty text, finishReason and blockReason', () => {
+  const t = describeAttempts([
+    { attempt: 1, model: 'm', result: 'invalid_output', parseError: 'Unexpected end of JSON input', length: 3, preview: '{ "' },
+    { attempt: 2, model: 'm', result: 'error', errorName: 'Error', errorMessage: 'text model returned no text', finishReason: 'MAX_TOKENS', blockReason: null, textEmpty: true },
+  ]).join('\n');
+  assert.match(t, /JSON parse error: Unexpected end of JSON input/);
+  assert.match(t, /finishReason: MAX_TOKENS/);
+  assert.match(t, /promptFeedback\.blockReason: none/);
+  assert.match(t, /response\.text empty: yes/);
+  assert.match(t, /error: Error: text model returned no text/);
+});
+
+test('redactPatterns hides URL queries, key/token/sig params, Bearer tokens, AIza keys and long tokens', () => {
+  const aiza = `AIza${'Sy0123456789abcdefghijklmnop'}`;
+  const long = 'a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7';
+  const s = redactPatterns(`https://h.example.test/p/m.glb?Signature=abc&x=1 key=abc token=def sig=ghi Bearer abc.def ${aiza} ${long} plain-words`);
+  assert.ok(s.includes('https://h.example.test/p/m.glb?[hidden]'));
+  for (const v of ['Signature=abc', 'key=abc', 'token=def', 'sig=ghi', 'Bearer abc.def', aiza, long]) assert.ok(!s.includes(v), v);
+  assert.ok(s.includes('plain-words'));
+});
+
+test('loadEnvCopy: variables set in the real process environment win over .env and .env.local', () => {
+  const files = { '.env': 'TEXT_MODEL=from-env\nA=1\n', '.env.local': 'TEXT_MODEL=from-local\nB=2\n' };
+  const env = loadEnvCopy({ base: { TEXT_MODEL: 'from-shell', B: '' }, readText: (n) => files[n] ?? null });
+  assert.equal(env.TEXT_MODEL, 'from-shell');
+  assert.equal(env.A, '1');
+  assert.equal(env.B, '2', 'an empty shell value does not win');
 });

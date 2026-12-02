@@ -2,7 +2,7 @@
 //
 // Order (design.md, api/concept.js): validate input (400) -> concept-request cap (429)
 // -> env check -> reserve new_costume/alteration (429) -> model call (retry once on bad
-// JSON/schema) -> refusal handling -> issue the token (no counter is stored).
+// JSON/schema; busy 429/503 retry and optional TEXT_MODEL_FALLBACK, see step 5) -> refusal handling -> issue the token (no counter is stored).
 //
 // Choices:
 // - Visitor id comes from the `x-visitor-id` header (the handler reads it); the body is
@@ -10,7 +10,10 @@
 // - A concept that stays invalid after the retry gives code `internal_error`, HTTP 502
 //   ("the costume could not be designed"). No new error code was added.
 // - The real text model is gemini.js (createTextModel), built lazily, chosen once by MOCK_AI.
-import { FriendlyError, CODES, busyError, internalError, missingEnvError } from './errors.js';
+import {
+  FriendlyError, CODES, busyError, internalError, missingEnvError, copyDetail, makeDetail, withDetail,
+  getDetail, withDiagnostics,
+} from './errors.js';
 import { parseNonNegativeInt } from './env.js';
 import { SYSTEM_INSTRUCTION, buildConceptPrompt, buildAlterationPrompt } from './prompts.js';
 import { validateConcept, parseConcept } from './schema.js';
@@ -69,16 +72,26 @@ export function createMockModel() {
   };
 }
 
-const isRateLimit = (e) => e && (e.status === 429 || e.code === 429);
+// Busy = Gemini says "slow down" (429) or "high demand" (503).
+const isBusy = (e) => e && [429, 503].includes(e.status) || (e && [429, 503].includes(e.code));
+
+export const BUSY_RETRY_DELAY_MS = 2000;
+export const PREVIEW_CHARS = 80;
+const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function callWithTimeout(model, args, timeoutMs) {
   const ctrl = new AbortController();
   let timer;
   const timeout = new Promise((_, reject) => {
-    timer = setTimeout(() => {
+    const fire = () => {
       ctrl.abort();
-      reject(new FriendlyError(CODES.TIMEOUT, 'The spirits took too long. Please try again.', 504));
-    }, timeoutMs);
+      reject(withDetail(
+        new FriendlyError(CODES.TIMEOUT, 'The spirits took too long. Please try again.', 504),
+        makeDetail('gemini', { code: 'timeout', message: `no answer within the ${timeoutMs} ms deadline` }),
+      ));
+    };
+    if (timeoutMs <= 0) fire();
+    else timer = setTimeout(fire, timeoutMs);
   });
   try {
     return await Promise.race([model.generate({ ...args, signal: ctrl.signal }), timeout]);
@@ -87,17 +100,25 @@ async function callWithTimeout(model, args, timeoutMs) {
   }
 }
 
-// One model call mapped to a text result, or a FriendlyError.
-async function askModel(model, args, timeoutMs) {
+// One model call: returns the text, or throws { raw, mapped }. `raw` is what the model threw
+// (used for the busy decision and diagnostics); `mapped` is the FriendlyError for the visitor.
+async function askModel(model, args, timeoutMs, rec) {
   try {
     return await callWithTimeout(model, args, timeoutMs);
   } catch (e) {
-    if (e instanceof FriendlyError) throw e;
-    if (isRateLimit(e)) throw busyError();
+    rec.errorName = e && e.name ? String(e.name) : typeof e;
+    rec.errorMessage = e && e.message ? String(e.message).slice(0, 300) : null;
+    const detail = getDetail(e);
+    if (detail) rec.providerDetail = detail;
+    if (e instanceof FriendlyError) { rec.result = 'error'; throw { raw: e, mapped: e }; }
+    if (isBusy(e)) { rec.result = 'busy'; throw { raw: e, mapped: copyDetail(busyError(), e) }; }
+    rec.result = 'error';
     console.error('[api] concept: model call failed');
-    throw internalError();
+    throw { raw: e, mapped: copyDetail(internalError(), e) };
   }
 }
+
+const isWrapped = (x) => x && typeof x === 'object' && 'mapped' in x && 'raw' in x;
 
 /**
  * @param {{ body: unknown, visitorId?: string, ip?: string, deps?: object }} args
@@ -109,6 +130,10 @@ export async function createConcept({ body, visitorId, ip, deps = {} }) {
   const now = deps.now || (() => Date.now());
   // CONCEPT_TIMEOUT_MS: empty, invalid or 0 gives the default 30000 ms (a 0 ms timeout is meaningless).
   const timeoutMs = deps.timeoutMs ?? (parseNonNegativeInt(env.CONCEPT_TIMEOUT_MS, 0) || MODEL_TIMEOUT_MS);
+  const sleep = deps.sleep || realSleep;
+  const retryDelayMs = deps.busyRetryDelayMs ?? BUSY_RETRY_DELAY_MS;
+  const emit = (ev) => { if (typeof deps.onEvent === 'function') { try { deps.onEvent(ev); } catch { /* ignore */ } } };
+  const deadline = Date.now() + timeoutMs;
 
   // 1. Validate. Nothing is counted or called on failure.
   const req = validateConceptRequest(body);
@@ -137,8 +162,15 @@ export async function createConcept({ body, visitorId, ip, deps = {} }) {
     try { await limiter.release(kind, visitorId, ip); } catch { /* best effort */ }
   };
 
+  const attempts = [];
   try {
-    // 5. Model call, at most 2 attempts.
+    // 5. Model calls. HTTP attempts, with ONE overall deadline (timeoutMs from the start of this
+    //    step; a retry or the fallback does NOT restart it, and the 2 s wait counts against it):
+    //    - busy (429 or 503): wait ~2 s and retry the same model once; if that is busy again and
+    //      TEXT_MODEL_FALLBACK is set, one try with that model; then `busy`. Up to 3 HTTP attempts.
+    //    - invalid JSON or schema on a successful call: one retry on the same model, never on the
+    //      fallback. Up to 2 attempts. A busy retry does not use this retry.
+    //    - Both can happen in one request, so the absolute maximum is 4 HTTP attempts.
     const model = deps.model || (mock ? createMockModel() : createTextModel({ env }));
     const args = {
       systemInstruction: SYSTEM_INSTRUCTION,
@@ -148,17 +180,61 @@ export async function createConcept({ body, visitorId, ip, deps = {} }) {
       alteration: req.alteration,
     };
     let parsed = null;
-    for (let attempt = 0; attempt < 2 && !parsed; attempt += 1) {
-      const text = await askModel(model, args, timeoutMs);
+    let firstError = null;
+    let current = (typeof env.TEXT_MODEL === 'string' && env.TEXT_MODEL.trim()) || null;
+    const fallback = (typeof env.TEXT_MODEL_FALLBACK === 'string' && env.TEXT_MODEL_FALLBACK.trim()) || null;
+    let busyStage = 0; // 0 = none yet, 1 = retried same model, 2 = moved to the fallback model
+    let invalidRetried = false;
+    while (!parsed) {
+      const rec = { attempt: attempts.length + 1, model: current };
+      attempts.push(rec);
+      let text;
+      try {
+        const remaining = deadline - Date.now();
+        text = await askModel(model, { ...args, model: current, onMeta: (m) => Object.assign(rec, m) }, remaining, rec);
+      } catch (w) {
+        if (!isWrapped(w)) throw w;
+        if (w.mapped.code === CODES.BUSY || isBusy(w.raw)) {
+          if (busyStage === 0) {
+            busyStage = 1;
+            emit({ type: 'retry', reason: 'busy', model: current, nextModel: current });
+            await sleep(Math.max(0, Math.min(retryDelayMs, deadline - Date.now())));
+            continue;
+          }
+          if (busyStage === 1 && fallback && fallback !== current) {
+            busyStage = 2;
+            emit({ type: 'retry', reason: 'busy', model: current, nextModel: fallback });
+            current = fallback;
+            continue;
+          }
+          throw copyDetail(busyError(), w.raw);
+        }
+        throw w.mapped;
+      }
+      rec.length = text.length;
+      rec.preview = text.slice(0, PREVIEW_CHARS);
       const r = parseConcept(text, { alteration: altering });
-      if (r.valid) parsed = r.concept;
+      if (r.valid) {
+        rec.result = 'ok';
+        parsed = r.concept;
+        emit({ type: 'answered', model: current });
+        break;
+      }
+      rec.result = 'invalid_output';
+      if (r.parseError) rec.parseError = r.parseError;
+      else rec.schemaErrors = (r.errors || []).slice(0, 20);
+      if (firstError === null) firstError = (r.errors && r.errors[0]) || 'invalid output';
+      // Invalid output gets one retry on the same model, never on the fallback.
+      if (invalidRetried || busyStage === 2) break;
+      invalidRetried = true;
+      emit({ type: 'retry', reason: 'invalid_output', model: current, nextModel: current });
     }
     if (!parsed) {
-      throw new FriendlyError(
+      throw withDetail(new FriendlyError(
         CODES.INTERNAL_ERROR,
         'The costume could not be designed. Please try again.',
         502,
-      );
+      ), makeDetail('gemini', { code: 'invalid_output', message: String(firstError).slice(0, 200) }));
     }
 
     // 6. Refusal: free the reservation, keep the concept-request count, no token.
@@ -172,6 +248,7 @@ export async function createConcept({ body, visitorId, ip, deps = {} }) {
     return { concept: parsed, paintToken };
   } catch (e) {
     await release();
+    withDiagnostics(e, attempts);
     throw e;
   }
 }

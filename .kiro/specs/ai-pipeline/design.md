@@ -70,7 +70,8 @@ api/
     token.js        # Paint_Token sign/verify (HMAC)
     store.js        # Counter_Store interface: memory.js, upstash.js, selectStore()
     limiter.js        # check/commit/release for visitor, IP, global
-    gemini.js        # text model client (real + mock branch)
+    gemini.js        # text model client (real + mock branch), API version v1beta
+    concept-json-schema.js  # responseJsonSchema sent to Gemini (keys, types, array sizes)
     image.js        # image model client (real + mock branch)
     tripo.js        # upload/start/status/balance client (real + mock branch)
     mock.js        # fixture loading + mock delay/progress helpers
@@ -120,6 +121,7 @@ scripts/
 | `vercel dev` + Vite | `vercel dev` replicates the Vercel deployment locally (serves both the Vite build output and `/api/*` functions) once the project is linked (`vercel link`) or run unlinked for zero-config detection. | [vercel dev](https://vercel.com/docs/cli/dev), [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite) |
 | Upstash env var names | The Vercel Marketplace Upstash integration injects `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (confirmed current names); some older Vercel KV integrations instead/also inject `KV_REST_API_URL` / `KV_REST_API_TOKEN` pointing at the same database. We read both pairs and prefer `UPSTASH_REDIS_REST_*` (Q7). | [Upstash Vercel integration](https://upstash.com/docs/redis/howto/vercelintegration), [Next.js + Redis tutorial](https://upstash.com/docs/redis/tutorials/nextjs_with_redis) |
 | Atomic counters | `INCR` on a key followed by `EXPIRE key ttl NX` (set TTL only if the key has none yet) is the standard atomic fixed-window counter pattern — first request in the window starts the clock, later ones leave it alone. | [Redis rate limiting in Go](https://dev.to/yusufihsangorgel/redis-rate-limiting-in-go-incr-the-expiry-race-and-a-limiter-core-that-knows-nothing-about-redis-52h3), [Where's the race condition in MULTI;INCR;EXPIRE NX](https://stackoverflow.com/questions/69548526/wheres-the-race-condition-in-multi-incr-expire-nx-exec) |
+| @google/genai API version | The installed @google/genai 3.6.1 defaults AI Studio clients to API version `v1`, where preview models answer 404, so `gemini.js` sets `v1beta` explicitly (Q10). Found in the real-call check. | Real-call check output |
 
 ### To confirm in the real-call check (Requirement 10) — never guessed in code
 
@@ -261,6 +263,13 @@ handler, not by the lib module itself — handlers decide once, at the top, base
 which keeps the "zero network calls in Mock_Mode" guarantee easy to audit (Requirement 2.6, tested
 by Requirement 9.1/9.2 failing any test that reaches a real fetch).
 
+`gemini.js` sets the API version `v1beta` explicitly (Q10) and sends a `responseJsonSchema` from
+`concept-json-schema.js`; the prompt also names the exact keys. `schema.js` stays the authority
+for word counts, hex format and content rules. Model IDs come from `TEXT_MODEL` and the optional,
+server-only `TEXT_MODEL_FALLBACK` (listed in `.env.example` as `gemini-3.5-flash-lite`); the only
+model-ID variables are `TEXT_MODEL`, `TEXT_MODEL_FALLBACK`, `IMAGE_MODEL`, `CF_IMAGE_MODEL` and
+`TRIPO_MODEL_VERSION`.
+
 `image.js` requests `imageConfig: { outputMimeType: 'image/jpeg', aspectRatio: '3:4' }` on every
 call; the response is inspected for the mime type actually returned and `jpeg` is set accordingly
 — the server never converts (Requirement 4.5, 5a/Q5).
@@ -269,6 +278,14 @@ call; the response is inspected for the mime type actually returned and `jpeg` i
 `model: process.env.TRIPO_MODEL_VERSION` (read from env only; the default `v3.1-20260211` lives
 in `.env.example`, never in code), non-HD settings (no HD/ultra options), `texture: true` unless
 `TRIPO_LIGHT_GLB === '1'`, in which case `texture: false, compress: 'geometry'`.
+
+### `scripts/real-call-check.mjs` (Requirement 10)
+
+- The text step goes through the real Concept_Service, so it follows the busy and invalid-output retries (up to 4 calls) and prints each retry, "answered by: <model id>" and the number of real text calls.
+- `--text-only` runs only the text step (needs only `GEMINI_API_KEY` and `TEXT_MODEL`, creates no image or Tripo client, one approval, image and Tripo "not run (--text-only)"). `--use-fixture-concept` skips Gemini, validates `fixtures/concept.json`, issues a real Paint_Token and continues with the usual approvals. Both together is an error with zero calls. Flags are read from `process.argv` and from npm's own config, because Windows PowerShell piping drops the `--`.
+- On failure it prints provider, HTTP status, provider error code and message; for non-HTTP failures it adds per-attempt diagnostics (error type and message, `finishReason`, `blockReason`, empty `response.text`, JSON parse error, failed schema fields, response length, first 80 characters, never the full response). These details travel as non-enumerable properties on the error and are never serialised, so visitor responses are unchanged.
+- Every printed line is redacted: env secret values, URL query strings, `key=`/`token=`/`sig=` parameters, Bearer tokens, `AIza…` keys and long token-like strings.
+- Variables already set (non-empty) in the shell win over `.env` and `.env.local`. Outputs go to the git-ignored `real-check-output/<run start time>/`.
 
 ### `api/_lib/mock.js`
 
@@ -287,9 +304,10 @@ in `.env.example`, never in code), non-HD settings (no HD/ultra options), `textu
    the dev secret is never used or accepted.
 4. `limiter.checkAndReserve('new_costume'|'alteration', visitorId, ip)` → 429 `limit_reached` if not ok.
 5. Call `gemini.generateConcept(...)` (or `mock.loadFixture('concept.json')` after `mockDelay`).
-   On HTTP 429 from Google → release the new_costume/alteration reservation, return `busy` (Requirement 2.9).
-   On invalid JSON/schema failure → retry once (max 2 calls total) → still invalid → release
-   the reservation, return a Friendly_Error ("the costume could not be designed").
+   Busy rule: on HTTP 503 or 429 from Gemini, wait about 2 s and retry the same model once; if still busy and `TEXT_MODEL_FALLBACK` is set, one try with that model; then release the new_costume/alteration reservation and return `busy` (Requirement 2.9).
+   On invalid JSON/schema failure → retry once on the same model, never the fallback (2 calls for invalid output) → still invalid → release
+   the reservation, return a Friendly_Error ("the costume could not be designed"). A busy retry does not use up the invalid-output retry.
+   One deadline (`CONCEPT_TIMEOUT_MS`, default 30 s) covers the whole request, so it makes at most 4 model calls.
 6. If `concept.refused` → release the new_costume/alteration reservation for both Visitor_Id and Visitor_IP (Req 6.13), leave the concept-request count unchanged, return the refusal reason and `alternative_wish` with no token and no retry.
 7. Else `token.issueToken(concept, {secret, now})`, seed `token:{id}:remaining = 6` in the store, and
    return `{ concept, paintToken }`.
@@ -576,7 +594,7 @@ the no-side-effect clause is a restatement of the same "if invalid, reject" bran
 | `bad_request` | 400 | malformed/out-of-range input, invalid view, non-JPEG/oversized upload | no | none (nothing reserved yet) |
 | `invalid_token` | 403 | missing/forged/expired/mismatched/exhausted Paint_Token | no | none |
 | `limit_reached` | 429 | per-visitor, per-IP or global cap hit (scope `visitor`, `ip` or `global`). Global image cap (daily or monthly) uses the message "the boutique is closed tonight" | no (client may wait until the next UTC day or month) | no counter changes: any increment taken by the failed check is undone |
-| `busy` | 429 | Google or Tripo answered 429 | no (one friendly message) | any reservation made for this request is released |
+| `busy` | 429 | Vertex AI, Cloudflare or Tripo answered 429, or Gemini text stayed 503/429 after the same-model retry and the optional fallback try | no (one friendly message) | any reservation made for this request is released |
 | `timeout` | 504 | image model > 60s, Tripo start > 10s. The 300s Tripo task limit is not a server timeout: it applies only to the real-call check (Req 10.7), and the Test_Page gives up after 5 minutes (Req 8.8) | no | views already saved stay; the in-flight reservation is released |
 | `refused` | 200 | model safety refusal (concept or paint) | no | concept: no token issued; paint: token call already decremented is **not** refunded (a refusal still consumed one of the 6 calls, since the model was in fact called) |
 | `missing_env` | 500 | required env var absent while `MOCK_AI≠1` | no | none, no external call made |

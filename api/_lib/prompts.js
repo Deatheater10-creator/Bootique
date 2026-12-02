@@ -18,12 +18,20 @@ function quote(s) {
   return JSON.stringify(String(s ?? '').trim());
 }
 
+// The exact JSON shape, in words, for models that ignore a response schema (schema.js validates it).
+const SHAPE_RULES =
+  'Answer with ONE JSON object with exactly these keys and no others: "refused" (null for a normal ' +
+  'costume, or {"reason", "alternative_wish"} when you refuse), "name", "tagline" (at most 20 words), ' +
+  '"wish_quote", "why_this_is_you", "palette" (3 to 5 objects with "name" and "hex" like #1A2B3C), ' +
+  '"pieces" (3 to 8 objects with "name", "material", "colour"), "visual_brief" (60 to 120 words), ' +
+  '"safety_notes" (array of strings), "change_summary" (null for a new costume, or one short ' +
+  'sentence for an alteration). Use "name" for the costume name, never "costume_name".';
 const DESIGN_RULES =
   'Name it with a short familiar phrase that gains a spooky double meaning (style: "Lost in ' +
   'Orbit", "Ghosted", "Fangs a Latte"). Write a cheeky one-line tagline. In `why_this_is_you`, ' +
   "connect the costume to the visitor's own words in 2 sentences, second person. `visual_brief` " +
   'must describe the full costume precisely for an image model: garments, materials, textures, ' +
-  'colours, accessories, silhouette \u2014 no people, faces, text or logos.';
+  'colours, accessories, silhouette \u2014 no people, faces, text or logos. ' + SHAPE_RULES;
 
 export function buildConceptPrompt(wish) {
   return `Wish: ${quote(wish)}. Design one costume. ${DESIGN_RULES}`;

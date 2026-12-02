@@ -11,8 +11,8 @@
 // - 429: error with `status: 429`.
 // - GOOGLE_SERVICE_ACCOUNT_JSON that is not valid JSON gives missing_env naming the variable.
 //   The value is never echoed or logged.
-import { missingEnvError } from './errors.js';
-import { defaultSdkFactory, isSafetyBlock, toSafeError } from './gemini.js';
+import { missingEnvError, withDetail } from './errors.js';
+import { defaultSdkFactory, isSafetyBlock, toSafeError, detailFromResponse } from './gemini.js';
 
 export const VERTEX_REQUIRED_ENV = ['GOOGLE_CLOUD_PROJECT', 'GOOGLE_SERVICE_ACCOUNT_JSON', 'IMAGE_MODEL'];
 
@@ -80,7 +80,7 @@ export function createVertexImageClient({ env = process.env, sdk = defaultSdkFac
         });
       } catch (e) {
         if (e && e.name === 'FriendlyError') throw e;
-        throw toSafeError(e, 'image model');
+        throw toSafeError(e, 'image model', 'vertex');
       }
 
       const candidateParts = (response && response.candidates && response.candidates[0]
@@ -94,6 +94,7 @@ export function createVertexImageClient({ env = process.env, sdk = defaultSdkFac
       }
       const err = new Error(isSafetyBlock(response) ? 'image model blocked' : 'image model returned no image');
       if (isSafetyBlock(response)) err.code = 'safety';
+      withDetail(err, detailFromResponse(response, 'vertex'));
       throw err;
     },
   };

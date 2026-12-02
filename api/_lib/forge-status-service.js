@@ -17,7 +17,7 @@
 //   Tripo says the id is unknown (error with status 404): 404 `bad_request`, no status.
 // - `frozen` is an extra field on ?balance=1 only.
 // - Real mode checks TRIPO_API_KEY and TRIPO_MODEL_VERSION; the real client is tripo.js.
-import { FriendlyError, CODES, busyError, internalError, missingEnvError } from './errors.js';
+import { FriendlyError, CODES, busyError, internalError, missingEnvError, copyDetail } from './errors.js';
 import { createMockTripoClient } from './mock-tripo.js';
 import { createRealTripoClient, withTimeout } from './forge-service.js';
 
@@ -49,9 +49,9 @@ async function tripoCall(fn, timeoutMs) {
   } catch (e) {
     if (e instanceof FriendlyError) throw e;
     if (isNotFound(e)) throw bad('The forge has no record of that task.', 404);
-    if (isRateLimit(e)) throw busyError();
+    if (isRateLimit(e)) throw copyDetail(busyError(), e);
     console.error('[api] forge-status: Tripo call failed');
-    throw internalError();
+    throw copyDetail(internalError(), e);
   }
 }
 

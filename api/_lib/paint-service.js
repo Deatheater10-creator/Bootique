@@ -30,7 +30,7 @@
 // - Provider quota/rate limit/capacity: the client throws a FriendlyError images_unavailable
 //   (503). It passes through unchanged, no retry, image reservation and token call released.
 import {
-  FriendlyError, CODES, busyError, internalError, missingEnvError, imagesUnavailableError,
+  FriendlyError, CODES, busyError, internalError, missingEnvError, imagesUnavailableError, copyDetail,
 } from './errors.js';
 import { parseNonNegativeInt, imagesEnabled } from './env.js';
 import { VIEWS, buildFrontPrompt, buildSidePrompt, buildAlterationImagePrompt } from './prompts.js';
@@ -214,11 +214,11 @@ export async function paintView({ body, deps = {} }) {
     } catch (e) {
       if (e instanceof FriendlyError) throw e;
       if (isSafety(e)) {
-        throw new FriendlyError(CODES.REFUSED, "The spirits won't sew that one.", 422, { refunded: false });
+        throw copyDetail(new FriendlyError(CODES.REFUSED, "The spirits won't sew that one.", 422, { refunded: false }), e);
       }
-      if (isRateLimit(e)) throw busyError();
+      if (isRateLimit(e)) throw copyDetail(busyError(), e);
       console.error('[api] paint: model call failed');
-      throw internalError();
+      throw copyDetail(internalError(), e);
     }
 
     const buf = result && toBuffer(result.data);

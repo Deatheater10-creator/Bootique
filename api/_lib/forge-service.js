@@ -18,7 +18,7 @@
 // - Tripo errors: status/code 429 -> `busy`; timeout -> `timeout`; anything else ->
 //   `internal_error`. Raw errors are never returned. Upload failures keep the upload count.
 // - Real mode uses the Tripo client in tripo.js, selected once by the mock-mode flag.
-import { FriendlyError, CODES, busyError, internalError, missingEnvError } from './errors.js';
+import { FriendlyError, CODES, busyError, internalError, missingEnvError, copyDetail } from './errors.js';
 import { getLimiter, limitError } from './limiter.js';
 import { createMockTripoClient } from './mock-tripo.js';
 import { decodeJpeg } from './jpeg.js';
@@ -95,9 +95,9 @@ async function callTripo(fn, timeoutMs) {
     return await withTimeout(fn, timeoutMs);
   } catch (e) {
     if (e instanceof FriendlyError) throw e;
-    if (isRateLimit(e)) throw busyError();
+    if (isRateLimit(e)) throw copyDetail(busyError(), e);
     console.error('[api] forge: Tripo call failed');
-    throw internalError();
+    throw copyDetail(internalError(), e);
   }
 }
 

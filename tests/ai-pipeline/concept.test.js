@@ -28,7 +28,7 @@ function setup({ replies = [], env = { MOCK_AI: '1' }, timeoutMs } = {}) {
       return r;
     },
   };
-  const deps = { limiter, store, model, now: () => NOW, env, timeoutMs };
+  const deps = { limiter, store, model, now: () => NOW, env, timeoutMs, sleep: async () => {}, busyRetryDelayMs: 0 };
   const run = (body, o = {}) => createConcept({ body, visitorId: V, ip: IP, deps: { ...deps, ...o } });
   const count = (k) => store.get(`${k}`);
   return { store, calls, run, count, deps };
@@ -116,11 +116,11 @@ test('refusal: no token, no retry, reservation released, concept-request count k
   assert.equal(await count(`visitor:${V}:concept_req:${DAY}`), 1);
 });
 
-test('model 429 gives busy, one call, reservation released', async () => {
+test('model 429 gives busy after one retry, two calls, reservation released', async () => {
   const err = Object.assign(new Error('rate'), { status: 429 });
-  const { run, calls, count } = setup({ replies: [err] });
+  const { run, calls, count } = setup({ replies: [err, err] });
   await rejects(run({ wish: 'w' }), 'busy', 429);
-  assert.equal(calls.length, 1);
+  assert.equal(calls.length, 2);
   assert.equal(await count(`visitor:${V}:new:${DAY}`), 0);
   assert.equal(await count(`ip:${IP}:new:${DAY}`), 0);
 });

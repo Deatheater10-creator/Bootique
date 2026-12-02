@@ -21,7 +21,9 @@
 //   - a message containing nsfw / safety / flagged -> error with code 'safety' (refused).
 //   - anything else -> internal_error. Only the HTTP status and error codes are logged;
 //     the token and account id never appear in logs or errors.
-import { FriendlyError, CODES, internalError, imagesUnavailableError, missingEnvError } from './errors.js';
+import {
+  FriendlyError, CODES, internalError, imagesUnavailableError, missingEnvError, makeDetail, withDetail,
+} from './errors.js';
 import { jpegDimensions } from './jpeg.js';
 
 export const CF_REQUIRED_ENV = ['CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_API_TOKEN', 'CF_IMAGE_MODEL'];
@@ -66,16 +68,21 @@ function failFrom(status, body) {
   const errors = errorList(body);
   const codes = errors.map((e) => e.code).filter((c) => c !== undefined);
   const text = errors.map((e) => String(e.message ?? '')).join(' ');
+  const detail = makeDetail('cloudflare', {
+    status,
+    code: codes[0],
+    message: errors.length && errors[0].message != null ? errors[0].message : null,
+  });
   if (status === 429 || codes.some((c) => QUOTA_CODES.has(Number(c))) || QUOTA_WORDS.test(text)) {
-    return imagesUnavailableError();
+    return withDetail(imagesUnavailableError(), detail);
   }
   if (SAFETY_WORDS.test(text)) {
     const err = new Error('image model blocked');
     err.code = 'safety';
-    return err;
+    return withDetail(err, detail);
   }
   console.error(`[api] image provider failed (HTTP ${status}, error codes: ${codes.join(',') || 'none'})`);
-  return internalError();
+  return withDetail(internalError(), detail);
 }
 
 /**

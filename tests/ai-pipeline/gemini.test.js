@@ -29,7 +29,7 @@ test('passes apiKey, model, systemInstruction, json mime type and signal; return
   const ctrl = new AbortController();
   const out = await model.generate({ systemInstruction: 'SYS', prompt: 'P', signal: ctrl.signal });
   assert.equal(out, '{"ok":true}');
-  assert.deepEqual(rec.ctor, [{ apiKey: 'secret-key-123' }]);
+  assert.deepEqual(rec.ctor, [{ apiKey: 'secret-key-123', httpOptions: { apiVersion: 'v1beta' } }]);
   const c = rec.calls[0];
   assert.equal(c.model, 'text-model-x');
   assert.equal(c.contents, 'P');

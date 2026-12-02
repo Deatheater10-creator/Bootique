@@ -17,7 +17,9 @@
 // - Errors: timeout -> FriendlyError timeout, HTTP 429 -> busy, unknown task -> plain Error with
 //   status 404 (the status service maps it), anything else -> internal_error. The key is never
 //   logged or put in an error.
-import { CODES, FriendlyError, busyError, internalError, missingEnvError } from './errors.js';
+import {
+  CODES, FriendlyError, busyError, internalError, missingEnvError, makeDetail, withDetail,
+} from './errors.js';
 
 export const TRIPO_BASE_URL = 'https://openapi.tripo3d.ai/v3';
 export const TRIPO_TIMEOUT_MS = 10_000;
@@ -38,7 +40,9 @@ function timeoutError() {
 function fail(what, status, body) {
   const code = body && typeof body === 'object' ? body.code : undefined;
   console.error(`[api] tripo: ${what} failed (http ${status}, code ${code ?? 'n/a'})`);
-  return internalError();
+  return withDetail(internalError(), makeDetail('tripo', {
+    status, code, message: body && typeof body === 'object' ? body.message : null,
+  }));
 }
 
 export function createTripoClient({ env = process.env, fetch = globalThis.fetch, timeoutMs = TRIPO_TIMEOUT_MS } = {}) {
@@ -70,7 +74,11 @@ export function createTripoClient({ env = process.env, fetch = globalThis.fetch,
         console.error(`[api] tripo: ${what} network error`);
         throw internalError();
       }
-      if (res.status === 429) throw busyError();
+      if (res.status === 429) {
+        throw withDetail(busyError(), makeDetail('tripo', {
+          status: 429, code: json && json.code, message: json && json.message,
+        }));
+      }
       if (notFoundIs404 && res.status === 404) {
         const e = new Error('tripo task not found');
         e.status = 404;

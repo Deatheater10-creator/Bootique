@@ -28,6 +28,56 @@ export class FriendlyError extends Error {
   }
 }
 
+// Provider detail: non-secret diagnostics for the real-call check only. It lives in a
+// NON-ENUMERABLE property, so JSON.stringify, toJSON, spreads and HTTP bodies never see it.
+const DETAIL_KEY = 'providerDetail';
+const cap = (v, n) => (v == null ? null : String(v).slice(0, n));
+
+/** Builds a detail object: { provider, status, code, message } (message capped at 500). */
+export function makeDetail(provider, { status = null, code = null, message = null } = {}) {
+  return {
+    provider,
+    status: typeof status === 'number' ? status : null,
+    code: typeof code === 'number' || typeof code === 'string' ? code : null,
+    message: cap(message, 500),
+  };
+}
+
+/** Attaches a detail to an error (non-enumerable). Returns the error. */
+export function withDetail(err, detail) {
+  if (err && typeof err === 'object' && detail) {
+    Object.defineProperty(err, DETAIL_KEY, { value: detail, enumerable: false, writable: true, configurable: true });
+  }
+  return err;
+}
+
+/** Reads the detail of an error, or null. */
+export function getDetail(err) {
+  return (err && typeof err === 'object' && err[DETAIL_KEY]) || null;
+}
+
+/** Copies the detail of `from` onto `to`. Returns `to`. */
+export function copyDetail(to, from) {
+  return withDetail(to, getDetail(from));
+}
+
+// Per-attempt diagnostics for the text step (real-call check only). Same rule as providerDetail:
+// non-enumerable, so JSON.stringify, spreads and HTTP bodies never see it.
+const DIAG_KEY = 'diagnostics';
+
+/** Attaches a list of attempt diagnostics to an error (non-enumerable). Returns the error. */
+export function withDiagnostics(err, diagnostics) {
+  if (err && typeof err === 'object' && Array.isArray(diagnostics) && diagnostics.length) {
+    Object.defineProperty(err, DIAG_KEY, { value: diagnostics, enumerable: false, writable: true, configurable: true });
+  }
+  return err;
+}
+
+/** Reads the attempt diagnostics of an error, or null. */
+export function getDiagnostics(err) {
+  return (err && typeof err === 'object' && err[DIAG_KEY]) || null;
+}
+
 /** 429 busy: the upstream model asked us to slow down. */
 export function busyError(extra = {}) {
   return new FriendlyError(

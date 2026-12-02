@@ -24,6 +24,12 @@ inclusion: always
   (`vertexai: true` with project, location and service-account credentials). Cloudflare images
   use plain `fetch` (multipart REST), no SDK.
 - **Model IDs come from environment variables**, never hard-coded in logic.
+- Gemini text uses API version **v1beta** (set explicitly in `api/_lib/gemini.js`: @google/genai
+  3.6.x defaults AI Studio clients to `v1`, where preview models answer 404). The call sends a
+  `responseJsonSchema` (`api/_lib/concept-json-schema.js`); `schema.js` still validates the result.
+- Gemini busy rule (429 or 503): wait about 2 s, retry the same model once; if still busy and
+  `TEXT_MODEL_FALLBACK` is set, one try with that model; then `busy`. Invalid JSON/schema gets
+  one retry on the same model (never on the fallback). One 30 s deadline covers the whole step.
 - For Tripo, the API version is v3. Read the current official docs at developers.tripo3d.ai
   (docs.tripo3d.ai is the older docs) before writing code. Do not guess
   endpoint paths, task types or field names; if something is unclear, ask the owner.
@@ -33,7 +39,8 @@ inclusion: always
 - Never put a key in client code, in a `VITE_` variable, in logs, in test fixtures, in commits
   or in chat output. Commit a `.env.example` with empty values.
 - Environment variables:
-  `GEMINI_API_KEY`, `TEXT_MODEL`,
+  `GEMINI_API_KEY`, `TEXT_MODEL` (e.g. `gemini-3.5-flash-lite`), `TEXT_MODEL_FALLBACK` (optional,
+  server only, e.g. `gemini-3.5-flash-lite`),
   `IMAGE_PROVIDER` (`cloudflare` default, or `vertex`), `CLOUDFLARE_ACCOUNT_ID`,
   `CLOUDFLARE_API_TOKEN`, `CF_IMAGE_MODEL`, `IMAGES_ENABLED` (`0`/`false` turns painting off),
   `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` (default `global`),

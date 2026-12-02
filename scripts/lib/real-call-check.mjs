@@ -5,7 +5,7 @@
 // Flow: print plan and costs -> typed approval (exactly "yes") -> 1 text call -> 1 front image
 // call (through the real paint-service, so the global image caps count) -> optional 3-view step
 // (own approval) -> optional Tripo step (own approval, only with four JPEG views). Any failure
-// stops the run without a retry and marks the remaining services "not run".
+// (after the text step's own retries) stops the run and marks the remaining services "not run".
 //
 // Choices:
 // - The run works on a COPY of the env: MOCK_AI is forced to '0' there; the env is never written.
@@ -13,19 +13,26 @@
 // - TOKEN_SECRET empty (or the dev secret): a random one-off secret is generated in memory.
 // - Counters use a fresh in-memory store. Upstash is never touched, so the caps of this run
 //   are not shared with the deployed app's counters.
-// - The text call goes through the real concept-service (a real issued Paint_Token), but its
-//   model is wrapped so a second call is refused: exactly one real text call, no retry.
+// - The text step goes through the real concept-service (a real issued Paint_Token), so it has the
+//   app's own rules: a busy retry (about 2 s), an optional TEXT_MODEL_FALLBACK, and one retry for
+//   invalid output. The check prints each retry, the model that answered and the number of calls.
+// - Flags: textOnly runs only the Gemini text step (no image or Tripo client is created);
+//   useFixtureConcept skips Gemini, validates fixtures/concept.json and continues to image and Tripo.
+//   Both together is an error and makes no call.
+// - Environment variables already set in the real process environment win over .env and .env.local.
 // - Never printed: keys, tokens, account ids, service-account content, signed URL queries.
 //   Every line passes a redactor that masks the values of all secret variables.
 import { randomBytes } from 'node:crypto';
-import { createConcept } from '../../api/_lib/concept-service.js';
+import { createConcept, PREVIEW_CHARS } from '../../api/_lib/concept-service.js';
+import { getDiagnostics } from '../../api/_lib/errors.js';
+import { validateConcept } from '../../api/_lib/schema.js';
 import { paintView } from '../../api/_lib/paint-service.js';
 import { createLimiter } from '../../api/_lib/limiter.js';
 import { createMemoryStore } from '../../api/_lib/store.js';
 import { resolveImageProvider, imagesEnabled } from '../../api/_lib/env.js';
 import { requiredImageEnv } from '../../api/_lib/image.js';
 import { jpegDimensions } from '../../api/_lib/jpeg.js';
-import { DEV_SECRET } from '../../api/_lib/token.js';
+import { DEV_SECRET, issueToken, resolveTokenSecret } from '../../api/_lib/token.js';
 import { normalizeStatus } from '../../api/_lib/forge-status-service.js';
 import { TRIPO_LABEL } from '../../src/ai/costs.js';
 
@@ -67,16 +74,19 @@ export function parseEnv(text) {
 }
 
 /**
- * Builds the env COPY for this run: the given base env, then `.env`, then `.env.local`
- * (which overrides `.env` only when it exists). An empty value in a file never blanks a
- * variable that is already set. `readText(name)` returns the file text or null. Writes nothing.
+ * Builds the env COPY for this run: `.env`, then `.env.local` (which overrides `.env`), and
+ * then variables that are set (non-empty) in the given base env (the real process environment)
+ * win over both files. An empty value in a file never blanks a variable that is already set.
+ * `readText(name)` returns the file text or null. Writes nothing.
  */
 export function loadEnvCopy({ base = {}, readText }) {
   const env = { ...base };
+  const fromBase = new Set(Object.keys(base).filter((k) => typeof base[k] === 'string' && base[k].trim() !== ''));
   for (const name of ['.env', '.env.local']) {
     const text = readText(name);
     if (text == null) continue;
     for (const [k, v] of Object.entries(parseEnv(text))) {
+      if (fromBase.has(k)) continue;
       if (v !== '' || env[k] === undefined) env[k] = v;
     }
   }
@@ -113,12 +123,33 @@ function makeRedactor(env) {
   return (line) => {
     let s = String(line);
     for (const secret of secrets) s = s.split(secret).join('[hidden]');
-    return s;
+    return redactPatterns(s);
   };
 }
 
+/** Masks secret-looking text whatever the env says. Exported for tests. */
+export function redactPatterns(text) {
+  return String(text)
+    // URL query strings: keep scheme, host and path.
+    .replace(/(https?:\/\/[^\s?#"'<>]+)\?[^\s"'<>]*/gi, '$1?[hidden]')
+    // key=, token=, signature=, sig=, X-Amz-*= style parameters.
+    .replace(/\b((?:[\w-]*(?:key|token|signature|secret))|sig|X-Amz-[\w-]+)=[^\s&"'<>]+/gi, '$1=[hidden]')
+    .replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, 'Bearer [hidden]')
+    .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[hidden]')
+    // Long hex or base64-looking strings (32+ chars, letters and digits mixed).
+    .replace(/[A-Za-z0-9+_]{32,}={0,2}/g, (m) => (/[A-Za-z]/.test(m) && /\d/.test(m) ? '[hidden]' : m));
+}
+
 function describeError(e) {
-  if (e && e.name === 'FriendlyError') return `${e.code}: ${e.message}`;
+  if (e && e.name === 'FriendlyError') {
+    const first = `${e.code}: ${e.message}`;
+    const d = e.providerDetail;
+    if (!d) return first;
+    const status = d.status == null ? 'none' : d.status;
+    const code = d.code == null ? 'none' : d.code;
+    const message = d.message == null ? 'none' : JSON.stringify(String(d.message));
+    return `${first}\n  Provider error: ${d.provider}, HTTP ${status}, code ${code}, message ${message}`;
+  }
   return `unexpected error (${e && e.name ? e.name : typeof e})`;
 }
 
@@ -135,16 +166,36 @@ function mimeFromDataUrl(dataUrl) {
 const formatName = (mime) => FORMAT_NAMES[mime] || mime;
 const EXTENSIONS = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 
-/** Wraps the text model so only one real call can happen (no retry). */
-function singleCallModel(model) {
-  let calls = 0;
+/** Counts the real text calls (the concept-service decides how many are allowed). */
+function countingModel(model, counter) {
   return {
     async generate(args) {
-      calls += 1;
-      if (calls > 1) throw new Error('second text call refused');
+      counter.n += 1;
       return model.generate(args);
     },
   };
+}
+
+/** Lines that describe each text attempt after a failure (no full response, 80-char preview). */
+export function describeAttempts(attempts) {
+  const lines = [];
+  for (const a of attempts || []) {
+    lines.push(`  Attempt ${a.attempt} (model ${a.model || 'TEXT_MODEL'}): ${a.result || 'unknown'}`);
+    if (a.errorName || a.errorMessage) lines.push(`    error: ${a.errorName || 'unknown'}: ${a.errorMessage || '(no message)'}`);
+    if (a.finishReason !== undefined) lines.push(`    finishReason: ${a.finishReason ?? 'none'}`);
+    if (a.blockReason !== undefined) lines.push(`    promptFeedback.blockReason: ${a.blockReason ?? 'none'}`);
+    if (a.textEmpty !== undefined) lines.push(`    response.text empty: ${a.textEmpty ? 'yes' : 'no'}`);
+    if (a.parseError) lines.push(`    JSON parse error: ${a.parseError}`);
+    if (a.schemaErrors && a.schemaErrors.length) {
+      lines.push('    schema fields that failed:');
+      for (const s of a.schemaErrors) lines.push(`      - ${s}`);
+    }
+    if (typeof a.length === 'number') {
+      lines.push(`    response length: ${a.length} characters`);
+      lines.push(`    first ${PREVIEW_CHARS} characters: ${JSON.stringify(a.preview)}`);
+    }
+  }
+  return lines;
 }
 
 // ---------- main ----------
@@ -163,6 +214,7 @@ function singleCallModel(model) {
  */
 export async function runCheck({
   env: givenEnv, ask, print, deps, now = () => Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), dryRun = false,
+  textOnly = false, useFixtureConcept = false,
 }) {
   // The run's own env copy. MOCK_AI is off here only.
   const env = { ...givenEnv, MOCK_AI: '0' };
@@ -170,9 +222,13 @@ export async function runCheck({
     env.TOKEN_SECRET = randomBytes(24).toString('hex');
   }
   const redact = makeRedactor(env);
-  const out = (line = '') => print(redact(line));
+  const out = (line = '') => { for (const l of String(line).split('\n')) print(redact(l)); };
 
-  const results = { text: 'not run', image: 'not run', tripo: 'not run' };
+  const results = {
+    text: 'not run',
+    image: textOnly ? 'not run (--text-only)' : 'not run',
+    tripo: textOnly ? 'not run (--text-only)' : 'not run',
+  };
   const answers = { Q1: NOT_REVEALED, Q3: NOT_REVEALED, Q4: NOT_REVEALED, Q5: NOT_REVEALED };
   const details = [];
   const outcome = { results, answers, cancelled: false, taskId: null, creditsUsed: null, glbKb: null };
@@ -218,27 +274,42 @@ export async function runCheck({
     return outcome;
   };
 
+  if (textOnly && useFixtureConcept) {
+    out('--text-only and --use-fixture-concept cannot be used together (one runs only the text step, the other skips it). No call was made.');
+    return outcome;
+  }
+  if (useFixtureConcept) results.text = 'skipped (--use-fixture-concept)';
+
   // ----- provider and per-step env -----
-  let provider;
-  try {
-    provider = resolveImageProvider(env);
-  } catch {
-    out('IMAGE_PROVIDER must be "cloudflare" or "vertex". No call was made.');
-    return finish();
+  let provider = null;
+  if (!textOnly) {
+    try {
+      provider = resolveImageProvider(env);
+    } catch {
+      out('IMAGE_PROVIDER must be "cloudflare" or "vertex". No call was made.');
+      return finish();
+    }
   }
   const modelId = provider === 'vertex' ? (env.IMAGE_MODEL || '').trim() : (env.CF_IMAGE_MODEL || '').trim();
-  const imageEnvNames = requiredImageEnv(env);
-  const imagesOn = imagesEnabled(env);
-  const missingText = missingNames(env, TEXT_ENV);
+  const imageEnvNames = textOnly ? [] : requiredImageEnv(env);
+  const imagesOn = !textOnly && imagesEnabled(env);
+  const missingText = useFixtureConcept ? [] : missingNames(env, TEXT_ENV);
   const missingImage = imagesOn ? missingNames(env, imageEnvNames) : [];
   const missingTripo = missingNames(env, TRIPO_ENV);
+  const fallbackModel = isSet(env.TEXT_MODEL_FALLBACK) ? env.TEXT_MODEL_FALLBACK.trim() : null;
 
   // ----- plan and costs -----
   out('BOOtique real-call check');
   out('');
   out('Planned steps and costs:');
-  out(`1. Text: 1 Gemini text call (free tier). Model: ${isSet(env.TEXT_MODEL) ? env.TEXT_MODEL.trim() : '(TEXT_MODEL not set)'}.`);
-  if (imagesOn) {
+  if (useFixtureConcept) {
+    out('1. Text: skipped (--use-fixture-concept). fixtures/concept.json is checked and a Paint_Token is issued.');
+  } else {
+    out(`1. Text: 1 Gemini text call (free tier), up to 4 with retries. Model: ${isSet(env.TEXT_MODEL) ? env.TEXT_MODEL.trim() : '(TEXT_MODEL not set)'}${fallbackModel ? `, fallback: ${fallbackModel}` : ''}.`);
+  }
+  if (textOnly) {
+    out('2. Image and Tripo: not run (--text-only).');
+  } else if (imagesOn) {
     out(`2. Image: 1 front-view image call. Provider: ${provider}, model: ${modelId || '(not set)'}.`);
     if (provider === 'cloudflare') {
       out('   Cost: counts against your Cloudflare Workers AI free daily allocation (neurons).');
@@ -256,13 +327,17 @@ export async function runCheck({
 
   if (dryRun) {
     out('Environment values (set: true/false, values never shown):');
-    const names = [...TEXT_ENV, ...(imagesOn ? imageEnvNames : []), ...TRIPO_ENV, 'TOKEN_SECRET'];
+    const names = textOnly
+      ? [...TEXT_ENV, 'TOKEN_SECRET']
+      : [...(useFixtureConcept ? [] : TEXT_ENV), ...(imagesOn ? imageEnvNames : []), ...TRIPO_ENV, 'TOKEN_SECRET'];
     for (const n of names) {
       const note = n === 'TOKEN_SECRET' && !isSet(givenEnv.TOKEN_SECRET) ? ' (a one-off secret is generated for the run)' : '';
       out(`  ${n}: ${isSet(givenEnv[n])}${note}`);
     }
-    out(`  IMAGE_PROVIDER: ${provider}`);
-    out(`  images enabled: ${imagesOn}`);
+    if (!textOnly) {
+      out(`  IMAGE_PROVIDER: ${provider}`);
+      out(`  images enabled: ${imagesOn}`);
+    }
     out('Dry run: no real call was made.');
     return outcome;
   }
@@ -275,11 +350,18 @@ export async function runCheck({
   }
 
   // ----- approval 1 -----
-  const first = await ask(
-    imagesOn
+  let question;
+  if (textOnly) question = 'Type "yes" to make real Gemini text call(s) only, no image and no Tripo (anything else cancels): ';
+  else if (useFixtureConcept) {
+    question = imagesOn
+      ? 'Type "yes" to skip the text call and make 1 real front-view image call (anything else cancels): '
+      : 'Type "yes" to continue (images are switched off) (anything else cancels): ';
+  } else {
+    question = imagesOn
       ? 'Type "yes" to make 1 real text call and 1 real front-view image call (anything else cancels): '
-      : 'Type "yes" to make 1 real text call (images are switched off) (anything else cancels): ',
-  );
+      : 'Type "yes" to make 1 real text call (images are switched off) (anything else cancels): ';
+  }
+  const first = await ask(question);
   if (!isYes(first)) return cancel();
 
   // Shared in-memory pieces for this run.
@@ -287,28 +369,58 @@ export async function runCheck({
   const limiter = createLimiter({ store, env, now });
 
   // ----- text -----
-  out('Text: calling Gemini once...');
   let concept;
   let paintToken;
-  try {
-    const model = singleCallModel(deps.textModel(env));
-    const r = await createConcept({
-      body: { wish: WISH },
-      visitorId: 'real-check',
-      ip: '127.0.0.1',
-      deps: { env, now, limiter, model },
-    });
-    if (!r.concept) throw Object.assign(new Error('refused'), { name: 'Refused' });
-    concept = r.concept;
-    paintToken = r.paintToken;
-    results.text = 'pass';
-    out(`Text: pass (costume "${concept.name}").`);
-  } catch (e) {
-    results.text = 'fail';
-    out(`Text: FAILED. ${describeError(e)}`);
-    return finish();
+  if (useFixtureConcept) {
+    out('Text: skipped (--use-fixture-concept). Checking fixtures/concept.json...');
+    const fixture = typeof deps.fixtureConcept === 'function' ? deps.fixtureConcept() : null;
+    const v = validateConcept(fixture);
+    if (!v.valid) {
+      results.text = 'fail';
+      out('Text: FAILED. fixtures/concept.json is not a valid concept:');
+      for (const m of (v.errors || []).slice(0, 10)) out(`  - ${m}`);
+      return finish();
+    }
+    concept = v.concept;
+    paintToken = issueToken(concept, { secret: resolveTokenSecret(env), now: now(), env });
+    out(`Text: skipped. Using the fixture costume "${concept.name}" and a real Paint_Token.`);
+  } else {
+    out('Text: calling Gemini...');
+    const counter = { n: 0 };
+    const onEvent = (ev) => {
+      if (ev.type === 'retry') {
+        const why = ev.reason === 'busy' ? 'the model is busy (429 or 503)' : 'the answer was not a valid concept';
+        out(`Text: retry (${why}). Next: ${ev.nextModel === ev.model ? 'same model' : 'fallback model'} ${ev.nextModel || 'TEXT_MODEL'}.`);
+      } else if (ev.type === 'answered') {
+        out(`Text: answered by: ${ev.model || (env.TEXT_MODEL || '').trim()}`);
+      }
+    };
+    try {
+      const model = countingModel(deps.textModel(env), counter);
+      const r = await createConcept({
+        body: { wish: WISH },
+        visitorId: 'real-check',
+        ip: '127.0.0.1',
+        deps: { env, now, limiter, model, sleep, onEvent },
+      });
+      if (!r.concept) throw Object.assign(new Error('refused'), { name: 'Refused' });
+      concept = r.concept;
+      paintToken = r.paintToken;
+      results.text = 'pass';
+      out(`Text: pass (costume "${concept.name}"). Real text calls made: ${counter.n}.`);
+    } catch (e) {
+      results.text = 'fail';
+      out(`Text: FAILED. ${describeError(e)}`);
+      out(`Real text calls made: ${counter.n}.`);
+      for (const l of describeAttempts(getDiagnostics(e))) out(l);
+      return finish();
+    }
   }
 
+  if (textOnly) {
+    out('Image and Tripo: not run (--text-only).');
+    return finish();
+  }
   if (!imagesOn) {
     out('Image: not run (IMAGES_ENABLED is 0 or false).');
     return finish();
@@ -322,6 +434,8 @@ export async function runCheck({
     results.image = 'fail';
     if (e && e.code === 'images_unavailable') {
       out(`${label}: STOPPED. The image provider says images are unavailable (quota, rate limit or capacity). ${e.message}`);
+      const extra = describeError(e).split('\n')[1];
+      if (extra) out(extra);
     } else if (e && e.code === 'limit_reached') {
       out(`${label}: STOPPED. An image cap was reached (limit_reached). ${e.message}`);
     } else {
