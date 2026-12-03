@@ -66,6 +66,26 @@
         "executionId": "a4393379-d13d-4af2-a6b3-f31d14c4fb5a",
         "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
         "timestamp": 1795779247808
+      },
+      {
+        "executionId": "793ae74d-46f9-4b06-8a96-5c96ef2cc5b3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796294101406
+      },
+      {
+        "executionId": "793ae74d-46f9-4b06-8a96-5c96ef2cc5b3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796294876633
+      },
+      {
+        "executionId": "f77900e9-7af9-45c3-8ea5-99a1dfa9c7e0",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796295334192
+      },
+      {
+        "executionId": "f77900e9-7af9-45c3-8ea5-99a1dfa9c7e0",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796295949150
       }
     ],
     "3.1 Create fixtures in `fixtures/`": [

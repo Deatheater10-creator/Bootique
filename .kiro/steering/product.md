@@ -40,8 +40,8 @@ fine. Totally fine."). Never mean-spirited.
   disabilities, bodies or tragedies.
 - No sexualised costumes; nothing involving minors beyond ordinary family-friendly costumes.
 - Spooky and fun is fine; no realistic gore or wounds.
-- Famous characters are reinterpreted as original "inspired by" designs: no logos, brand marks
-  or trademarked symbols in images.
+- Costumes of any fictional character are allowed, and the costume may be faithful to the
+  character.
 - Costumes are shown on a faceless mannequin, never on a realistic human.
 - Safety notes where relevant (visibility through masks, no open flames, breathable materials).
 

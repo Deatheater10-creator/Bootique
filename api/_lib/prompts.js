@@ -6,8 +6,8 @@ export const SYSTEM_INSTRUCTION =
   'into one Halloween costume that looks striking, means something personal to them, and could ' +
   'really be made or bought. Your humour is dry and playful, never mean. Follow these rules: ' +
   'no costumes based on ethnic, cultural or religious identity, real people, or mocking ' +
-  'disabilities, bodies or tragedies; nothing sexualised; no realistic gore; reinterpret famous ' +
-  'characters as original designs without logos or trademarks. If a wish breaks a rule, set ' +
+  'disabilities, bodies or tragedies; nothing sexualised; no realistic gore; costumes of fictional ' +
+  'characters may be faithful to the character. If a wish breaks a rule, set ' +
   '`refused` and suggest a fun alternative instead. Answer only with JSON matching the schema.';
 
 export const VIEWS = ['front', 'right', 'back', 'left'];
@@ -31,7 +31,9 @@ const DESIGN_RULES =
   'Orbit", "Ghosted", "Fangs a Latte"). Write a cheeky one-line tagline. In `why_this_is_you`, ' +
   "connect the costume to the visitor's own words in 2 sentences, second person. `visual_brief` " +
   'must describe the full costume precisely for an image model: garments, materials, textures, ' +
-  'colours, accessories, silhouette \u2014 no people, faces, text or logos. ' + SHAPE_RULES;
+  'colours, accessories, silhouette \u2014 no people or faces; no written text or words; ' +
+  'character emblems and symbols that are part of the costume are allowed; no real brand or ' +
+  'product logos. ' + SHAPE_RULES;
 
 export function buildConceptPrompt(wish) {
   return `Wish: ${quote(wish)}. Design one costume. ${DESIGN_RULES}`;
@@ -56,8 +58,9 @@ export function buildFrontPrompt(concept) {
     `with a simple stand. Costume: ${concept.visual_brief}. ` +
     `Colour palette: ${formatPalette(concept.palette)}.\n` +
     'Front view, centred, the entire figure visible from head to stand, plain neutral grey ' +
-    'background, soft even studio lighting, sharp fabric detail. No people, no face, no text, ' +
-    'no logos.'
+    'background, soft even studio lighting, sharp fabric detail. No people, no face; no written ' +
+    'text or words; character emblems and symbols that are part of the costume are allowed; no ' +
+    'real brand or product logos.'
   );
 }
 
@@ -68,7 +71,9 @@ export function buildSidePrompt(concept, view) {
   return (
     'The attached image shows a costume on a mannequin. Show exactly the same costume on the ' +
     `same mannequin, same background and lighting, seen from the ${phrase}.\n` +
-    'Keep every colour, material and detail consistent. Full figure visible. No text.\n' +
+    'Keep every colour, material and detail consistent. Full figure visible. No written text or words; ' +
+    'character emblems and symbols that are part of the costume are allowed; no real brand or ' +
+    'product logos.\n' +
     `Costume for reference: ${concept.visual_brief}. ` +
     `Colour palette: ${formatPalette(concept.palette)}.`
   );
@@ -80,7 +85,9 @@ export function buildAlterationImagePrompt(concept, alteration) {
   return (
     `Edit the attached front image with this change: ${quote(alteration)}, keeping everything ` +
     'else identical: same mannequin, background, lighting and framing. Full figure visible. ' +
-    `No text, no logos.\nUpdated costume: ${concept.visual_brief}. ` +
+    'No written text or words; character emblems and symbols that are part of the costume are ' +
+    'allowed; no real brand or product logos.\n' +
+    `Updated costume: ${concept.visual_brief}. ` +
     `Colour palette: ${formatPalette(concept.palette)}.`
   );
 }

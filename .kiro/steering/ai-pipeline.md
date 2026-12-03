@@ -13,8 +13,8 @@ optional). Prompts below are starting points; tune wording, keep the rules.
 > into one Halloween costume that looks striking, means something personal to them, and could
 > really be made or bought. Your humour is dry and playful, never mean. Follow these rules:
 > no costumes based on ethnic, cultural or religious identity, real people, or mocking
-> disabilities, bodies or tragedies; nothing sexualised; no realistic gore; reinterpret famous
-> characters as original designs without logos or trademarks. If a wish breaks a rule, set
+> disabilities, bodies or tragedies; nothing sexualised; no realistic gore; costumes of fictional
+> characters may be faithful to the character. If a wish breaks a rule, set
 > `refused` and suggest a fun alternative instead. Answer only with JSON matching the schema.
 
 ## Stage 1 — Concept (`/api/concept`, `TEXT_MODEL`)
@@ -27,7 +27,7 @@ concept; keep the name unless the alteration changes the idea; fill `change_summ
 > double meaning (style: "Lost in Orbit", "Ghosted", "Fangs a Latte"). Write a cheeky one-line
 > tagline. In `why_this_is_you`, connect the costume to the visitor's own words in 2 sentences,
 > second person. `visual_brief` must describe the full costume precisely for an image model:
-> garments, materials, textures, colours, accessories, silhouette — no people, faces, text or logos.
+> garments, materials, textures, colours, accessories, silhouette — no people or faces; no written text or words; character emblems and symbols that are part of the costume are allowed; no real brand or product logos.
 
 **Schema `Concept`:**
 ```js
@@ -67,16 +67,17 @@ then paint the other three **with the front image passed as a reference image**.
 Full-body photograph of a Halloween costume displayed on a faceless matte grey mannequin with a
 simple stand. Costume: {visual_brief}. Colour palette: {palette}.
 Front view, centred, the entire figure visible from head to stand, plain neutral grey background,
-soft even studio lighting, sharp fabric detail. No people, no face, no text, no logos.
+soft even studio lighting, sharp fabric detail. No people, no face; no written text or words; character emblems and symbols that are part of the costume are allowed; no real brand or product logos.
 ```
 **Other views (with the front image attached):**
 ```
 The attached image shows a costume on a mannequin. Show exactly the same costume on the same
 mannequin, same background and lighting, seen from the {right side | back | left side}.
-Keep every colour, material and detail consistent. Full figure visible. No text.
+Keep every colour, material and detail consistent. Full figure visible. No written text or words; character emblems and symbols that are part of the costume are allowed; no real brand or product logos.
 ```
 **Alteration:** edit the current front image with the change ("{alteration}"), keeping everything
-else identical; then repaint the other three views from the new front.
+else identical. The alteration prompt ends its instructions with: Full figure visible. No written text or words; character emblems and symbols that are part of the costume are allowed; no real brand or product logos.
+Then repaint the other three views from the new front.
 
 Return each image to the browser as soon as it is ready. Every version of the four views is kept.
 
