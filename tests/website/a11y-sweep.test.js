@@ -78,6 +78,7 @@ function sweepNames(root, label) {
     assert.ok(name, `${label}: button without text or aria-label: ${b.outerHTML.slice(0, 120)}`);
   }
   for (const img of root.querySelectorAll('img')) {
+    if (img.getAttribute('aria-hidden') === 'true' && img.getAttribute('alt') === '') continue; // decorative
     assert.ok(img.hasAttribute('alt') && img.getAttribute('alt').trim(), `${label}: img without alt: ${img.outerHTML.slice(0, 120)}`);
   }
   for (const svg of root.querySelectorAll('svg')) {

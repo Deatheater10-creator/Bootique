@@ -660,6 +660,109 @@
         "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
         "timestamp": 1796377080421
       }
+    ],
+    "18.1 Add `sharp` and `npm run images`": [
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796385252931
+      },
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796385835624
+      }
+    ],
+    "18.2 How it works with photos": [
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796385835908
+      },
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796386098729
+      }
+    ],
+    "18.3 Hero video fit and single footer": [
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796386099033
+      },
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796386307725
+      }
+    ],
+    "18.4 Wardrobe photo skeletons": [
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796386308068
+      },
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796386930537
+      }
+    ],
+    "18.5 Layout check on Home, Create and Wardrobe": [
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796386930872
+      },
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796388385210
+      }
+    ],
+    "19.1 Fonts and shared visual layer": [
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796388385441
+      },
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796389316952
+      }
+    ],
+    "18. Photo assets and Home/Wardrobe fixes": [
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796388385610
+      }
+    ],
+    "19.2 Controls and step transitions": [
+      {
+        "executionId": "151208de-c6db-4e96-bd11-90c1fa447849",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796389317456
+      },
+      {
+        "executionId": "718bf2de-5b0c-4bda-a9b5-175c5a33c528",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796417867373
+      }
+    ],
+    "19.3 Path chooser panels and restyled steps": [
+      {
+        "executionId": "718bf2de-5b0c-4bda-a9b5-175c5a33c528",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796417916931
+      },
+      {
+        "executionId": "f1a67270-0b06-4e07-ad30-ebe8a90ebd16",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796418036849
+      }
     ]
   }
 }

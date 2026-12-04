@@ -519,3 +519,12 @@ Still open:
 11. Final wording for all TODO strings (including the Flash_Warning and the placeholder showcase names and taglines).
 15. Line-art quality depends on the painted image (grey background and soft lighting); the threshold is tuned by hand on the fixtures. Is "good enough for the demo" the bar?
 17. Hero overlay darkness of `rgba(10,8,14,.62)` is a starting value; the owner confirms it by eye once the video is in place.
+
+## Photo assets and Create restyle
+
+- Owner request (Dec 2026), tasks 18 to 20. Approved additions: `sharp` (devDependency) and an `@fontsource` display font; the legacy site footer is removed.
+- `npm run images` converts PNG/JPG in `public/assets/{wardrobe,create,how}` to WebP (long side 2400 px, quality 82); the site uses the `.webp` files.
+- How it works: step photos left (~50%), text right, stacked on narrow screens; Home hero video uses `object-fit: contain`, `max-height: 70vh`, black background.
+- Wardrobe skeletons: two stacked photos (side, turn) hung from the skull hook point; pure proximity function (300 px range, turn fade 0→1, rotateY up to 12°, mirror when right of cursor); sway and proximity off under reduced motion.
+- Create restyle changes the look only: full-bleed photo backdrops with Ken Burns, vignette, candle flicker, violet moonlight, fog, at most 30 embers; smoked-glass inputs and panels, brass buttons, 700 ms smoke-wipe transitions, two photo panels in the path chooser.
+- Layout is checked at 1366×768 and 1920×1080 with the machine's own headless Edge/Chrome, no new dependency.

@@ -1,0 +1,102 @@
+/* BOOtique Create: photo backdrop, candle, moonlight, fog, embers and display type.
+   Look only. Photos, light and smoke; nothing drawn. */
+
+/* ---- Type: IM Fell English for headings, Cormorant Garamond for body ---- */
+.page-create {
+  position: relative;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+.page-create h1,
+.page-create h2,
+.page-create h3 {
+  font-family: 'IM Fell English', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  color: rgba(244, 234, 208, 0.96);
+  text-shadow: 0 0 18px rgba(240, 140, 50, 0.28), 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.page-create .create-heading {
+  position: relative;
+  z-index: 1;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+.page-create .create-stage { position: relative; z-index: 1; }
+/* Headings printed on paper keep dark ink */
+.page-create .sketchbook h1,
+.page-create .sketchbook h2,
+.page-create .sketchbook h3,
+.page-create .turntable-page h2,
+.page-create .turntable-page h3 {
+  color: var(--bt-ink, #0d0a10);
+  text-shadow: none;
+}
+
+/* ---- Atmosphere ---- */
+.create-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bt-ink, #0d0a10);
+}
+.create-atmosphere-backdrop,
+.create-atmosphere-layer,
+.create-atmosphere-embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.create-atmosphere-photo {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  transform-origin: 60% 55%;
+  filter: brightness(0.62) saturate(0.9);
+}
+.is-animated .create-atmosphere-photo { animation: ca-kenburns 30s ease-in-out infinite alternate; }
+@keyframes ca-kenburns { from { transform: scale(1); } to { transform: scale(1.04); } }
+
+.ca-vignette {
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 28%, rgba(5, 3, 8, 0.72) 78%, rgba(3, 2, 5, 0.95) 100%),
+    linear-gradient(to bottom, rgba(5, 3, 8, 0.55), transparent 22%, transparent 70%, rgba(5, 3, 8, 0.6));
+}
+.ca-candle {
+  background: radial-gradient(ellipse 60% 70% at 4% 100%, rgba(255, 150, 50, 0.5), rgba(220, 100, 25, 0.18) 45%, transparent 72%);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+.is-animated .ca-candle { animation: ca-flicker 9s linear infinite; }
+/* Uneven timing, opacity only, about 1.5 changes per second at most, smooth steps */
+@keyframes ca-flicker {
+  0% { opacity: 0.85; } 7% { opacity: 0.7; } 11% { opacity: 0.92; } 19% { opacity: 0.78; }
+  26% { opacity: 0.88; } 31% { opacity: 0.66; } 40% { opacity: 0.9; } 44% { opacity: 0.8; }
+  53% { opacity: 0.95; } 58% { opacity: 0.72; } 67% { opacity: 0.86; } 72% { opacity: 0.76; }
+  81% { opacity: 0.92; } 88% { opacity: 0.74; } 100% { opacity: 0.85; }
+}
+.ca-moon {
+  background: radial-gradient(ellipse 55% 60% at 100% 0%, rgba(120, 100, 220, 0.34), rgba(70, 60, 150, 0.12) 50%, transparent 75%);
+  mix-blend-mode: screen;
+}
+.ca-fog {
+  top: auto;
+  bottom: 0;
+  height: 38%;
+  opacity: 0.32;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.006 0.016' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.85  0 0 0 0 0.82  0 0 0 0 0.9  0 0 0 1.5 -0.35'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>");
+  background-size: 900px 100%;
+  background-repeat: repeat-x;
+  -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 15%, transparent 100%);
+}
+.ca-fog-b { opacity: 0.2; height: 30%; background-size: 1300px 100%; background-position: 300px 0; }
+.is-animated .ca-fog-a { animation: ca-fog 120s linear infinite; }
+.is-animated .ca-fog-b { animation: ca-fog-rev 180s linear infinite; }
+@keyframes ca-fog { to { background-position: 900px 0; } }
+@keyframes ca-fog-rev { from { background-position: 1600px 0; } to { background-position: 300px 0; } }
+
+.create-atmosphere[data-scene='chooser'] .ca-vignette { background: radial-gradient(ellipse at 50% 45%, rgba(13, 10, 16, 0.4), rgba(3, 2, 5, 0.95) 100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .create-atmosphere-photo,
+  .ca-candle,
+  .ca-fog-a,
+  .ca-fog-b { animation: none !important; }
+}

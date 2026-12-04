@@ -131,10 +131,19 @@ export const copy = {
   'how.step.4.title': 'Turn it, then change it',
   // TODO
   'how.step.4.body': 'Spin it all the way round. Ask for a taller collar or a darker lining and it is repainted. Every version is kept.',
-  // TODO
+  // Owner-approved wording (no TODO), see EXEMPT_KEYS in tests/website/copy.test.js.
   'how.step.5.title': 'Keep it',
+  'how.step.5.body': 'Every costume we make joins the wardrobe, ready to try on again.',
   // TODO
-  'how.step.5.body': 'Save the costume to your wardrobe, in your own browser. No accounts.',
+  'how.step.1.alt': 'A person writing a wish in a notebook by candlelight.',
+  // TODO
+  'how.step.2.alt': 'A tailor reading the wish and sketching a costume idea.',
+  // TODO
+  'how.step.3.alt': 'A costume being painted on a faceless mannequin.',
+  // TODO
+  'how.step.4.alt': 'A finished costume turning on a stand, with notes for changes.',
+  // TODO
+  'how.step.5.alt': 'A wardrobe full of costumes waiting to be tried on again.',
   // TODO
   'err.story.limit': 'The shop has closed its doors for today. Come back tomorrow, the spirits will be rested.',
   // TODO

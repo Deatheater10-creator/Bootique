@@ -9,6 +9,7 @@ import { revealImage, eraseImage, defaultRaf, defaultCaf } from './drawing/revea
 import { createVersions, renderVersionList } from './versions.js';
 import { createTurntable } from './turntable.js';
 import { createSorryMoment } from './sorry-moment.js';
+import { wipeIn } from './step-wipe.js';
 import { el, renderConcept, renderRefusal, renderConceptError } from './concept-ui.js';
 
 const SIDE_VIEWS = ['right', 'back', 'left'];
@@ -192,6 +193,7 @@ export function buildWorkbench(ctx, options = {}) {
     for (const n of SIDE_VIEWS) if (v.sides?.[n]) sidesTT.setViewImage(n, v.sides[n].dataUrl);
     sidesBox.append(sidesTT.el);
     sidesBox.hidden = false;
+    scope.add(wipeIn(sidesBox));
     stageBox.hidden = true;
   }
 
@@ -331,6 +333,7 @@ export function buildWorkbench(ctx, options = {}) {
       mode,
       instant,
     }, deps.reveal);
+    if (!instant) scope.add(wipeIn(stageBox)); // look only: ink-bleed mask over the new view
   }
 
   function refreshVersions() {

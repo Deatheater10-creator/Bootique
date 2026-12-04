@@ -1,0 +1,188 @@
+/* BOOtique Create steps (look only): photo path chooser, full-viewport steps, smoked-glass panels.
+   Uses the --cc-* variables from create-controls.css. */
+
+/* ---- No page scroll on Create: every step fills the viewport below the 76px navbar ---- */
+html:has(.page-create),
+body:has(.page-create) { overflow: hidden; }
+.page-create {
+  --cs-nav: 76px;
+  width: 100vw;
+  height: calc(100vh - var(--cs-nav));
+  height: calc(100dvh - var(--cs-nav));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.page-create .create-heading {
+  flex: none;
+  margin: 0;
+  padding-block: clamp(0.25rem, 1vh, 0.75rem);
+  font-size: clamp(1.3rem, 3.2vh, 2rem);
+}
+.page-create .create-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(0.75rem, 3vw, 3rem) clamp(0.5rem, 2vh, 1.5rem);
+  overflow: hidden;
+}
+.page-create .create-stage > * { max-height: 100%; min-height: 0; }
+
+/* ---- Smoked glass ---- */
+.page-create .create-stage > :is(.sketchbook, .bench),
+.page-create .costume-stage,
+.page-create .concept-result,
+.page-create .versions,
+.page-create .turntable-page,
+.page-create .paint-error-box,
+.page-create .concept-error,
+.page-create .concept-refused,
+.overlay .overlay-panel {
+  background: var(--cc-glass, rgba(14, 10, 16, 0.78));
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border: 1px solid #b98a3a;
+  border-image: linear-gradient(135deg, #f1d68d, #8f6526 35%, #d4a850 65%, #6b4a1c) 1;
+  border-radius: 0;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6), 0 0 36px rgba(255, 150, 60, 0.14), inset 0 0 60px rgba(255, 140, 50, 0.05);
+  color: var(--cc-bone);
+  background-image: none;
+}
+.page-create .create-stage > :is(.sketchbook, .bench) {
+  width: min(70rem, 100%);
+  max-width: none;
+  max-height: 100%;
+  margin: 0;
+  padding: clamp(0.75rem, 2.2vh, 1.75rem) clamp(1rem, 2.5vw, 2.25rem);
+  overflow: hidden auto;
+  display: grid;
+  gap: clamp(0.4rem, 1.2vh, 0.9rem);
+}
+.page-create :is(.costume-stage, .concept-result):empty { display: none; }
+.page-create .costume-stage,
+.page-create .concept-result,
+.page-create .versions { padding: clamp(0.5rem, 1.5vh, 1rem); }
+/* Paper text turns to bone on glass */
+.page-create .sketchbook :is(h1, h2, h3, .wish-label),
+.page-create .turntable-page :is(h2, h3, p) {
+  color: var(--cc-bone);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.page-create .sketchbook .wish-input,
+.page-create .bench .wish-input,
+.page-create .alter-input {
+  color: var(--cc-bone);
+  background: rgba(0, 0, 0, 0.35);
+  border-color: #8f6526;
+}
+.page-create .wish-input { min-height: 0; max-height: 18vh; }
+.page-create .costume-stage { max-height: 52vh; display: grid; place-items: center; overflow: hidden; }
+.page-create .costume-stage :is(img, canvas, svg),
+.page-create .live-drawing,
+.page-create .reveal { max-height: 46vh; max-width: 100%; object-fit: contain; }
+.page-create .concept-result { max-height: 28vh; overflow: auto; }
+.page-create .turntable { max-height: 100%; }
+.page-create .turntable-page { padding: clamp(0.4rem, 1.2vh, 0.9rem); max-height: 58vh; overflow: hidden; }
+.page-create .turntable-page img { width: auto; max-width: 100%; max-height: 50vh; margin: 0 auto; object-fit: contain; }
+.page-create .bench-plates .turntable-page { border-width: 1px; border-radius: 0; }
+.page-create .versions-list { max-height: 14vh; overflow: auto; }
+.page-create .sketchbook .concept-error,
+.page-create .bench .concept-error { color: var(--cc-bone); }
+
+/* Sorry_Moment: large glass panel */
+.overlay { background: rgba(8, 5, 12, 0.55); }
+.overlay .overlay-panel { width: min(40rem, 94vw); max-height: 90vh; padding: clamp(1.25rem, 4vh, 2.5rem); }
+
+/* ---- Path chooser: two photo panels, each one is the [data-path] button ---- */
+.overlay:has(.path-choice) {
+  top: var(--cs-nav, 76px);
+  padding: 0;
+  background: rgba(5, 3, 8, 0.25);
+  place-items: stretch;
+  z-index: 5;
+}
+.overlay:has(.path-choice) .overlay-panel {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  overflow: hidden;
+  border: 0;
+  border-image: none;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.overlay:has(.path-choice) .overlay-title {
+  position: absolute;
+  z-index: 3;
+  top: clamp(0.75rem, 3vh, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.4rem 1.5rem;
+  text-align: center;
+  background: rgba(14, 10, 16, 0.7);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid #8f6526;
+  pointer-events: none;
+}
+.page-create .path-choice {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 1.5rem clamp(2rem, 9vh, 5rem);
+  border: 0;
+  border-radius: 0;
+  background-color: #0d0a10;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--cc-bone);
+  font-family: 'IM Fell English', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.6rem, 4.5vh, 2.6rem);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 150, 60, 0.35);
+  box-shadow: none;
+  cursor: pointer;
+  filter: brightness(0.9);
+  transition: filter 0.35s ease;
+}
+.page-create .path-choice-tailor {
+  background-image: linear-gradient(to top, rgba(8, 5, 12, 0.92) 0%, rgba(8, 5, 12, 0.45) 35%, transparent 65%), url('/assets/create/sketchbook.webp');
+}
+.page-create .path-choice-scientist {
+  background-image: linear-gradient(to top, rgba(8, 5, 12, 0.92) 0%, rgba(8, 5, 12, 0.45) 35%, transparent 65%), url('/assets/create/bench.webp');
+}
+.page-create .path-choice:not(:disabled):hover,
+.page-create .path-choice:not(:disabled):active { transform: none; box-shadow: none; }
+/* Hovered or focused panel brightens, the other dims */
+.page-create .path-choice:hover,
+.page-create .path-choice:focus-visible { filter: brightness(1.2) saturate(1.1); }
+.overlay-panel:has(.path-choice:hover) .path-choice:not(:hover),
+.overlay-panel:has(.path-choice:focus-visible) .path-choice:not(:focus-visible) { filter: brightness(0.45) saturate(0.7); }
+.page-create .path-choice:focus-visible { outline: 3px solid var(--cc-candle); outline-offset: -6px; }
+
+@media (max-width: 700px) {
+  .overlay:has(.path-choice) .overlay-panel { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .overlay:has(.path-choice) .overlay-title { top: 0.5rem; }
+  .page-create .path-choice { padding-bottom: clamp(1rem, 5vh, 2.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-create .path-choice { transition: none; }
+}

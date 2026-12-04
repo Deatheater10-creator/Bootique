@@ -56,10 +56,39 @@
   inset: 0;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding: 0 clamp(1.25rem, 6vw, 6rem);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  /* Top padding clears the 76px navbar and the intro heading (task 18.2). */
+  padding: 12.5rem clamp(1.25rem, 6vw, 6rem) 1.5rem;
   opacity: 0;
   visibility: hidden;
+}
+.how-photo {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 50%;
+  width: 50%;
+  aspect-ratio: 2400 / 1792;
+  max-height: calc(100vh - 14.5rem);
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--bt-ink);
+}
+.how-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12); /* room for the parallax drift */
+  will-change: transform;
+}
+/* Soft vignette: inset shadow over the photo, no drawn frame. */
+.how-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 4.5rem 1.5rem rgba(13, 10, 16, 0.75);
 }
 .how-num {
   position: absolute;
@@ -75,6 +104,9 @@
 }
 .how-text {
   position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
   max-width: 34rem;
   padding: 1.75rem 2rem;
   border-left: 4px solid var(--bt-amber);
@@ -111,12 +143,30 @@
   position: relative;
   inset: auto;
   min-height: 100vh;
+  padding-top: 6rem; /* navbar (76px) plus a gap */
+  padding-bottom: 2rem;
   opacity: 1;
   visibility: visible;
   border-top: 1px solid rgba(217, 201, 163, 0.15);
 }
 
-@media (max-width: 700px) {
-  .how-step { justify-content: center; align-items: flex-end; padding-bottom: 12vh; }
-  .how-text { padding: 1.25rem 1.25rem; }
+/* Narrow screens: photo stacked above the text. */
+@media (max-width: 760px) {
+  .how-step {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding-top: 10.5rem;
+    padding-bottom: 1rem;
+  }
+  .how-photo { flex: 0 0 auto; width: 100%; max-height: 34vh; }
+  .how-text { flex: 0 0 auto; width: 100%; max-width: none; padding: 1rem 1.25rem; }
+  .how-text h3 { font-size: clamp(1.3rem, 5vw, 1.8rem); margin-bottom: 0.5rem; }
+  .how-text p { font-size: 1rem; line-height: 1.45; }
+  .how.is-static .how-step { padding-top: 5.5rem; }
 }
+
+/* Reduced motion / no GSAP: images fully visible, no parallax. */
+.how.is-static .how-photo,
+.how.is-static .how-text { opacity: 1; transform: none; }
+.how.is-static .how-photo img { transform: none; will-change: auto; }

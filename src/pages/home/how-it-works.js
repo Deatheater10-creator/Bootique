@@ -17,6 +17,9 @@ import { reducedMotion } from '../../lib/motion.js';
 import { createScope } from '../../lib/page-scope.js';
 
 export const STEP_COUNT = 5;
+// Real size of public/assets/how/step{1..5}.webp (read with sharp metadata); avoids layout shift.
+const IMG_W = 2400;
+const IMG_H = 1792;
 const STEP_IDS = Array.from({ length: STEP_COUNT }, (_, i) => i + 1);
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -29,6 +32,9 @@ function buildRoot() {
   const steps = STEP_IDS.map((n) => `
         <li class="how-step" data-how-step="${n}">
           <span class="how-num" aria-hidden="true">${String(n).padStart(2, '0')}</span>
+          <div class="how-photo">
+            <img src="/assets/how/step${n}.webp" alt="${esc(t(`how.step.${n}.alt`))}" width="${IMG_W}" height="${IMG_H}" loading="lazy" decoding="async">
+          </div>
           <div class="how-text">
             <h3>${esc(t(`how.step.${n}.title`))}</h3>
             <p>${esc(t(`how.step.${n}.body`))}</p>
@@ -66,6 +72,8 @@ function buildTimeline(gsap, root) {
     const step = root.querySelector(`[data-how-step="${n}"]`);
     const num = step.querySelector('.how-num');
     const text = step.querySelector('.how-text');
+    const photo = step.querySelector('.how-photo');
+    const img = step.querySelector('.how-photo img');
     const at = i * STEP;
     tl.addLabel(`step-${n}`, at);
     if (i === 0) {
@@ -73,7 +81,9 @@ function buildTimeline(gsap, root) {
     } else {
       tl.fromTo(step, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, at);
     }
-    tl.fromTo(text, { y: 48 }, { y: 0, duration: 0.8, ease: 'power2.out' }, at);
+    tl.fromTo(photo, { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power1.out' }, at);
+    tl.fromTo(img, { yPercent: -5 }, { yPercent: 5, duration: STEP, ease: 'none' }, at);
+    tl.fromTo(text, { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, at + 0.2);
     tl.fromTo(num, { scale: 0.8, xPercent: -8 }, { scale: 1, xPercent: 0, duration: STEP, ease: 'none' }, at);
     if (i < STEP_COUNT - 1) {
       tl.to(step, { autoAlpha: 0, duration: 0.5 }, at + STEP - 0.5);

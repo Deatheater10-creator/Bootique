@@ -51,7 +51,8 @@ test('tList returns existing entries in numeric order and skips gaps', () => {
 });
 
 // 'brand.name' is the owner's decision ("BOOtique"), not a placeholder, so it is exempt.
-const EXEMPT_KEYS = [...HERO_KEYS, 'brand.name'];
+// 'how.step.5.*' was dictated by the owner (task 18.2), so it carries no TODO either.
+const EXEMPT_KEYS = [...HERO_KEYS, 'brand.name', 'how.step.5.title', 'how.step.5.body'];
 
 test('every key outside the hero list has TODO on its line or the line above', () => {
   const lines = readFileSync(new URL('../../src/content/copy.js', import.meta.url), 'utf8').split(/\r?\n/);

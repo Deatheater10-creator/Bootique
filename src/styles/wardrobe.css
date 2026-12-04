@@ -1,5 +1,6 @@
 /* BOOtique wardrobe: skeleton row. Palette from world.css (--bt-*).
-   Art direction: SVG skeletons from one symbol, hung from a rail, CSS gradients for wood. */
+   Art direction: photo skeletons (side + turn image) hung by the skull from a brass rail drawn
+   in CSS, in front of the wooden interior photo. */
 
 .wardrobe-skeletons {
   position: relative;
@@ -14,13 +15,6 @@
 .wardrobe-skeletons::-webkit-scrollbar { display: none; }
 .wardrobe-skeletons:active { cursor: grabbing; }
 
-.wardrobe-skeletons__defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 /* The row is wider than the view (min-width is set in JS from the skeleton count). */
 .wardrobe-skeletons__row {
   position: relative;
@@ -31,56 +25,76 @@
   box-sizing: border-box;
 }
 
-/* Wooden rail the hangers hang from. */
+/* Brass rail: a metal bar from gradients (highlight line, body, dark underside). */
 .wardrobe-skeletons__rail {
   position: absolute;
   inset: 12px 0 auto 0;
-  height: 8px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, var(--bt-cardboard), var(--bt-ink) 140%);
-  box-shadow: 0 3px 6px rgba(13, 10, 16, 0.6);
+  height: 10px;
+  border-radius: 5px;
+  background:
+    linear-gradient(180deg, rgba(255, 238, 190, 0.85) 0 1px, transparent 1px),
+    linear-gradient(180deg, var(--bt-amber) 0%, var(--bt-cardboard) 55%, var(--bt-ink) 130%);
+  box-shadow: 0 4px 7px rgba(13, 10, 16, 0.65);
 }
 
+/* One slot per skeleton. Filter: dimmed and aged, orange rim light on the left, cold violet on the right. */
 .wardrobe-skeleton {
+  --bt-skel-w: calc(82px * var(--bt-skel-scale, 1));
   position: relative;
   flex: 0 0 auto;
   width: 160px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 8px;
-  transform-origin: 50% 0; /* swings from the hook */
+  padding-top: calc(26px + var(--bt-skel-drop, 0px));
+  filter:
+    brightness(0.85) sepia(0.15)
+    drop-shadow(-4px 0 5px rgba(255, 140, 40, 0.6))
+    drop-shadow(4px 0 5px rgba(130, 90, 255, 0.5));
+}
+
+/* Brass hook on the rail; the skull's top-centre sits on its tip. */
+.wardrobe-skeleton__hook {
+  position: absolute;
+  left: 50%;
+  top: 15px;
+  width: 6px;
+  height: calc(14px + var(--bt-skel-drop, 0px));
+  margin-left: -3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--bt-cardboard), var(--bt-amber) 45%, var(--bt-ink));
+}
+
+/* The figure is placed so the hook point of the photo (skull top-centre) is the slot centre. */
+.wardrobe-skeleton__figure,
+.wardrobe-skeleton__idle {
+  transform-origin: var(--bt-skel-hook-x, 51.667%) var(--bt-skel-hook-y, 0.909%);
+}
+.wardrobe-skeleton__figure {
+  position: relative;
+  width: var(--bt-skel-w);
+  margin-left: calc(80px - var(--bt-skel-w) * 0.51667);
   will-change: transform;
 }
-
-.wardrobe-skeleton__hanger {
-  width: 64px;
-  height: 26px;
-  fill: none;
-  stroke: var(--bt-amber);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.wardrobe-skeleton__idle {
+  position: relative;
+  animation: wardrobe-idle-sway 7s ease-in-out var(--bt-skel-phase, 0s) infinite alternate;
+}
+@keyframes wardrobe-idle-sway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg); }
 }
 
-.wardrobe-skeleton__body {
-  width: calc(80px * var(--bt-skel-scale, 1));
-  height: calc(213px * var(--bt-skel-scale, 1));
-  margin-top: calc(-4px + var(--bt-skel-drop, 0px));
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 4px 6px rgba(13, 10, 16, 0.7));
+.wardrobe-skeleton__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
-
-/* Variations inside the shared symbol: custom properties inherit into the <use> tree. */
-.bt-skel-skull { transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(var(--bt-skel-tilt, 0deg)); }
-.bt-skel-eye { fill: var(--bt-ink); stroke: none; }
-.bt-skel-arm { transform-box: view-box; }
-.bt-skel-arm--l { transform-origin: 17px 40px; transform: rotate(var(--bt-skel-arm-l, 0deg)); }
-.bt-skel-arm--r { transform-origin: 43px 40px; transform: rotate(var(--bt-skel-arm-r, 0deg)); }
+.wardrobe-skeleton__img--turn {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
 
 .wardrobe-skeletons:focus-visible {
   outline: 2px solid var(--bt-amber);
@@ -90,7 +104,7 @@
 /* ── Page shell: wooden interior, dust, hint, knob, turning board (task 9.3) ── */
 
 .page-wardrobe {
-  min-height: 100vh;
+  min-height: calc(100vh - 76px); /* the 76px navbar is in flow, so 100vh would scroll */
   background: var(--bt-ink);
 }
 
@@ -120,15 +134,17 @@
   box-shadow: inset 0 0 80px var(--bt-ink);
 }
 
-/* Wooden interior: vertical planks from gradients, no images. */
+/* Wooden interior: the interior photo, darkened so text and skeletons stay readable. */
 .wardrobe-board__front {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background-color: var(--bt-cardboard);
+  background-color: var(--bt-ink);
   background-image:
-    repeating-linear-gradient(90deg, transparent 0 118px, var(--bt-ink) 118px 121px),
-    linear-gradient(180deg, var(--bt-cardboard), var(--bt-ink) 160%);
+    linear-gradient(180deg, rgba(13, 10, 16, 0.55), rgba(13, 10, 16, 0.78)),
+    url('/assets/wardrobe/interior.webp');
+  background-size: cover;
+  background-position: center;
 }
 
 .wardrobe-board__back {
@@ -202,7 +218,9 @@
 /* Reduced motion: static row, native scrolling only. */
 @media (prefers-reduced-motion: reduce) {
   .wardrobe-skeletons { cursor: auto; scrollbar-width: thin; }
-  .wardrobe-skeleton { transform: none !important; will-change: auto; }
+  .wardrobe-skeleton__figure { transform: none !important; will-change: auto; }
+  .wardrobe-skeleton__idle { animation: none; }
+  .wardrobe-skeleton__img--turn { display: none; }
   .wardrobe-knob.is-glowing .wardrobe-knob__dot { animation: none; box-shadow: 0 0 0 3px var(--bt-amber); }
 }
 

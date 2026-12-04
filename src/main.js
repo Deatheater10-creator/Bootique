@@ -19,6 +19,10 @@ import './styles/overlay.css'; // BOOtique shared overlay
 import './styles/tailor.css';   // BOOtique tailor scene and sketchbook
 import './styles/scientist.css'; // BOOtique scientist scene and bench
 import './styles/wardrobe.css'; // BOOtique wardrobe skeletons
+import '@fontsource/im-fell-english/latin-400.css'; // Create headings (OFL, see public/licenses)
+import './styles/create-atmosphere.css'; // BOOtique Create backdrop, light, fog, embers
+import './styles/create-controls.css'; // BOOtique Create fields, buttons, step wipe
+import './styles/create-steps.css'; // BOOtique Create chooser photo panels, full-screen smoked-glass steps
 import './styles/loading.css'; // BOOtique Loading_Scene
 import './styles/a11y.css';   // focus ring, .visually-hidden, reduced motion
 import 'lenis/dist/lenis.css';
@@ -63,12 +67,10 @@ function _pageTitle(route) {
 // ── DOM handles ──────────────────────────────────────────────
 const header = document.getElementById('site-header');
 const main   = document.getElementById('main-content');
-const footer = document.getElementById('site-footer');
 
 // ── Bootstrap ────────────────────────────────────────────────
 function init() {
   header.appendChild(createNavbar());
-  footer.innerHTML = _buildFooter();
 
   // Start Lenis + GSAP ticker
   initLenis();
@@ -150,28 +152,5 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   _scrollToSection(href.split('#')[2]);
 });
-
-// ── Footer ───────────────────────────────────────────────────
-function _buildFooter() {
-  return `
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-brand-col">
-          <span class="footer-brand">${t('brand.name')}</span>
-          <p class="footer-tagline">${t('footer.tagline')}</p>
-        </div>
-        <nav aria-label="${t('footer.nav')}" class="footer-nav">
-          <ul>
-            <li><a href="#/about"    class="footer-link">About</a></li>
-            <li><a href="#/discover" class="footer-link">Discover</a></li>
-            <li><a href="#/create"   class="footer-link">Create</a></li>
-            <li><a href="#/wardrobe" class="footer-link">Wardrobe</a></li>
-          </ul>
-        </nav>
-        <p class="footer-copy">© 2026 ${t('brand.name')}. ${t('footer.copy')}</p>
-      </div>
-    </footer>
-  `;
-}
 
 init();

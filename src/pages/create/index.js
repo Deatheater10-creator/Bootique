@@ -6,6 +6,7 @@ import { AiError } from '../../ai/client.js';
 import { createScope } from '../../lib/page-scope.js';
 import { t } from '../../content/copy.js';
 import { createPathChooser } from './path-chooser.js';
+import { createAtmosphere } from './atmosphere.js';
 import { startTailorScene } from './tailor-scene.js';
 import { startScientistScene } from './scientist-scene.js';
 
@@ -24,6 +25,10 @@ export function createCreatePage() {
   const stage = document.createElement('div');
   stage.className = 'create-stage';
   el.append(heading, stage);
+
+  // Look only: photo backdrop, light, fog and embers behind the stage.
+  const atmosphere = createAtmosphere(el, { scene: 'chooser' });
+  scope.add(() => atmosphere.dispose());
 
   /** Starts a new run: aborts the previous one and returns the new signal's controller. */
   function newRun() {
@@ -55,6 +60,7 @@ export function createCreatePage() {
 
   function choose(path) {
     state.path = path;
+    atmosphere.setScene(path === 'tailor' ? 'tailor' : 'scientist');
     if (path === 'tailor') startTailor(ctx);
     else startScientist(ctx);
   }

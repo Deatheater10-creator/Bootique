@@ -6,6 +6,7 @@ import { audio } from '../../lib/audio.js';
 import { createLiveDrawing } from './drawing/live-drawing.js';
 import { el, typeText } from './concept-ui.js';
 import { buildWorkbench } from './workbench.js';
+import { wipeIn } from './step-wipe.js';
 
 export const SCENE_MS = 6000;
 
@@ -77,6 +78,7 @@ export function startTailorScene(ctx) {
     stage.replaceChildren();
     sketchbook = buildSketchbook();
     stage.append(sketchbook.root);
+    scope.add(wipeIn(sketchbook.root));
     sketchbook.textarea.focus();
   }
 
@@ -111,6 +113,7 @@ export function startTailorScene(ctx) {
   skip.type = 'button';
   skip.addEventListener('click', () => { audio.stopAll(); showSketchbook(); });
   stage.append(scene, skip);
+  scope.add(wipeIn(scene));
   startDust(dust, scope);
 
   audio.play.creak();

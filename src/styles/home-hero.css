@@ -6,15 +6,19 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: var(--bt-ink);
+  background: #000;
   color: var(--bt-paper);
 }
+/* Centred both ways (inset 0 + auto margins), never stretched or cropped. */
 .bt-hero-video {
   position: absolute;
   inset: 0;
+  margin: auto;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #000;
   pointer-events: none;
 }
 .bt-hero.is-dark .bt-hero-video { display: none; }

@@ -64,6 +64,28 @@ test('reduced motion: no timeline, all steps shown statically', async () => {
   assert.equal(how.el.querySelectorAll('.how-step').length, STEP_COUNT);
 });
 
+test('each step has its photo with src, alt and size attributes', async () => {
+  const { how } = await mount({ isReduced: () => true });
+  const steps = [...how.el.querySelectorAll('.how-step')];
+  steps.forEach((s, i) => {
+    const img = s.querySelector('img');
+    assert.ok(img, `step ${i + 1} has an img`);
+    assert.equal(img.getAttribute('src'), `/assets/how/step${i + 1}.webp`);
+    assert.ok(img.getAttribute('alt').trim().length > 0);
+    assert.equal(img.getAttribute('alt'), t(`how.step.${i + 1}.alt`));
+    assert.equal(img.getAttribute('loading'), 'lazy');
+    assert.equal(img.getAttribute('decoding'), 'async');
+    assert.ok(Number(img.getAttribute('width')) > 0 && Number(img.getAttribute('height')) > 0);
+  });
+});
+
+test('step 5 uses the owner wording', async () => {
+  const { how } = await mount({ isReduced: () => true });
+  const s5 = how.el.querySelector('[data-how-step="5"]');
+  assert.equal(s5.querySelector('h3').textContent, 'Keep it');
+  assert.equal(s5.querySelector('p').textContent, 'Every costume we make joins the wardrobe, ready to try on again.');
+});
+
 test('GSAP failing to load keeps the static frames', async () => {
   const { how } = await mount({ isReduced: () => false, loadGsap: async () => { throw new Error('x'); } });
   assert.ok(how.el.classList.contains('is-static'));

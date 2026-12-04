@@ -6,6 +6,7 @@ import { audio } from '../../lib/audio.js';
 import { createBenchHammer } from './drawing/bench-hammer.js';
 import { el } from './concept-ui.js';
 import { buildWorkbench } from './workbench.js';
+import { wipeIn } from './step-wipe.js';
 
 export const SCIENTIST_SCENE_MS = 6000;
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -47,6 +48,7 @@ export function startScientistScene(ctx) {
     stage.replaceChildren();
     bench = buildBench();
     stage.append(bench.root);
+    scope.add(wipeIn(bench.root));
     bench.textarea.focus();
   }
 
@@ -75,6 +77,7 @@ export function startScientistScene(ctx) {
   skip.type = 'button';
   skip.addEventListener('click', () => { audio.stopAll(); showBench(); });
   stage.append(scene, skip);
+  scope.add(wipeIn(scene));
 
   audio.play.creak();
   later(() => { if (!bench) scene.classList.add('is-pushing'); }, SCIENTIST_SCENE_MS - 1500);

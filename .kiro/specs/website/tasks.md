@@ -6,6 +6,8 @@ Language: JavaScript ES modules (Vite, vanilla JS, GSAP, Lenis, Three.js loaded 
 
 Owner answers received: Open Questions 1 to 10, 12, 13, 14 and 16 in `design.md` are answered (brand "BOOtique", approved navbar and PROPOSAL items, `showcase.json` with TODO placeholders, posters and smaller videos supplied by the owner, one loop is one 360° turn, "Done" button, 7 skeletons, Tripo credit line in the Home footer and under the Display_Case, generic pencil outline, ごめんなさい spoken once per session). Home rework: the owner replaced the approved pop-up book (tasks 4.x) with a Gate section and a How it works section, and removed showcase cards and Scares from Home (Requirement 5). Tasks 16 and 17 implement this and run before task 6; they are numbered 16 and 17 because 15 is the final checkpoint, and tasks 6 to 15 keep their numbers. Still open: 11 (final wording), 15 (line-art quality bar) and 17 (hero overlay darkness).
 
+Owner request (Dec 2026): photo assets, Home/Wardrobe fixes, and a premium visual restyle of Create; the owner explicitly approved adding `sharp` (devDependency) and an `@fontsource` font package, and removing the legacy site footer.
+
 Rules for every task:
 
 - Mock_Mode only. No task makes a real `/api` call. `forgeCostume`, `/api/forge` and `/api/forge-status` are never called or imported by the new site.
@@ -165,6 +167,60 @@ Rules for every task:
 
 - [x] 17. Checkpoint - Home rework review
   - Ensure `npm test` and `npm run build` pass, then report to the owner what to check in the browser (gate opening, seven costumes in order, How steps, mute, reduced motion), ask the user if questions arise.
+
+- [x] 18. Photo assets and Home/Wardrobe fixes
+  - [x] 18.1 Add `sharp` and `npm run images`
+    - Add `sharp` as a devDependency (owner approved); create `scripts/convert-images.mjs` and the `images` npm script; convert every PNG/JPG in `public/assets/{wardrobe,create,how}` to WebP (long side max 2400 px, quality 82); the site references the `.webp` files
+    - Correct the `DEVLOG.md` entries dated 2026-12-07 to the real dates (Dec 3–4, 2026)
+    - Unit tests: script config (folders, max side 2400, quality 82) as a pure exported function; DEVLOG has no 2026-12-07 entry
+    - _Requirements: 2.1, 11.1_
+
+  - [x] 18.2 How it works with photos
+    - Each step shows `/assets/how/step1.webp` to `step5.webp` on the left (~50% width, rounded corners, soft vignette, slow parallax/fade-in on scroll) and text on the right; image stacked above text on narrow screens; static under Reduced_Motion
+    - Step 5 copy in `copy.js` becomes "Keep it: Every costume we make joins the wardrobe, ready to try on again."
+    - Unit tests: five steps use the five image paths with `alt`, step 5 text equals the new copy, reduced motion has no timeline
+    - _Requirements: 5.1, 5.7, 5.10, 2.1_
+
+  - [x] 18.3 Hero video fit and single footer
+    - Hero video: `object-fit: contain`, `max-height: 70vh`, centred, black background (no stretch, no cover crop)
+    - Remove the legacy site footer so only one footer renders (owner approved)
+    - Unit tests: hero CSS has the three rules; Home page renders exactly one `footer`
+    - _Requirements: 4.1, 4.2, 5.8_
+
+  - [x] 18.4 Wardrobe photo skeletons
+    - Use `/assets/wardrobe/skeleton/skeleton-side.webp` and `skeleton-turn.webp` (same size, aligned at the skull, stacked); each hangs by the top-centre of its skull (hook point) from the brass rail
+    - Pure `proximity(distance, dx)` returning `{ turnOpacity, rotateY, mirror }`: within ~300 px of the cursor turn opacity 0→1 and rotateY up to 12° toward the cursor; a skeleton right of the cursor is mirrored (`scaleX(-1)`); slow pendulum sway from the hook; filter `brightness(.85) sepia(.15)` plus an orange drop-shadow rim on one side and a cold violet one on the other
+    - Reduced motion: no sway, no proximity animation
+    - Unit tests: proximity math (edges at 0, 300 and beyond, mirror sign, rotate cap 12°), reduced-motion path adds no loop, both images present with `alt`
+    - _Requirements: 7.2, 7.3, 7.10, 2.1_
+
+  - [x] 18.5 Layout check on Home, Create and Wardrobe
+    - Script `scripts/layout-check.mjs` using the Edge/Chrome already on the machine (headless screenshots and DevTools checks, no new dependency) at 1366×768 and 1920×1080, zoom 100%; verify nothing overflows or hides behind a fixed element and each section's text fits on one screen without inner scrolling; fix any gap found
+    - Unit test for the pure overflow/overlap check helper
+    - _Requirements: 2.1, 2.4, 4.1, 5.1, 6.1, 7.1_
+
+- [ ] 19. Create visual restyle (look only; flow, steps, logic and tests unchanged)
+  - [x] 19.1 Fonts and shared visual layer
+    - Add an `@fontsource` gothic serif display font (e.g. IM Fell English; owner approved) for headings and step titles; body keeps self-hosted Cormorant Garamond; headings warm bone white with faint orange glow
+    - New `src/styles/create-look.css` and `src/pages/create/atmosphere.js`: full-bleed backdrops (tailor `/assets/create/sketchbook.webp`, scientist `/assets/create/bench.webp`, `object-fit: cover`, Ken Burns 1.00→1.04 over 30 s); deep vignette, irregular warm candle flicker from lower left, cold violet moonlight upper right, slow drifting bottom fog (blurred gradient), at most 30 rising embers on a canvas; all motion off under Reduced_Motion; photos, light, smoke and texture only, no drawn decorations
+    - Unit tests: backdrop path per path choice, ember count capped at 30, reduced motion starts no loop and no animation classes, `dispose` cancels the frame request
+    - _Requirements: 2.1, 6.1, 9.1, 11.4_
+
+  - [x] 19.2 Controls and step transitions
+    - Smoked-glass text input (backdrop-filter blur, dark tint, thin brass border), candle-orange caret and focus ring, placeholder breathing opacity; aged-brass / wax-seal buttons with real gradients and inner shadow, ember glow on hover, sink on press, no flat buttons
+    - Step transitions as a ~700 ms smoke/ink-bleed wipe (CSS mask with noise texture) instead of fade/slide; none under Reduced_Motion
+    - Unit tests: CSS contains the required properties, transition helper adds and removes its class, reduced motion adds none
+    - _Requirements: 2.1, 2.4, 6.2, 9.1_
+
+  - [-] 19.3 Path chooser panels and restyled steps
+    - Path chooser as two large side-by-side photo panels (hovered brightens, other dims); every step fills 100vw × 100vh with no scrollbars at 1366×768 and 1920×1080
+    - Live_Drawing, reveal, workbench, Sorry_Moment, Turntable and versions keep behaviour but become large smoked-glass panels with brass edges and candle glow over the backdrop; text over photos always on smoked glass or a dark gradient
+    - Verify both viewports with headless screenshots (reuse `scripts/layout-check.mjs`); existing Create tests still pass unchanged
+    - Unit tests: two keyboard-reachable chooser buttons keep their behaviour, panels carry the smoked-glass class, reduced motion path
+    - _Requirements: 6.1, 6.4, 6.7, 8.5, 9.1, 9.5, 2.1_
+
+- [ ] 20. Checkpoint - assets and restyle review
+  - Ensure `npm test` and `npm run build` pass; report the results and the list of remaining `TODO` strings in `src/content/copy.js`, ask the user if questions arise.
 
 - [x] 6. Create tailor path: page shell, path chooser, establishing scene, wish and concept
   - [x] 6.1 Create `src/components/overlay.js` and `src/lib/errors-story.js`
@@ -370,7 +426,12 @@ Rules for every task:
     { "id": 31, "tasks": ["13.2"] },
     { "id": 32, "tasks": ["14.1", "14.3"] },
     { "id": 33, "tasks": ["14.2"] },
-    { "id": 34, "tasks": ["14.4"] }
+    { "id": 34, "tasks": ["14.4"] },
+    { "id": 35, "tasks": ["18.1"] },
+    { "id": 36, "tasks": ["18.2", "18.3", "18.4"] },
+    { "id": 37, "tasks": ["18.5", "19.1"] },
+    { "id": 38, "tasks": ["19.2"] },
+    { "id": 39, "tasks": ["19.3"] }
   ]
 }
 ```

@@ -8,6 +8,8 @@
     "dev:api": "vercel dev",
     "build": "vite build",
     "preview": "vite preview",
+    "images": "node scripts/convert-images.mjs",
+    "layout-check": "node scripts/layout-check.mjs",
     "real-check": "node scripts/real-call-check.mjs",
     "test": "node --import ./tests/helpers/register.mjs --test \"tests/**/*.test.js\""
   },
@@ -15,9 +17,11 @@
     "@gltf-transform/core": "^4.5.1",
     "fast-check": "^4.10.2",
     "jsdom": "^31.0.1",
+    "sharp": "^0.35.6",
     "vite": "^5.4.19"
   },
   "dependencies": {
+    "@fontsource/im-fell-english": "^5.3.0",
     "@google/genai": "^3.6.1",
     "@upstash/redis": "^1.41.1",
     "gsap": "3.15.0",
