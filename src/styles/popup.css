@@ -1,0 +1,158 @@
+/* BOOtique pop-up book. Uses the --bt-* palette and the paper texture from world.css.
+   Pieces are CSS and inline SVG only. */
+
+.popup-book {
+  position: relative;
+  background: var(--bt-ink);
+  color: var(--bt-paper);
+  height: calc(var(--popup-pages, 12) * 100vh);
+}
+.popup-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  perspective: 1400px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(240, 180, 76, 0.08), transparent 60%),
+    var(--bt-ink);
+}
+.popup-pages {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.popup-page {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 4.5rem 1rem 2rem;
+  visibility: hidden;
+  opacity: 0;
+}
+.popup-fold {
+  position: relative;
+  width: min(34rem, 92vw);
+  transform-origin: 50% 100%;
+  transform: rotateX(-88deg);
+  transform-style: preserve-3d;
+}
+.popup-panel {
+  position: relative;
+  padding: 1.5rem;
+  border: 3px solid var(--bt-cardboard);
+  border-radius: 4px;
+  box-shadow: 0 1.2rem 2.5rem rgba(0, 0, 0, 0.55);
+  backface-visibility: hidden;
+  text-align: center;
+}
+.popup-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 4px;
+  background: linear-gradient(to top, rgba(13, 10, 16, 0.2), rgba(13, 10, 16, 0.9));
+  opacity: 0.6;
+}
+.popup-art { width: 100%; max-height: 52vh; display: block; margin: 0 auto; }
+.popup-title { margin: 0.5rem 0; font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--bt-cherry); }
+.popup-sub { margin: 0; letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.8rem; }
+.popup-cover { color: var(--bt-ink); }
+.popup-cover svg { width: 40%; margin: 0 auto; display: block; }
+
+/* Showcase pieces */
+.popup-media {
+  position: relative;
+  width: min(100%, 20rem);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 1rem;
+  background: var(--bt-ink);
+  border: 2px solid var(--bt-ink);
+  overflow: hidden;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.popup-media:focus-visible { outline: 3px solid var(--bt-amber); outline-offset: 3px; }
+.popup-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.popup-name { margin: 0 0 0.25rem; font-size: clamp(1.3rem, 3vw, 1.9rem); color: var(--bt-cherry); }
+.popup-tagline { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--bt-ink); }
+.popup-tagline:empty { display: none; }
+
+/* Shown when a poster is missing or the video fails. Dark, with a faint amber glow. */
+.video-placeholder {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(240, 180, 76, 0.22), transparent 55%),
+    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.7) 130%),
+    linear-gradient(180deg, #1a1420, var(--bt-ink));
+}
+.video-placeholder::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 28%;
+  aspect-ratio: 3 / 4;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 8% 8%;
+  background: rgba(217, 201, 163, 0.1);
+}
+
+/* Small animations (turned off under reduced motion below) */
+.bat { transform-box: fill-box; transform-origin: center; animation: bt-flap calc(var(--d, 0.6) * 1s) ease-in-out infinite alternate; }
+.house-window { animation: bt-glow 3s ease-in-out infinite alternate; }
+.pumpkin { transform-origin: 50% 100%; animation: bt-wobble 1.6s ease-in-out infinite alternate; }
+@keyframes bt-flap { from { transform: scaleY(1); } to { transform: scaleY(0.55); } }
+@keyframes bt-glow { from { opacity: 0.75; } to { opacity: 1; } }
+@keyframes bt-wobble { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+/* Static layout: Reduced_Motion, GSAP unavailable, or before the timeline exists.
+   Every piece is unfolded and stacked. */
+.popup-book.is-static { height: auto; padding: 4rem 0; }
+.popup-book.is-static .popup-stage { position: static; height: auto; overflow: visible; perspective: none; }
+.popup-book.is-static .popup-pages { height: auto; transform-style: flat; display: grid; gap: 3rem; }
+.popup-book.is-static .popup-page {
+  position: static;
+  inset: auto;
+  padding: 0 1rem;
+  visibility: visible;
+  opacity: 1;
+}
+.popup-book.is-static .popup-fold { transform: none; }
+.popup-book.is-static .popup-shade { opacity: 0; }
+.popup-book.is-static .popup-slot:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bat, .house-window, .pumpkin { animation: none; }
+}
+
+/* Scares (task 4.5): transforms only, no brightness change, never block scrolling. */
+.scare { display: none; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.scare.is-scaring { display: grid; }
+.scare-ghost { place-items: end center; }
+.scare-spider { place-items: start center; }
+.scare-ghost .scare-figure { width: min(12rem, 40vw); }
+.scare-spider .scare-figure { height: min(70vh, 26rem); width: auto; }
+.popup-final-link {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  background: var(--bt-amber);
+  color: var(--bt-ink);
+  border: 3px solid var(--bt-ink);
+  border-radius: 4px;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+.popup-final-link:focus-visible { outline: 3px solid var(--bt-cherry); outline-offset: 3px; }

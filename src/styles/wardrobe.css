@@ -1,0 +1,342 @@
+/* BOOtique wardrobe: skeleton row. Palette from world.css (--bt-*).
+   Art direction: SVG skeletons from one symbol, hung from a rail, CSS gradients for wood. */
+
+.wardrobe-skeletons {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  scrollbar-width: none;
+  cursor: grab;
+  color: var(--bt-paper);
+}
+.wardrobe-skeletons::-webkit-scrollbar { display: none; }
+.wardrobe-skeletons:active { cursor: grabbing; }
+
+.wardrobe-skeletons__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* The row is wider than the view (min-width is set in JS from the skeleton count). */
+.wardrobe-skeletons__row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding: 18px 24px 24px;
+  box-sizing: border-box;
+}
+
+/* Wooden rail the hangers hang from. */
+.wardrobe-skeletons__rail {
+  position: absolute;
+  inset: 12px 0 auto 0;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--bt-cardboard), var(--bt-ink) 140%);
+  box-shadow: 0 3px 6px rgba(13, 10, 16, 0.6);
+}
+
+.wardrobe-skeleton {
+  position: relative;
+  flex: 0 0 auto;
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+  transform-origin: 50% 0; /* swings from the hook */
+  will-change: transform;
+}
+
+.wardrobe-skeleton__hanger {
+  width: 64px;
+  height: 26px;
+  fill: none;
+  stroke: var(--bt-amber);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wardrobe-skeleton__body {
+  width: calc(80px * var(--bt-skel-scale, 1));
+  height: calc(213px * var(--bt-skel-scale, 1));
+  margin-top: calc(-4px + var(--bt-skel-drop, 0px));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 4px 6px rgba(13, 10, 16, 0.7));
+}
+
+/* Variations inside the shared symbol: custom properties inherit into the <use> tree. */
+.bt-skel-skull { transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(var(--bt-skel-tilt, 0deg)); }
+.bt-skel-eye { fill: var(--bt-ink); stroke: none; }
+.bt-skel-arm { transform-box: view-box; }
+.bt-skel-arm--l { transform-origin: 17px 40px; transform: rotate(var(--bt-skel-arm-l, 0deg)); }
+.bt-skel-arm--r { transform-origin: 43px 40px; transform: rotate(var(--bt-skel-arm-r, 0deg)); }
+
+.wardrobe-skeletons:focus-visible {
+  outline: 2px solid var(--bt-amber);
+  outline-offset: 2px;
+}
+
+/* ── Page shell: wooden interior, dust, hint, knob, turning board (task 9.3) ── */
+
+.page-wardrobe {
+  min-height: 100vh;
+  background: var(--bt-ink);
+}
+
+.wardrobe-room {
+  perspective: 1400px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 88px 16px 32px;
+}
+
+.wardrobe-board { position: relative; min-height: 70vh; }
+
+.wardrobe-board__inner {
+  position: relative;
+  min-height: 70vh;
+  transform-style: preserve-3d;
+}
+
+.wardrobe-board__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 6px solid var(--bt-cardboard);
+  border-radius: 6px;
+  box-shadow: inset 0 0 80px var(--bt-ink);
+}
+
+/* Wooden interior: vertical planks from gradients, no images. */
+.wardrobe-board__front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--bt-cardboard);
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 118px, var(--bt-ink) 118px 121px),
+    linear-gradient(180deg, var(--bt-cardboard), var(--bt-ink) 160%);
+}
+
+.wardrobe-board__back {
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bt-ink);
+  color: var(--bt-paper);
+}
+
+.wardrobe-board__placeholder { margin: 0; padding: 24px; text-align: center; }
+
+.wardrobe-dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wardrobe-hint {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--bt-paper);
+  opacity: 0.8;
+}
+
+/* Hidden_Button: top-most inner right-hand corner, 44 px touch area, nearly invisible. */
+.wardrobe-knob {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.wardrobe-knob__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bt-ink);
+  box-shadow: inset 0 0 0 1px var(--bt-cardboard);
+  opacity: 0.45;
+}
+.wardrobe-knob:focus-visible { outline: 2px solid var(--bt-amber); outline-offset: 2px; }
+.wardrobe-knob.is-glowing .wardrobe-knob__dot {
+  background: var(--bt-amber);
+  opacity: 0.8;
+  animation: wardrobe-knob-glow 2.4s ease-in-out infinite;
+}
+/* Static ring instead of the pulse. */
+.wardrobe-knob.is-glowing.is-static .wardrobe-knob__dot {
+  animation: none;
+  box-shadow: 0 0 0 3px var(--bt-amber);
+}
+@keyframes wardrobe-knob-glow {
+  0%, 100% { box-shadow: 0 0 2px var(--bt-amber); }
+  50% { box-shadow: 0 0 12px 3px var(--bt-amber); }
+}
+
+/* Reduced motion: static row, native scrolling only. */
+@media (prefers-reduced-motion: reduce) {
+  .wardrobe-skeletons { cursor: auto; scrollbar-width: thin; }
+  .wardrobe-skeleton { transform: none !important; will-change: auto; }
+  .wardrobe-knob.is-glowing .wardrobe-knob__dot { animation: none; box-shadow: 0 0 0 3px var(--bt-amber); }
+}
+
+/* ---- Display_Case (task 10.1): candles, arched niches, dim until hover or focus ---- */
+.display-case {
+  width: 100%;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  color: var(--bt-paper);
+}
+.display-case__head { display: flex; align-items: center; gap: 16px; }
+.display-case__heading { margin: 0; text-align: center; }
+.display-case__heading:focus-visible { outline: 2px solid var(--bt-amber); outline-offset: 4px; }
+
+.display-case__candle {
+  position: relative;
+  width: 10px;
+  height: 44px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, var(--bt-paper), var(--bt-cardboard));
+}
+.display-case__candle::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 8px;
+  height: 14px;
+  margin-left: -4px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: var(--bt-amber);
+  box-shadow: 0 0 14px 4px var(--bt-amber);
+  /* Flicker: opacity only, 2 steps in 2 s, so at most 1 change per second. */
+  animation: candle-flicker 2s steps(1, end) infinite;
+}
+@keyframes candle-flicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.display-case__niches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.niche {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 170px;
+  min-height: 250px;
+  padding: 10px 10px 14px;
+  font: inherit;
+  color: var(--bt-paper);
+  text-align: center;
+  background: var(--bt-ink);
+  border: 3px solid var(--bt-cardboard);
+  border-radius: 85px 85px 6px 6px; /* arch */
+  box-shadow: inset 0 0 30px var(--bt-ink);
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+.niche:hover, .niche:focus-visible { opacity: 1; }
+.niche:focus-visible { outline: 2px solid var(--bt-amber); outline-offset: 3px; }
+
+.niche__video {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 80px 80px 4px 4px;
+  background: var(--bt-ink);
+  opacity: 0.45;
+  transition: opacity 0.4s ease;
+}
+.niche:hover .niche__video, .niche:focus-visible .niche__video { opacity: 1; }
+.niche.is-failed .niche__video { display: none; }
+.niche__name { font-weight: 700; }
+.niche__tagline { font-size: 0.85em; opacity: 0.85; }
+
+.display-case__credit { margin: 0; font-size: 0.85em; opacity: 0.75; }
+
+.display-case__back {
+  min-height: 44px;
+  padding: 8px 18px;
+  font: inherit;
+  color: var(--bt-paper);
+  background: var(--bt-ink);
+  border: 2px solid var(--bt-amber);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.display-case__back:hover { background: var(--bt-cherry); }
+.display-case__back:focus-visible { outline: 2px solid var(--bt-amber); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .display-case__candle::before { animation: none; }
+  .niche, .niche__video { transition: none; }
+}
+
+/* Fitting_Mirror (task 10.2): tall arched mirror with a candle-lit frame. */
+.overlay--mirror .overlay-panel {
+  width: min(26rem, 100%);
+  text-align: center;
+  background: var(--bt-ink);
+  border: 6px solid var(--bt-cardboard);
+  border-radius: 12rem 12rem 8px 8px;
+  box-shadow: 0 0 2.5rem color-mix(in srgb, var(--bt-amber) 45%, transparent);
+  padding-top: 2.5rem;
+}
+.fitting-mirror__stage {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  max-height: 60vh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--bt-ink);
+  border-radius: 8rem 8rem 4px 4px;
+  cursor: grab;
+}
+.fitting-mirror__video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fitting-mirror.is-failed .fitting-mirror__video { display: none; }
+.fitting-mirror__tagline { margin: 0.75rem 0 0; color: var(--bt-paper); }
+.overlay--mirror .overlay-title { color: var(--bt-amber); }
+@media (prefers-reduced-motion: no-preference) {
+  .overlay--mirror .overlay-panel { animation: mirror-glow 4s ease-in-out infinite alternate; }
+}
+@keyframes mirror-glow {
+  from { box-shadow: 0 0 1.5rem color-mix(in srgb, var(--bt-amber) 30%, transparent); }
+  to { box-shadow: 0 0 2.5rem color-mix(in srgb, var(--bt-amber) 50%, transparent); }
+}

@@ -1,0 +1,35 @@
+/* BOOtique world: palette, paper texture, vignette.
+   Additive only. All names use the --bt- / .bt- prefix or are new utilities. */
+
+:root {
+  --bt-ink: #0d0a10;
+  --bt-paper: #d9c9a3;
+  --bt-cardboard: #8a6b4a;
+  --bt-amber: #f0b44c;
+  --bt-ectoplasm: #7dffb2;
+  --bt-cherry: #7a1226;
+
+  /* Paper noise: SVG feTurbulence as a data URI, no bitmap. */
+  --bt-paper-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Aged paper surface with noise on top. */
+.paper {
+  background-color: var(--bt-paper);
+  background-image: var(--bt-paper-noise);
+  background-size: 200px 200px;
+  color: var(--bt-ink);
+}
+
+/* Low-opacity vignette; place on a positioned element. */
+.vignette {
+  position: relative;
+}
+.vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, var(--bt-ink) 130%);
+  opacity: 0.35;
+}

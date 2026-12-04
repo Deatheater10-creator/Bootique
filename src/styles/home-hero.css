@@ -1,0 +1,83 @@
+/* BOOtique Home hero and footer line. Minimal; the full look comes later. */
+
+.bt-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--bt-ink);
+  color: var(--bt-paper);
+}
+.bt-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.bt-hero.is-dark .bt-hero-video { display: none; }
+.bt-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 8, 14, 0.62);
+  pointer-events: none;
+}
+.bt-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 8rem clamp(1.25rem, 6vw, 6rem) 5rem;
+  max-width: 60rem;
+}
+.bt-hero-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bt-amber);
+  margin: 0 0 1.25rem;
+}
+.bt-hero-headline {
+  margin: 0 0 1.5rem;
+  line-height: 1.08;
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+}
+.bt-hero-headline span { display: block; }
+.bt-hero-headline .line-3 { color: var(--bt-amber); }
+.bt-hero-sub {
+  max-width: 44ch;
+  margin: 0 0 2.5rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.bt-flash-warning {
+  position: absolute;
+  top: 5.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--bt-amber);
+  border-radius: 4px;
+  background: rgba(13, 10, 16, 0.85);
+  color: var(--bt-amber);
+  font-size: 0.85rem;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+.bt-flash-warning.is-fading { opacity: 0; }
+
+.bt-home-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.5rem clamp(1.25rem, 6vw, 6rem);
+  background: var(--bt-ink);
+  color: var(--bt-paper);
+  border-top: 1px solid rgba(217, 201, 163, 0.2);
+}
+.bt-home-footer-brand { font-weight: 700; }

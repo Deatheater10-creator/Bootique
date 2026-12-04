@@ -1,0 +1,665 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `src/content/copy.js` with `copy`, `t(key)` and `tList(prefix)`": [
+      {
+        "executionId": "d9d3706f-c6c6-432f-a158-4722cefcfb68",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796300746714
+      },
+      {
+        "executionId": "d9d3706f-c6c6-432f-a158-4722cefcfb68",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796301256318
+      }
+    ],
+    "1.3 Create `src/lib/motion.js` and `src/lib/page-scope.js`, and hook the router": [
+      {
+        "executionId": "d9d3706f-c6c6-432f-a158-4722cefcfb68",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796301257781
+      },
+      {
+        "executionId": "d9d3706f-c6c6-432f-a158-4722cefcfb68",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796301293535
+      },
+      {
+        "executionId": "f25c9dbb-87fe-4606-a90e-16553fe32d11",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796303876186
+      },
+      {
+        "executionId": "f25c9dbb-87fe-4606-a90e-16553fe32d11",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796304191484
+      }
+    ],
+    "1.4 Create `src/lib/showcase.js`": [
+      {
+        "executionId": "d9d3706f-c6c6-432f-a158-4722cefcfb68",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796301258059
+      },
+      {
+        "executionId": "d9d3706f-c6c6-432f-a158-4722cefcfb68",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796301293820
+      }
+    ],
+    "1.6 Create the base styles `src/styles/world.css` and `src/styles/a11y.css` and import them in `src/main.js`": [
+      {
+        "executionId": "d9d3706f-c6c6-432f-a158-4722cefcfb68",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796301294619
+      },
+      {
+        "executionId": "d9d3706f-c6c6-432f-a158-4722cefcfb68",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796301302594
+      }
+    ],
+    "1. Foundations for Home: copy file, motion, page scope, showcase data, styles": [
+      {
+        "executionId": "d9d3706f-c6c6-432f-a158-4722cefcfb68",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796301302729
+      }
+    ],
+    "2.1 Create `src/lib/audio.js`": [
+      {
+        "executionId": "d9d3706f-c6c6-432f-a158-4722cefcfb68",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796301304390
+      },
+      {
+        "executionId": "f25c9dbb-87fe-4606-a90e-16553fe32d11",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796304418188
+      }
+    ],
+    "2.3 Create `src/lib/focus-trap.js`": [
+      {
+        "executionId": "d9d3706f-c6c6-432f-a158-4722cefcfb68",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796301305715
+      },
+      {
+        "executionId": "f25c9dbb-87fe-4606-a90e-16553fe32d11",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796304432431
+      }
+    ],
+    "2.5 Create `src/components/mute-toggle.js` and replace `src/components/navbar.js`": [
+      {
+        "executionId": "f25c9dbb-87fe-4606-a90e-16553fe32d11",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796304431204
+      },
+      {
+        "executionId": "f25c9dbb-87fe-4606-a90e-16553fe32d11",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796304896690
+      }
+    ],
+    "3.1 Create `src/lib/lazy-video.js`": [
+      {
+        "executionId": "f25c9dbb-87fe-4606-a90e-16553fe32d11",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796304896849
+      },
+      {
+        "executionId": "f25c9dbb-87fe-4606-a90e-16553fe32d11",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796304913523
+      }
+    ],
+    "2. Foundations for Home: audio engine, mute toggle, focus trap, navbar": [
+      {
+        "executionId": "f25c9dbb-87fe-4606-a90e-16553fe32d11",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796304896973
+      }
+    ],
+    "3.2 Replace `src/pages/home.js` with the Hero and the footer line": [
+      {
+        "executionId": "f25c9dbb-87fe-4606-a90e-16553fe32d11",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796304914160
+      },
+      {
+        "executionId": "910f6b8e-e350-44af-a29e-285891de5acc",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796305456892
+      },
+      {
+        "executionId": "3f2695e8-c67c-4aef-94cf-8e81b048befb",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796305889340
+      },
+      {
+        "executionId": "3f2695e8-c67c-4aef-94cf-8e81b048befb",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796306407562
+      }
+    ],
+    "3. Home hero": [
+      {
+        "executionId": "3f2695e8-c67c-4aef-94cf-8e81b048befb",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796306407870
+      }
+    ],
+    "4.1 Create `src/lib/scrub-video.js`": [
+      {
+        "executionId": "3f2695e8-c67c-4aef-94cf-8e81b048befb",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796306408036
+      },
+      {
+        "executionId": "201cea4c-94a2-4128-894f-6c477e4b5145",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796306823239
+      },
+      {
+        "executionId": "201cea4c-94a2-4128-894f-6c477e4b5145",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796306848875
+      },
+      {
+        "executionId": "201cea4c-94a2-4128-894f-6c477e4b5145",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796306864661
+      },
+      {
+        "executionId": "201cea4c-94a2-4128-894f-6c477e4b5145",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796306871237
+      },
+      {
+        "executionId": "201cea4c-94a2-4128-894f-6c477e4b5145",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796307179819
+      }
+    ],
+    "4.4 Create `src/pages/home/popup-book.js` with the pieces and the static layout": [
+      {
+        "executionId": "201cea4c-94a2-4128-894f-6c477e4b5145",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796307192269
+      },
+      {
+        "executionId": "e2afa672-de68-46c5-8f95-d54aae18c690",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796308177465
+      }
+    ],
+    "4.5 Add the Scares and the final page button to the pop-up book": [
+      {
+        "executionId": "e2afa672-de68-46c5-8f95-d54aae18c690",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796308177857
+      },
+      {
+        "executionId": "e2afa672-de68-46c5-8f95-d54aae18c690",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796308452863
+      }
+    ],
+    "5. Checkpoint - Home review": [
+      {
+        "executionId": "e2afa672-de68-46c5-8f95-d54aae18c690",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796308453014
+      },
+      {
+        "executionId": "e2afa672-de68-46c5-8f95-d54aae18c690",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796308551703
+      }
+    ],
+    "4. Home pop-up book": [
+      {
+        "executionId": "e2afa672-de68-46c5-8f95-d54aae18c690",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796308453261
+      }
+    ],
+    "16.1 Add `creak` and `boing` voices to `src/lib/audio.js`": [
+      {
+        "executionId": "8086f917-3c20-4433-9b92-2d37fdb4a5e2",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796333528757
+      },
+      {
+        "executionId": "8086f917-3c20-4433-9b92-2d37fdb4a5e2",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796333712830
+      }
+    ],
+    "16.2 Create `src/pages/home/gate.js` and `src/styles/gate.css`": [
+      {
+        "executionId": "8086f917-3c20-4433-9b92-2d37fdb4a5e2",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796333713142
+      },
+      {
+        "executionId": "8086f917-3c20-4433-9b92-2d37fdb4a5e2",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796334129805
+      }
+    ],
+    "16.3 Create `src/pages/home/how-it-works.js` and `src/styles/how.css`": [
+      {
+        "executionId": "8086f917-3c20-4433-9b92-2d37fdb4a5e2",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796334130000
+      },
+      {
+        "executionId": "8086f917-3c20-4433-9b92-2d37fdb4a5e2",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796334408321
+      }
+    ],
+    "16.4 Rewire `src/pages/home.js`": [
+      {
+        "executionId": "8086f917-3c20-4433-9b92-2d37fdb4a5e2",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796334408474
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796358485646
+      }
+    ],
+    "16. Home rework: the Gate and How it works": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796358485952
+      }
+    ],
+    "17. Checkpoint - Home rework review": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796358886317
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796358891340
+      }
+    ],
+    "6.1 Create `src/components/overlay.js` and `src/lib/errors-story.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796358891947
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796359181423
+      }
+    ],
+    "6.2 Replace `src/pages/create.js` with `src/pages/create/index.js` and `path-chooser.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796359181633
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796359342723
+      }
+    ],
+    "6.3 Create `src/pages/create/tailor-scene.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796359343210
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796359631879
+      }
+    ],
+    "7.1 Create `src/pages/create/drawing/line-art.js` (pure)": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796359632009
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796359823935
+      }
+    ],
+    "6. Create tailor path: page shell, path chooser, establishing scene, wish and concept": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796359632141
+      }
+    ],
+    "7.4 Create `drawing/live-drawing.js` and `drawing/sketch-pencil.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796359824225
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796360120970
+      }
+    ],
+    "7.5 Create `drawing/reveal.js` and `versions.js` and wire painting and alterations into the Create page": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796360121537
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796360538446
+      }
+    ],
+    "8.1 Create `src/pages/create/turntable.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796360538156
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796360683061
+      }
+    ],
+    "7. Create tailor path: Live_Drawing, line art, reveal, alterations, versions": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796360538679
+      }
+    ],
+    "8.2 Wire \"Paint 360°\" into the Create page": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796360682872
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796362070198
+      }
+    ],
+    "9.1 Create `src/pages/wardrobe/spring.js` and `dust.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796362070405
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796362238532
+      }
+    ],
+    "8. Create tailor path: 360° sides and Turntable": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796362070537
+      }
+    ],
+    "9.2 Create `src/pages/wardrobe/skeletons.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796362238988
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796362497219
+      }
+    ],
+    "9.3 Replace `src/pages/wardrobe.js` with `src/pages/wardrobe/index.js`, `hidden-button.js`, `board.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796362497707
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796362758071
+      }
+    ],
+    "10.1 Create `src/pages/wardrobe/display-case.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796362758212
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796363039516
+      }
+    ],
+    "9. Wardrobe: dust, skeletons, hidden button, board": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796362758395
+      }
+    ],
+    "10.2 Create `src/pages/wardrobe/fitting-mirror.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796363039933
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796363397841
+      }
+    ],
+    "10. Wardrobe: Display_Case and Fitting_Mirror": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796363398503
+      }
+    ],
+    "11.1 Add the Japanese speech voice to `src/lib/audio.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796363398826
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796363748171
+      }
+    ],
+    "11.2 Create `src/pages/create/sorry-moment.js` and wire it into the Create page": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796363748506
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796363943937
+      }
+    ],
+    "11. Sorry_Moment": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796363944248
+      }
+    ],
+    "12.1 Create `src/pages/create/scientist-scene.js` and `drawing/bench-hammer.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796363944650
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796364308110
+      }
+    ],
+    "12.2 Wire the scientist path through reveal, alteration, sides and error handling": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796364308883
+      },
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796365163533
+      }
+    ],
+    "12. Create scientist path": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796365163782
+      }
+    ],
+    "13.1 Create `src/scenes/loading.js`": [
+      {
+        "executionId": "267894c7-5d20-4891-8cdf-c32f7caee5d3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796365163977
+      },
+      {
+        "executionId": "77d98d24-3592-4bd9-a389-4fb642cdfaf3",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796365891587
+      },
+      {
+        "executionId": "6ef2e96d-5a44-446f-848f-a90d18ead868",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796366021481
+      },
+      {
+        "executionId": "628b5d43-a857-4084-b608-3dff0c92887e",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796366575564
+      }
+    ],
+    "13.2 Wire the Loading_Scene into the Create page": [
+      {
+        "executionId": "628b5d43-a857-4084-b608-3dff0c92887e",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796366575888
+      },
+      {
+        "executionId": "628b5d43-a857-4084-b608-3dff0c92887e",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796366615606
+      },
+      {
+        "executionId": "628b5d43-a857-4084-b608-3dff0c92887e",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796366622937
+      },
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796375616749
+      }
+    ],
+    "14.1 Add the page transition": [
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796375616951
+      },
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796375658835
+      },
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796375670487
+      },
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796375870018
+      }
+    ],
+    "13. Loading_Scene": [
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796375617086
+      }
+    ],
+    "14.2 Reduced-motion and accessibility sweep": [
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796375870194
+      },
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796376842241
+      }
+    ],
+    "14.3 Add static checks for the spec's hard rules": [
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796376842703
+      },
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796377080059
+      }
+    ],
+    "15. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796377080275
+      },
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796377182897
+      }
+    ],
+    "14. Polish and final checks": [
+      {
+        "executionId": "922e1783-ad16-4d0e-b056-62674b305a61",
+        "chatSessionId": "sess_ed5fcc8f-d9a0-4331-97cf-02b487866f8d",
+        "timestamp": 1796377080421
+      }
+    ]
+  }
+}

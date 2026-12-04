@@ -1,0 +1,122 @@
+/* BOOtique Home "How it works" (task 16.3). Palette from world.css (--bt-*). */
+.how {
+  position: relative;
+  background: var(--bt-ink);
+  color: var(--bt-paper);
+  height: calc(var(--how-steps, 5) * 100vh);
+}
+.how-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 clamp(1.25rem, 6vw, 6rem);
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(122, 18, 38, 0.35), transparent 60%),
+    var(--bt-ink);
+}
+.how-intro {
+  position: absolute;
+  top: clamp(4.5rem, 10vh, 7rem);
+  left: clamp(1.25rem, 6vw, 6rem);
+  right: clamp(1.25rem, 6vw, 6rem);
+  z-index: 2;
+}
+.how-label {
+  margin: 0 0 0.5rem;
+  color: var(--bt-amber);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+.how-intro h2 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: var(--bt-paper);
+  line-height: 1.15;
+}
+.how-sub {
+  margin: 0;
+  font-style: italic;
+  opacity: 0.75;
+}
+.how-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+}
+.how-step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 clamp(1.25rem, 6vw, 6rem);
+  opacity: 0;
+  visibility: hidden;
+}
+.how-num {
+  position: absolute;
+  left: clamp(1rem, 5vw, 5rem);
+  bottom: 4vh;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(8rem, 30vw, 24rem);
+  line-height: 0.8;
+  color: var(--bt-cherry);
+  opacity: 0.55;
+  user-select: none;
+  pointer-events: none;
+}
+.how-text {
+  position: relative;
+  max-width: 34rem;
+  padding: 1.75rem 2rem;
+  border-left: 4px solid var(--bt-amber);
+  background: rgba(13, 10, 16, 0.6);
+}
+.how-text h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: var(--bt-amber);
+  line-height: 1.15;
+}
+.how-text p {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.55;
+}
+
+/* Static layout (Reduced_Motion or GSAP missing): every step is its own full-screen frame. */
+.how.is-static { height: auto; }
+.how.is-static .how-stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+  display: block;
+  padding: 0;
+}
+.how.is-static .how-intro {
+  position: static;
+  padding: clamp(4rem, 10vh, 6rem) clamp(1.25rem, 6vw, 6rem) 2rem;
+}
+.how.is-static .how-steps { position: static; }
+.how.is-static .how-step {
+  position: relative;
+  inset: auto;
+  min-height: 100vh;
+  opacity: 1;
+  visibility: visible;
+  border-top: 1px solid rgba(217, 201, 163, 0.15);
+}
+
+@media (max-width: 700px) {
+  .how-step { justify-content: center; align-items: flex-end; padding-bottom: 12vh; }
+  .how-text { padding: 1.25rem 1.25rem; }
+}

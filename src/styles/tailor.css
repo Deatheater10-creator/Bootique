@@ -1,0 +1,41 @@
+/* BOOtique tailor scene: establishing shop and sketchbook. Palette from world.css. */
+.tailor-scene {
+  position: relative;
+  overflow: hidden;
+  max-width: 40rem;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background: var(--bt-ink, #0d0a10);
+  border: 1px solid var(--bt-cardboard, #8a6b4a);
+}
+.tailor-shop-art { width: 100%; height: 100%; display: block; transition: transform 1.5s ease-in; transform-origin: 50% 80%; }
+.tailor-scene.is-pushing .tailor-shop-art { transform: scale(2.2) translateY(-6%); }
+.tailor-window { animation: tailor-flicker 1.7s steps(1) infinite; }
+@keyframes tailor-flicker { 0%, 100% { opacity: 0.9; } 40% { opacity: 0.45; } 60% { opacity: 1; } 80% { opacity: 0.6; } }
+.tailor-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tailor-skip { display: block; margin: 1rem auto 0; min-height: 44px; min-width: 44px; }
+.sketchbook { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.5rem 1.5rem 2.5rem; border-radius: 4px; background-image: radial-gradient(circle, var(--bt-ink, #0d0a10) 4px, transparent 5px), var(--bt-paper-noise); background-size: 24px 32px, 200px 200px; background-repeat: repeat-y, repeat; background-position: 6px 0, 0 0; }
+.wish-form { display: grid; gap: 0.75rem; }
+.wish-input { width: 100%; min-height: 5rem; padding: 0.5rem; font: inherit; color: var(--bt-ink, #0d0a10); background: transparent; border: 1px solid var(--bt-cardboard, #8a6b4a); }
+.wish-submit, .concept-retry, .concept-use-alt { min-height: 44px; justify-self: start; }
+.concept-error, .concept-refused { margin-top: 1rem; color: var(--bt-cherry, #7a1226); }
+@media (prefers-reduced-motion: reduce) {
+  .tailor-shop-art { transition: none; }
+  .tailor-window { animation: none; }
+}
+
+/* 360 sides: sketchbook pages of the Turntable */
+.sides-box { max-width: 24rem; margin: 1rem auto 0; }
+.sides-paint { min-height: 44px; display: block; margin: 1rem auto 0; }
+.turntable { position: relative; touch-action: pan-y; }
+.turntable-page { position: relative; padding: 0.5rem; background-image: var(--bt-paper-noise); border: 1px solid var(--bt-cardboard, #8a6b4a); border-radius: 4px; color: var(--bt-ink, #0d0a10); }
+.turntable-page img { display: block; width: 100%; height: auto; }
+.turntable-page.is-pending { text-align: center; }
+.turntable-page .live-drawing { max-width: 12rem; margin: 0.5rem auto; opacity: 0.8; }
+.turntable-page.is-revealing img { animation: side-reveal 0.9s ease-out; }
+@keyframes side-reveal { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
+.side-retry-box { text-align: center; color: var(--bt-cherry, #7a1226); }
+.side-retry { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  .turntable-page.is-revealing img { animation: none; }
+}

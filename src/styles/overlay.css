@@ -1,0 +1,23 @@
+/* BOOtique shared overlay shell. Uses the approved palette variables from world.css. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(13, 10, 16, 0.82);
+}
+.overlay[hidden] { display: none; }
+.overlay-panel {
+  max-width: min(36rem, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 1.5rem;
+  color: var(--bt-paper, #d9c9a3);
+  background: var(--bt-ink, #0d0a10);
+  border: 1px solid var(--bt-cardboard, #8a6b4a);
+  border-radius: 8px;
+}
+.overlay-title { margin: 0 0 1rem; }
+.overlay-close { margin-top: 1rem; min-height: 44px; min-width: 44px; }

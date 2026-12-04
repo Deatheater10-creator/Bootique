@@ -1,0 +1,36 @@
+/* BOOtique accessibility helpers. Additive and low specificity. */
+
+/* Visible focus ring (:where keeps specificity at zero so legacy rules win). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--bt-amber, #f0b44c);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion: only the new classes (.bt-* and .paper/.vignette), not legacy pages. */
+@media (prefers-reduced-motion: reduce) {
+  [class*="bt-"],
+  [class*="bt-"] *,
+  .paper,
+  .vignette,
+  .vignette::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

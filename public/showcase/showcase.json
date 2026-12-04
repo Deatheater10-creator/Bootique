@@ -1,0 +1,8 @@
+{
+  "costumes": {
+    "doomscroller": { "name": "TODO name: doomscroller", "tagline": "TODO tagline: doomscroller", "poster": "/showcase/doomscroller.jpg" },
+    "howliday-spirit": { "name": "TODO name: howliday-spirit", "tagline": "TODO tagline: howliday-spirit", "poster": "/showcase/howliday-spirit.jpg" },
+    "out-of-office": { "name": "TODO name: out-of-office", "tagline": "TODO tagline: out-of-office", "poster": "/showcase/out-of-office.jpg" },
+    "stress-ball": { "name": "TODO name: stress-ball", "tagline": "TODO tagline: stress-ball", "poster": "/showcase/stress-ball.jpg" }
+  }
+}
